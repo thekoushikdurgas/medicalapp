@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mobile SA-15 Permission Management — Pharmacy Fantasy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .safe-top { padding-top: max(12px, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-10 safe-top px-space-4 pb-space-3 bg-light-surface-card dark:bg-dark-surface-card border-b border-light-border dark:border-dark-border flex items-center gap-space-3">
+      <a href="../mob-sa-14/RoleManagement.html" aria-label="Back" class="w-11 h-11 rounded-md border border-light-border inline-flex items-center justify-center"><i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i></a>
+      <div>
+        <h1 class="font-title text-title-md">Permission Matrix</h1>
+        <p class="font-caption text-caption text-light-on-surface-muted">Scroll horizontally or expand modules</p>
+      </div>
+    </header>
+
+    <main class="flex-1 px-space-4 py-space-4 space-y-space-4">
+      <details open class="rounded-xl bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border overflow-hidden">
+        <summary class="px-space-4 py-space-3.5 font-label text-label-lg cursor-pointer bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+          Users &amp; Role Governance
+        </summary>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[480px] text-left font-caption text-caption">
+            <thead class="border-b border-light-border dark:border-dark-border text-light-on-surface-muted">
+              <tr>
+                <th class="p-space-3">Action</th>
+                <th class="p-space-2 text-center">SA</th>
+                <th class="p-space-2 text-center">OA</th>
+                <th class="p-space-2 text-center">WH</th>
+                <th class="p-space-2 text-center">DL</th>
+                <th class="p-space-2 text-center">RT</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-border dark:divide-dark-border">
+              <tr><td class="p-space-3 font-medium">Create Super Admin</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td></tr>
+              <tr><td class="p-space-3 font-medium">Approve Retailer KYC</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details open class="rounded-xl bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border overflow-hidden">
+        <summary class="px-space-4 py-space-3.5 font-label text-label-lg cursor-pointer bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+          Inventory &amp; FEFO Batches
+        </summary>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[480px] text-left font-caption text-caption">
+            <thead class="border-b border-light-border dark:border-dark-border text-light-on-surface-muted">
+              <tr>
+                <th class="p-space-3">Action</th>
+                <th class="p-space-2 text-center">SA</th>
+                <th class="p-space-2 text-center">OA</th>
+                <th class="p-space-2 text-center">WH</th>
+                <th class="p-space-2 text-center">DL</th>
+                <th class="p-space-2 text-center">RT</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-border dark:divide-dark-border">
+              <tr><td class="p-space-3 font-medium">View Exact Stock Qty</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td></tr>
+              <tr><td class="p-space-3 font-medium">Allocate FEFO Batches</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-success font-bold">Yes</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td><td class="p-space-2 text-center text-light-on-surface-muted">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </main>
+
+    <footer class="sticky bottom-0 safe-bottom px-space-4 py-space-3 bg-light-surface-card dark:bg-dark-surface-card border-t border-light-border dark:border-dark-border">
+      <button type="button" onclick="this.textContent=&#39;Permissions Saved&#39;" class="w-full h-12 px-space-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+        Save Permission Matrix
+      </button>
+    </footer>
+  </div>
+  <script>lucide.createIcons();</script>
+
+
+</body></html>

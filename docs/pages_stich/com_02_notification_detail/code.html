@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COM-02 Notification Detail — Pharmacy Fantasy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
+  <div id="mobile-nav-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-40 bg-light-on-surface/40 md:hidden"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 md:static md:flex md:flex-col min-h-[1024px] bg-light-surface-card dark:bg-dark-surface-card border-r border-light-border dark:border-dark-border transition-transform duration-drawer-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-space-4 flex items-center justify-between border-b border-light-border dark:border-dark-border">
+        <div class="flex items-center gap-space-3 overflow-hidden">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="pill" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="font-title text-title-md block">Pharmacy Fantasy</span>
+            <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Kolkata Central Hub</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeMobileNav()" aria-label="Close navigation" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-border dark:border-dark-border">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex-1 p-space-3 space-y-space-1 overflow-y-auto">
+        <a href="../app-shell/DesktopAppShell.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Operations Home</span>
+        </a>
+        <a href="../com-01/NotificationsInbox.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+          <i data-lucide="bell" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Notifications</span>
+        </a>
+        <a href="../com-03/ActivityTimeline.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Activity Timeline</span>
+        </a>
+        <a href="../acc-01/Profile.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="user" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">My Profile</span>
+        </a>
+        <a href="../acc-04/AppSettings.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">App Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-card dark:bg-dark-surface-card border-b border-light-border dark:border-dark-border px-space-4 lg:px-space-6 flex items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-3">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-border dark:border-dark-border">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <a href="../com-01/NotificationsInbox.html" class="inline-flex items-center gap-space-2 font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Back to Inbox</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-space-2 sm:gap-space-3">
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+            <i data-lucide="sun-moon" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <a href="../acc-01/Profile.html" class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-md">AR</a>
+        </div>
+      </header>
+
+      <main class="flex-1 min-w-0 p-space-4 sm:p-space-6 lg:p-space-8">
+        <div class="max-w-4xl mx-auto space-y-space-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-space-2 font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            <a href="../com-01/NotificationsInbox.html" class="hover:underline">Notifications</a>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span class="text-light-on-surface dark:text-dark-on-surface font-medium font-mono text-mono-sm">NTF-2026-08421</span>
+          </nav>
+
+          <!-- Notification Detail Card -->
+          <section class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg overflow-hidden">
+            <div class="p-space-6 border-b border-light-border dark:border-dark-border flex flex-col sm:flex-row sm:items-start justify-between gap-space-4">
+              <div class="flex items-start gap-space-4">
+                <div class="w-12 h-12 rounded-lg bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                  <i data-lucide="package-plus" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div class="space-y-space-1">
+                  <div class="flex flex-wrap items-center gap-space-2">
+                    <span class="px-space-2 py-0.5 rounded-full bg-info-container text-on-info-container font-caption text-caption font-medium">Order Queue Event</span>
+                    <span id="read-state-badge" class="px-space-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-caption text-caption font-medium">Unread</span>
+                  </div>
+                  <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">New wholesale order ORD-WB-2026-0842 placed</h1>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Received 14 Dec 2026, 10:28 AM IST · Event ID <span class="font-mono text-mono-sm">NTF-2026-08421</span></p>
+                </div>
+              </div>
+              <button type="button" onclick="toggleDetailRead(this)" class="inline-flex items-center gap-space-2 h-9 px-space-3 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md hover:bg-light-surface dark:hover:bg-dark-surface shrink-0">
+                <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Mark as Read</span>
+              </button>
+            </div>
+
+            <div class="p-space-6 space-y-space-6">
+              <div class="space-y-space-2">
+                <h2 class="font-title text-title-md">Event Summary</h2>
+                <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                  Retail chemist <strong>New Bengal Medical Hall</strong> (DL-WB-HOW-44821) submitted wholesale order <span class="font-mono text-mono-sm">ORD-WB-2026-0842</span>. Automated credit verification succeeded against their ₹1,50,000.00 credit limit. The order is now queued for warehouse FEFO batch allocation and picking.
+                </p>
+              </div>
+
+              <!-- Structured Record Reference -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-4 p-space-4 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+                <div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Order Reference</p>
+                  <p class="font-mono text-mono-sm font-semibold mt-space-1">ORD-WB-2026-0842</p>
+                </div>
+                <div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Chemist Account</p>
+                  <p class="font-label text-label-md mt-space-1">New Bengal Medical Hall</p>
+                </div>
+                <div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Order Value (Incl. GST)</p>
+                  <p class="font-label text-label-md tabular-nums mt-space-1">₹18,940.00</p>
+                </div>
+                <div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Credit Status</p>
+                  <p class="font-label text-label-md text-light-on-primary-container dark:text-dark-primary mt-space-1">Passed (₹42,100 avail.)</p>
+                </div>
+              </div>
+
+              <!-- Delivery Channel Audit -->
+              <div class="space-y-space-2">
+                <h2 class="font-title text-title-md">Delivery &amp; Audit Metadata</h2>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-space-3 font-body text-body-md">
+                  <div class="p-space-3 rounded border border-light-border dark:border-dark-border">
+                    <dt class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Triggered By</dt>
+                    <dd class="font-label text-label-md mt-space-1">Order Intake Service (Chemist Portal)</dd>
+                  </div>
+                  <div class="p-space-3 rounded border border-light-border dark:border-dark-border">
+                    <dt class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Channels Dispatched</dt>
+                    <dd class="font-label text-label-md mt-space-1">In-App Inbox, Push Notification</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="px-space-6 py-space-4 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-space-3">
+              <a href="../com-01/NotificationsInbox.html" class="inline-flex items-center gap-space-2 h-10 px-space-4 rounded border border-light-border-strong dark:border-dark-border-strong bg-light-surface-card dark:bg-dark-surface-card font-label text-label-md">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span>All Notifications</span>
+              </a>
+              <a href="../app-shell/DesktopAppShell.html" class="inline-flex items-center gap-space-2 h-10 px-space-5 rounded bg-light-primary text-light-on-primary hover:bg-brand-emerald-hover dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">
+                <span>Open Order in Warehouse Queue</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function openMobileNav() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-nav-backdrop').hidden = false;
+    }
+    function closeMobileNav() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-nav-backdrop').hidden = true;
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('light');
+    }
+    function toggleDetailRead(btn) {
+      const badge = document.getElementById('read-state-badge');
+      const isUnread = badge.textContent.trim() === 'Unread';
+      badge.textContent = isUnread ? 'Read' : 'Unread';
+      btn.querySelector('span').textContent = isUnread ? 'Mark as Unread' : 'Mark as Read';
+    }
+    lucide.createIcons();
+  </script>
+
+
+</body></html>

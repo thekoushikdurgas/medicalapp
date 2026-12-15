@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Fantasy — Desktop Application Shell (1440px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
+
+  <!-- Mobile Slide-Over Sidebar Backdrop (<768px) -->
+  <div id="mobile-nav-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-40 bg-light-on-surface/40 md:hidden"></div>
+
+  <!-- Root App Shell (min-h-screen per layout rules) -->
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT COLLAPSIBLE SIDEBAR (Slide-over drawer on <768px, persistent on md+) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 md:static md:flex md:flex-col min-h-[1024px] bg-light-surface-card dark:bg-dark-surface-card border-r border-light-border dark:border-dark-border transition-transform duration-drawer-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Brand + Workspace Label -->
+      <div class="h-16 px-space-4 flex items-center justify-between border-b border-light-border dark:border-dark-border">
+        <div class="flex items-center gap-space-3 overflow-hidden">
+          <div class="w-9 h-9 rounded bg-brand-emerald text-on-success flex items-center justify-center shrink-0">
+            <i data-lucide="pill" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="sidebar-label leading-tight">
+            <span data-design-text-token="title-md" class="font-title text-title-md block text-light-on-surface dark:text-dark-on-surface">Pharmacy Fantasy</span>
+            <span id="workspace-label" data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Kolkata Central Hub</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded border border-light-border dark:border-dark-border text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button type="button" onclick="closeMobileNav()" aria-label="Close navigation" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-border dark:border-dark-border">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Role-Aware Navigation List -->
+      <nav id="sidebar-nav" aria-label="Primary role navigation" class="flex-1 p-space-3 space-y-space-1 overflow-y-auto"></nav>
+
+      <!-- Sidebar Footer: Help & Support -->
+      <div class="p-space-3 border-t border-light-border dark:border-dark-border space-y-space-1">
+        <a href="#support" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="life-buoy" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Help &amp; Support</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: TOP APP BAR + MAIN CONTENT + CONTEXTUAL DRAWER -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP APP BAR (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-card dark:bg-dark-surface-card border-b border-light-border dark:border-dark-border px-space-4 lg:px-space-6 flex items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-3 flex-1 max-w-xl">
+          <!-- Mobile Slide-Over Trigger -->
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+
+          <!-- Global Search -->
+          <label class="relative flex-1">
+            <span class="sr-only">Global search</span>
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            <input type="search" placeholder="Search medicine SKU, batch, order # or chemist..." class="w-full h-10 pl-space-10 pr-space-4 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/20">
+          </label>
+        </div>
+
+        <!-- Global Controls: Language, Theme, Notifications Popover, Profile Menu -->
+        <div class="flex items-center gap-space-2 sm:gap-space-3 relative">
+          <!-- Language Selector (English / বাংলা) -->
+          <button type="button" onclick="toggleLanguage()" class="inline-flex items-center gap-space-1 h-9 px-space-3 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:border-brand-emerald">
+            <i data-lucide="languages" class="w-4 h-4 text-brand-emerald" aria-hidden="true"></i>
+            <span id="lang-label" data-design-text-token="label-md" class="font-label text-label-md">EN / বাংলা</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:border-brand-emerald">
+            <i data-lucide="sun-moon" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <!-- Notifications Button + Popover -->
+          <div class="relative">
+            <button type="button" onclick="togglePopover(&#39;notif-popover&#39;)" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:border-brand-emerald">
+              <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger text-on-danger font-caption text-caption flex items-center justify-center tabular-nums">3</span>
+            </button>
+
+            <!-- Notification Popover Example -->
+            <div id="notif-popover" class="hidden absolute right-0 mt-space-2 w-80 bg-light-surface-card dark:bg-dark-surface-card border border-light-border-strong dark:border-dark-border-strong rounded-lg shadow-lg z-40 overflow-hidden">
+              <div class="px-space-4 py-space-3 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Notifications</span>
+                <button type="button" class="font-caption text-caption text-brand-emerald hover:underline">Mark all read</button>
+              </div>
+              <div class="divide-y divide-light-border dark:divide-dark-border">
+                <div class="p-space-3 bg-light-primary-container/40 dark:bg-dark-primary-container/20">
+                  <p class="font-label text-label-md">New order ORD-WB-0842 placed</p>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">New Bengal Medical Hall · 2m ago</p>
+                </div>
+                <div class="p-space-3">
+                  <p class="font-label text-label-md">Expiry alert: 6 batches &lt; 30 days</p>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Warehouse Stock Monitor · 18m ago</p>
+                </div>
+              </div>
+              <div class="px-space-4 py-space-2 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border text-center">
+                <a href="#notifications" class="font-label text-label-md text-brand-emerald hover:underline">View all notifications</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Menu Trigger + Dropdown -->
+          <div class="relative">
+            <button type="button" onclick="togglePopover(&#39;profile-popover&#39;)" class="flex items-center gap-space-2 pl-space-2 pr-space-2 py-space-1 rounded border border-light-border dark:border-dark-border hover:border-brand-emerald">
+              <div id="user-initials" class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-md">AR</div>
+              <div class="hidden lg:block text-left leading-tight">
+                <p id="user-name" data-design-text-token="label-md" class="font-label text-label-md">Anirban Roy</p>
+                <p id="user-role-label" data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Warehouse Staff</p>
+              </div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-muted" aria-hidden="true"></i>
+            </button>
+
+            <!-- Profile Menu Example -->
+            <div id="profile-popover" class="hidden absolute right-0 mt-space-2 w-56 bg-light-surface-card dark:bg-dark-surface-card border border-light-border-strong dark:border-dark-border-strong rounded-lg shadow-lg z-40 py-space-1">
+              <div class="px-space-4 py-space-2 border-b border-light-border dark:border-dark-border">
+                <p id="menu-user-name" class="font-label text-label-md">Anirban Roy</p>
+                <p id="menu-user-email" class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">anirban@pharmacyfantasy.in</p>
+              </div>
+              <a href="#profile" class="flex items-center gap-space-2 px-space-4 py-space-2 font-body text-body-md hover:bg-light-surface dark:hover:bg-dark-surface"><i data-lucide="user" class="w-4 h-4"></i> My Profile</a>
+              <a href="#settings" class="flex items-center gap-space-2 px-space-4 py-space-2 font-body text-body-md hover:bg-light-surface dark:hover:bg-dark-surface"><i data-lucide="settings" class="w-4 h-4"></i> Account Settings</a>
+              <div class="border-t border-light-border dark:border-dark-border mt-space-1 pt-space-1">
+                <a href="#logout" class="flex items-center gap-space-2 px-space-4 py-space-2 font-body text-body-md text-danger dark:text-danger-container hover:bg-light-surface dark:hover:bg-dark-surface"><i data-lucide="log-out" class="w-4 h-4"></i> Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE + OPTIONAL RIGHT-SIDE CONTEXTUAL DRAWER -->
+      <div class="flex-1 flex min-w-0">
+
+        <!-- Main Content Container (Consistent max-width 1280px/7xl) -->
+        <main class="flex-1 min-w-0 p-space-4 sm:p-space-6 lg:p-space-8">
+          <div class="max-w-7xl mx-auto space-y-space-6">
+
+            <!-- Role Switcher Strip (For Reviewing All 5 Role Navigation Variants) -->
+            <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-3 flex flex-wrap items-center justify-between gap-space-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary flex items-center gap-space-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-emerald" aria-hidden="true"></i>
+                Preview Role Shell Variant:
+              </span>
+              <div class="flex flex-wrap items-center gap-space-2" id="role-switcher">
+                <button type="button" onclick="setRole(&#39;SUPER_ADMIN&#39;)" data-role="SUPER_ADMIN" class="role-btn px-space-3 py-space-1.5 rounded font-label text-label-md border border-light-border dark:border-dark-border">Super Admin</button>
+                <button type="button" onclick="setRole(&#39;OPS_ADMIN&#39;)" data-role="OPS_ADMIN" class="role-btn px-space-3 py-space-1.5 rounded font-label text-label-md border border-light-border dark:border-dark-border">Operations Admin</button>
+                <button type="button" onclick="setRole(&#39;WAREHOUSE&#39;)" data-role="WAREHOUSE" class="role-btn px-space-3 py-space-1.5 rounded font-label text-label-md border border-light-border dark:border-dark-border">Warehouse Staff</button>
+                <button type="button" onclick="setRole(&#39;DELIVERY&#39;)" data-role="DELIVERY" class="role-btn px-space-3 py-space-1.5 rounded font-label text-label-md border border-light-border dark:border-dark-border">Delivery Boy</button>
+                <button type="button" onclick="setRole(&#39;RETAILER&#39;)" data-role="RETAILER" class="role-btn px-space-3 py-space-1.5 rounded font-label text-label-md border border-light-border dark:border-dark-border">Retail Shopkeeper</button>
+              </div>
+            </div>
+
+            <!-- Breadcrumb Area -->
+            <nav aria-label="Breadcrumb" class="flex items-center gap-space-2 font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              <span>Dashboard</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span id="crumb-module">Orders</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span id="crumb-page" class="text-light-on-surface dark:text-dark-on-surface font-medium">New Orders Queue</span>
+            </nav>
+
+            <!-- Page Title, Description & Primary Action Placement -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-4 pb-space-4 border-b border-light-border dark:border-dark-border">
+              <div>
+                <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Warehouse FEFO &amp; Order Queue</h1>
+                <p id="page-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary mt-space-1">Allocate valid batches by earliest expiry, verify picking, and prepare dispatch challans.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-space-3 min-w-0">
+                <button type="button" onclick="toggleDrawer()" class="inline-flex items-center gap-space-2 h-10 px-space-4 rounded border border-light-border-strong dark:border-dark-border-strong bg-light-surface-card dark:bg-dark-surface-card font-label text-label-md hover:bg-light-surface dark:hover:bg-dark-surface">
+                  <i data-lucide="panel-right" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Toggle Context Drawer</span>
+                </button>
+                <button id="primary-cta" type="button" class="inline-flex items-center gap-space-2 h-10 px-space-4 rounded bg-light-primary text-light-on-primary hover:bg-brand-emerald-hover dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">
+                  <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                  <span id="primary-cta-label">Record Inward Stock</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Content Area (Consistent max-width container) -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-space-4">
+              <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5">
+                <p class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Active Shell Role</p>
+                <p id="card-role-name" class="font-title text-title-md mt-space-1">Warehouse Staff</p>
+                <p id="card-role-scope" class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-2">Products, Inventory, Batches, FEFO, Picking, Packing, Challans &amp; Invoices.</p>
+              </div>
+              <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5">
+                <p class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Visible Popover Examples</p>
+                <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-1">Click the Bell icon or User Avatar in the top app bar to inspect the Notification Popover and Profile Menu.</p>
+              </div>
+              <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5">
+                <p class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Responsive Shell Rules</p>
+                <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-1">1024px–1920px: Collapsible 256px sidebar. 768px: Tablet rail/drawer. &lt;768px: Slide-over drawer + bottom tabs, zero content squeeze.</p>
+              </div>
+            </section>
+
+            <!-- Responsive Behavior Matrix -->
+            <section class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+              <h2 class="font-title text-title-md">Responsive Shell Adaptation Matrix</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-space-4 font-body text-body-md">
+                <div class="p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+                  <p class="font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Desktop (1024px / 1280px / 1440px / 1920px)</p>
+                  <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary mt-space-1">Persistent 256px sidebar (collapsible to 80px icon rail). Main content bounded at max-w-7xl. Right contextual drawer docks beside content.</p>
+                </div>
+                <div class="p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+                  <p class="font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Tablet (768px–1023px)</p>
+                  <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary mt-space-1">Compact sidebar or slide-over trigger, 2-column KPI grids, contextual drawer overlays main content with backdrop.</p>
+                </div>
+                <div class="p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+                  <p class="font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Mobile (320px / 375px)</p>
+                  <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary mt-space-1">Sidebar converts to full-height slide-over drawer (no content squeeze). Role-specific 5-tab bottom bar for Delivery &amp; Chemist.</p>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </main>
+
+        <!-- RIGHT-SIDE CONTEXTUAL DRAWER PATTERN (420px / w-96) -->
+        <aside id="context-drawer" class="hidden lg:flex w-96 shrink-0 bg-light-surface-card dark:bg-dark-surface-card border-l border-light-border dark:border-dark-border flex-col justify-between">
+          <div>
+            <div class="h-16 px-space-5 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+              <div>
+                <span class="font-caption text-caption text-light-on-primary-container dark:text-dark-primary font-medium">Contextual SideDrawer</span>
+                <h2 class="font-title text-title-md">FEFO Allocation Preview</h2>
+              </div>
+              <button type="button" onclick="toggleDrawer()" aria-label="Close contextual drawer" class="w-8 h-8 rounded border border-light-border dark:border-dark-border inline-flex items-center justify-center hover:bg-light-surface dark:hover:bg-dark-surface">
+                <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="p-space-5 space-y-space-4">
+              <div class="p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+                <p class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">ORD-WB-2026-0842 · Demo Data</p>
+                <p class="font-label text-label-lg mt-space-1">New Bengal Medical Hall</p>
+                <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Credit Check: Passed · ₹18,940.00</p>
+              </div>
+              <div class="space-y-space-2 font-body text-body-md tabular-nums">
+                <div class="p-space-3 rounded border border-light-border dark:border-dark-border flex items-center justify-between">
+                  <div>
+                    <p class="font-label text-label-md">Augmentin 625 Duo</p>
+                    <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Batch B-2609-A · Exp Jan 2027</p>
+                  </div>
+                  <span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container font-caption text-caption">Alloc: 20</span>
+                </div>
+                <div class="p-space-3 rounded border border-danger/30 bg-danger-container/20 dark:bg-dark-surface flex items-center justify-between">
+                  <div>
+                    <p class="font-label text-label-md">Batch B-2511-X</p>
+                    <p class="font-caption text-caption text-danger dark:text-danger-container">Exp Nov 2026 · Expired</p>
+                  </div>
+                  <span class="px-space-2 py-space-1 rounded-full bg-danger-container text-on-danger-container font-caption text-caption">Excluded</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-space-4 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border flex items-center justify-end gap-space-2">
+            <button type="button" onclick="toggleDrawer()" class="h-10 px-space-4 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md">Close</button>
+            <button type="button" class="h-10 px-space-4 rounded bg-light-primary text-light-on-primary hover:bg-brand-emerald-hover dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-md">Confirm Allocation</button>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROLES = {
+      SUPER_ADMIN: {
+        name: 'Subhajit Sen',
+        initials: 'SS',
+        email: 'subhajit@pharmacyfantasy.in',
+        roleLabel: 'Super Admin',
+        workspace: 'Global Governance · All Hubs',
+        crumbModule: 'Governance',
+        crumbPage: 'Business Overview',
+        title: 'Global Business & System Overview',
+        desc: 'Monitor multi-branch revenue, inventory valuation, RBAC permissions, and statutory audit logs.',
+        cta: 'Create System User',
+        scope: 'Full global governance: Users, Roles, Permissions, Audit Logs, Finance, Reports & System Settings.',
+        nav: [
+          { icon: 'layout-dashboard', label: 'Overview', active: true },
+          { icon: 'pill', label: 'Products' },
+          { icon: 'boxes', label: 'Inventory' },
+          { icon: 'truck', label: 'Suppliers & Purchases' },
+          { icon: 'clipboard-list', label: 'Orders', badge: '24' },
+          { icon: 'map-pin', label: 'Deliveries' },
+          { icon: 'file-text', label: 'Invoices & Challans' },
+          { icon: 'store', label: 'Pharmacies' },
+          { icon: 'indian-rupee', label: 'Payments & Ledger' },
+          { icon: 'bar-chart-3', label: 'Reports & Analytics' },
+          { icon: 'users', label: 'Users & Roles' },
+          { icon: 'shield-check', label: 'Compliance' },
+          { icon: 'history', label: 'Audit Logs' },
+          { icon: 'settings', label: 'System Settings' }
+        ]
+      },
+      OPS_ADMIN: {
+        name: 'Rituparna Das',
+        initials: 'RD',
+        email: 'ops@pharmacyfantasy.in',
+        roleLabel: 'Operations Admin',
+        workspace: 'Kolkata Central Hub',
+        crumbModule: 'Operations',
+        crumbPage: 'Daily Dispatch & Credit',
+        title: 'Daily Operations & Credit Control',
+        desc: 'Verify chemist KYC, monitor credit limits, assign delivery runs, and track daily collections.',
+        cta: 'Assign Delivery Run',
+        scope: 'Orders, Chemists, Credit Limits, Staff (excl. Super Admin), Deliveries, Payments & Operational Reports.',
+        nav: [
+          { icon: 'layout-dashboard', label: 'Overview', active: true },
+          { icon: 'clipboard-list', label: 'Orders', badge: '14' },
+          { icon: 'store', label: 'Chemists & KYC' },
+          { icon: 'credit-card', label: 'Credit Limits' },
+          { icon: 'users', label: 'Staff (Non-Super)' },
+          { icon: 'map-pin', label: 'Deliveries' },
+          { icon: 'boxes', label: 'Inventory & Expiry' },
+          { icon: 'indian-rupee', label: 'Payments' },
+          { icon: 'bar-chart-3', label: 'Reports' }
+        ]
+      },
+      WAREHOUSE: {
+        name: 'Anirban Roy',
+        initials: 'AR',
+        email: 'warehouse@pharmacyfantasy.in',
+        roleLabel: 'Warehouse Staff',
+        workspace: 'Kolkata Central Hub',
+        crumbModule: 'Orders',
+        crumbPage: 'New Orders Queue',
+        title: 'Warehouse FEFO & Order Queue',
+        desc: 'Allocate valid batches by earliest expiry, verify picking, and prepare dispatch challans.',
+        cta: 'Record Inward Stock',
+        scope: 'Products, Inventory, Batches, FEFO, Picking, Packing, Challans, GST Invoices & Returns.',
+        nav: [
+          { icon: 'layout-dashboard', label: 'Overview' },
+          { icon: 'clipboard-list', label: 'Orders Queue', badge: '12', active: true },
+          { icon: 'scan-barcode', label: 'Barcode Scan' },
+          { icon: 'pill', label: 'Products' },
+          { icon: 'boxes', label: 'Inventory & Batches' },
+          { icon: 'truck', label: 'Inward Purchases' },
+          { icon: 'file-text', label: 'Challans & Invoices' },
+          { icon: 'rotate-ccw', label: 'Returns & Advances' }
+        ]
+      },
+      DELIVERY: {
+        name: 'Subhasish Dey',
+        initials: 'SD',
+        email: 'delivery12@pharmacyfantasy.in',
+        roleLabel: 'Delivery Boy',
+        workspace: 'Route: Howrah & Salt Lake',
+        crumbModule: 'Deliveries',
+        crumbPage: 'My Assigned Runs',
+        title: 'Today’s Assigned Delivery Runs',
+        desc: 'Confirm carton pickups, navigate to chemist shops, capture POD, and reconcile Cash/UPI.',
+        cta: 'Confirm Pickup',
+        scope: 'Assigned deliveries only, Pickup verification, Route stops, POD signature/photo & Collection handover.',
+        nav: [
+          { icon: 'layout-dashboard', label: 'Today', active: true },
+          { icon: 'package-check', label: 'Pending Pickup', badge: '6' },
+          { icon: 'map-pin', label: 'Route & Stops' },
+          { icon: 'indian-rupee', label: 'Collections' },
+          { icon: 'history', label: 'Delivery History' },
+          { icon: 'user', label: 'My Profile' }
+        ]
+      },
+      RETAILER: {
+        name: 'Ma Tara Pharmacy',
+        initials: 'MT',
+        email: 'matarapharmacy@gmail.com',
+        roleLabel: 'Retail Shopkeeper',
+        workspace: 'Chemist ID: WB-KOL-1042',
+        crumbModule: 'Catalogue',
+        crumbPage: 'Wholesale Ordering',
+        title: 'Wholesale Medicine Catalogue',
+        desc: 'Browse permitted trade rates, active schemes, and availability within your approved credit limit.',
+        cta: 'New Wholesale Order',
+        scope: 'Permitted trade prices, schemes, availability indicator (no warehouse batch qty), own orders, invoices & ledger.',
+        nav: [
+          { icon: 'home', label: 'Chemist Home' },
+          { icon: 'pill', label: 'Medicine Catalogue', active: true },
+          { icon: 'tag', label: 'Trade Schemes' },
+          { icon: 'shopping-cart', label: 'My Cart', badge: '3' },
+          { icon: 'clipboard-list', label: 'My Orders' },
+          { icon: 'file-text', label: 'Invoices & Payments' },
+          { icon: 'book-open', label: 'My Ledger & Credit' },
+          { icon: 'store', label: 'Shop & KYC Profile' }
+        ]
+      }
+    };
+
+    function setRole(roleKey) {
+      const r = ROLES[roleKey];
+      if (!r) return;
+      document.getElementById('user-initials').textContent = r.initials;
+      document.getElementById('user-name').textContent = r.name;
+      document.getElementById('user-role-label').textContent = r.roleLabel;
+      document.getElementById('menu-user-name').textContent = r.name;
+      document.getElementById('menu-user-email').textContent = r.email;
+      document.getElementById('workspace-label').textContent = r.workspace;
+      document.getElementById('crumb-module').textContent = r.crumbModule;
+      document.getElementById('crumb-page').textContent = r.crumbPage;
+      document.getElementById('page-title').textContent = r.title;
+      document.getElementById('page-desc').textContent = r.desc;
+      document.getElementById('primary-cta-label').textContent = r.cta;
+      document.getElementById('card-role-name').textContent = r.roleLabel;
+      document.getElementById('card-role-scope').textContent = r.scope;
+
+      const navEl = document.getElementById('sidebar-nav');
+      navEl.innerHTML = r.nav.map(item => `
+        <a href="#nav-${item.label.toLowerCase().replace(/\s+/g, '-')}" class="flex items-center justify-between px-space-3 py-space-2 rounded font-label text-label-md transition-colors ${item.active ? 'bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container' : 'text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface'}">
+          <span class="flex items-center gap-space-3 overflow-hidden">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label truncate">${item.label}</span>
+          </span>
+          ${item.badge ? `<span class="sidebar-label px-space-2 py-0.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-caption text-caption tabular-nums">${item.badge}</span>` : ''}
+        </a>
+      `).join('');
+
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        const active = btn.getAttribute('data-role') === roleKey;
+        btn.className = active
+          ? 'role-btn px-space-3 py-space-1.5 rounded font-label text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary'
+          : 'role-btn px-space-3 py-space-1.5 rounded font-label text-label-md border border-light-border dark:border-dark-border hover:bg-light-surface dark:hover:bg-dark-surface';
+      });
+
+      lucide.createIcons();
+    }
+
+    function toggleSidebarCollapse() {
+      const aside = document.getElementById('app-sidebar');
+      const collapsed = aside.classList.toggle('w-20');
+      aside.classList.toggle('w-64', !collapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => {
+        el.classList.toggle('hidden', collapsed);
+      });
+    }
+
+    function openMobileNav() {
+      const aside = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-nav-backdrop');
+      aside.classList.remove('-translate-x-full');
+      backdrop.hidden = false;
+    }
+
+    function closeMobileNav() {
+      const aside = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-nav-backdrop');
+      aside.classList.add('-translate-x-full');
+      backdrop.hidden = true;
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleLanguage() {
+      const el = document.getElementById('lang-label');
+      el.textContent = el.textContent === 'EN / বাংলা' ? 'বাংলা / EN' : 'EN / বাংলা';
+    }
+
+    function togglePopover(id) {
+      ['notif-popover', 'profile-popover'].forEach(pid => {
+        const el = document.getElementById(pid);
+        if (pid === id) el.classList.toggle('hidden');
+        else el.classList.add('hidden');
+      });
+    }
+
+    function toggleDrawer() {
+      document.getElementById('context-drawer').classList.toggle('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setRole('WAREHOUSE');
+    });
+  </script>
+
+
+</body></html>

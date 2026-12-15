@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Fantasy — Component Library Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      const label = document.getElementById('theme-toggle-label');
+      if (label) label.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    }
+  </script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface transition-colors duration-state-change">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-card/95 dark:bg-dark-surface-card/95 backdrop-blur border-b border-light-border dark:border-dark-border px-space-6 py-space-4">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-space-4">
+      <div class="flex items-center gap-space-3">
+        <div class="w-10 h-10 rounded bg-brand-emerald flex items-center justify-center text-on-success">
+          <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-space-2">
+            <h1 class="font-headline text-headline-md">Pharmacy Fantasy — Production Component Library</h1>
+            <span class="px-space-2 py-space-1 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-caption text-caption font-medium">24+ Reusable Modules</span>
+          </div>
+          <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Token-driven UI primitives, feedback states, and pharmaceutical B2B domain components (Demo Data)</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleTheme()" class="inline-flex items-center gap-space-2 min-h-[38px] px-space-3 py-space-2 rounded border border-light-border-strong dark:border-dark-border-strong bg-light-surface-card dark:bg-dark-surface text-label-md font-label hover:bg-light-surface dark:hover:bg-dark-surface-card transition-colors">
+        <i data-lucide="sun-moon" class="w-4 h-4 text-brand-emerald" aria-hidden="true"></i>
+        <span id="theme-toggle-label">Switch to Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-space-6 py-space-8 space-y-space-10">
+
+    <!-- SECTION A: APP SHELL & NAVIGATION -->
+    <section class="space-y-space-6">
+      <div class="flex items-baseline justify-between border-b border-light-border dark:border-dark-border pb-space-2">
+        <h2 class="font-headline text-headline-md">A. Application Shell, Headers &amp; Role Navigation</h2>
+        <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Desktop (256px sidebar) + Mobile (56px bar &amp; bottom tabs)</span>
+      </div>
+
+      <!-- Desktop App Header -->
+      <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg overflow-hidden">
+        <div class="px-space-4 py-space-2 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Desktop App Header (64px)</div>
+        <div class="h-16 px-space-6 flex items-center justify-between gap-space-4">
+          <div class="flex items-center gap-space-4 flex-1 max-w-md">
+            <div class="relative w-full">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-light-on-surface-muted"></i>
+              <input type="search" placeholder="Search SKU, batch, order # or chemist..." class="w-full h-9 pl-space-8 pr-space-3 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-body-md">
+            </div>
+          </div>
+          <div class="flex items-center gap-space-3">
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-caption text-caption"><i data-lucide="building-2" class="w-3.5 h-3.5 text-brand-emerald"></i> Kolkata Central Hub</span>
+            <button type="button" aria-label="Language" class="h-9 px-space-2 rounded border border-light-border dark:border-dark-border font-caption text-caption font-medium">EN / বাংলা</button>
+            <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded border border-light-border dark:border-dark-border inline-flex items-center justify-center">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger text-on-danger text-[10px] font-semibold flex items-center justify-center tabular-nums">4</span>
+            </button>
+            <div class="flex items-center gap-space-2 pl-space-2 border-l border-light-border dark:border-dark-border">
+              <div class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">AR</div>
+              <div class="hidden sm:block leading-tight">
+                <p class="font-label text-label-md">Anirban Roy</p>
+                <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Warehouse Staff</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Sidebar + Nav Item States + Mobile Top Bar & Bottom Nav -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-6">
+        <!-- Desktop Sidebar -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 space-y-space-3">
+          <div class="flex items-center justify-between pb-space-3 border-b border-light-border dark:border-dark-border">
+            <div class="flex items-center gap-space-2">
+              <div class="w-7 h-7 rounded bg-brand-emerald text-on-success flex items-center justify-center"><i data-lucide="pill" class="w-4 h-4"></i></div>
+              <span class="font-title text-title-md">Pharmacy Fantasy</span>
+            </div>
+            <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Sidebar (256px)</span>
+          </div>
+          <nav class="space-y-space-1" aria-label="Desktop Navigation States">
+            <a href="#nav" class="flex items-center justify-between px-space-3 py-space-2 rounded bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-md">
+              <span class="flex items-center gap-space-2"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview (Active)</span>
+            </a>
+            <a href="#nav" class="flex items-center justify-between px-space-3 py-space-2 rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+              <span class="flex items-center gap-space-2"><i data-lucide="clipboard-list" class="w-4 h-4"></i> New Orders Queue (Hover)</span>
+              <span class="px-space-2 py-0.5 rounded-full bg-brand-emerald text-on-success font-caption text-caption tabular-nums">12</span>
+            </a>
+            <a href="#nav" class="flex items-center justify-between px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary ring-2 ring-brand-emerald font-label text-label-md">
+              <span class="flex items-center gap-space-2"><i data-lucide="boxes" class="w-4 h-4"></i> Stock Batches (Focus)</span>
+            </a>
+            <a href="#nav" class="flex items-center justify-between px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary font-label text-label-md">
+              <span class="flex items-center gap-space-2"><i data-lucide="file-text" class="w-4 h-4"></i> GST Invoices (Default)</span>
+            </a>
+            <span aria-disabled="true" class="flex items-center justify-between px-space-3 py-space-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted opacity-50 cursor-not-allowed font-label text-label-md">
+              <span class="flex items-center gap-space-2"><i data-lucide="lock" class="w-4 h-4"></i> System Backups (Disabled)</span>
+            </span>
+          </nav>
+        </div>
+
+        <!-- Mobile Top Bar + Mobile Bottom Tab Bar (Delivery Boy & Chemist) -->
+        <div class="lg:col-span-2 bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-6">
+          <p class="font-title text-title-md">Mobile Shell Components (320px–767px)</p>
+
+          <!-- Mobile Top Bar -->
+          <div class="max-w-sm border border-light-border dark:border-dark-border rounded-md overflow-hidden">
+            <div class="px-space-3 py-space-1 bg-light-surface dark:bg-dark-surface font-caption text-caption text-light-on-surface-muted">Mobile Top Bar (56px)</div>
+            <div class="h-14 px-space-4 flex items-center justify-between bg-light-surface-card dark:bg-dark-surface-card">
+              <div class="flex items-center gap-space-2">
+                <button type="button" aria-label="Back" class="w-9 h-9 rounded inline-flex items-center justify-center"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+                <span class="font-title text-title-md">My Deliveries</span>
+              </div>
+              <div class="flex items-center gap-space-1">
+                <button type="button" aria-label="Notifications" class="w-9 h-9 rounded inline-flex items-center justify-center"><i data-lucide="bell" class="w-5 h-5"></i></button>
+                <button type="button" aria-label="Menu" class="w-9 h-9 rounded inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-5 h-5"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Bottom Tab Bar -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-space-4">
+            <div class="border border-light-border dark:border-dark-border rounded-md overflow-hidden">
+              <div class="px-space-3 py-space-1 bg-light-surface dark:bg-dark-surface font-caption text-caption text-light-on-surface-muted">Bottom Tab Bar · Delivery Boy</div>
+              <nav class="grid grid-cols-5 py-space-2 bg-light-surface-card dark:bg-dark-surface-card">
+                <button type="button" class="flex flex-col items-center gap-0.5 text-brand-emerald"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[11px] font-medium">Today</span></button>
+                <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="package-check" class="w-5 h-5"></i><span class="text-[11px]">Pickup</span></button>
+                <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="map-pin" class="w-5 h-5"></i><span class="text-[11px]">Route</span></button>
+                <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="indian-rupee" class="w-5 h-5"></i><span class="text-[11px]">Collect</span></button>
+                <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="user" class="w-5 h-5"></i><span class="text-[11px]">Profile</span></button>
+              </nav>
+            </div>
+
+            <div class="border border-light-border dark:border-dark-border rounded-md overflow-hidden">
+              <div class="px-space-3 py-space-1 bg-light-surface dark:bg-dark-surface font-caption text-caption text-light-on-surface-muted">Bottom Tab Bar · Retail Shopkeeper</div>
+              <nav class="grid grid-cols-5 py-space-2 bg-light-surface-card dark:bg-dark-surface-card">
+                <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[11px]">Home</span></button>
+                <button type="button" class="flex flex-col items-center gap-0.5 text-brand-emerald"><i data-lucide="pill" class="w-5 h-5"></i><span class="text-[11px] font-medium">Catalogue</span></button>
+                <button type="button" class="relative flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="shopping-cart" class="w-5 h-5"></i><span class="text-[11px]">Cart (3)</span></button>
+                <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="clipboard-list" class="w-5 h-5"></i><span class="text-[11px]">Orders</span></button>
+                <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted"><i data-lucide="wallet" class="w-5 h-5"></i><span class="text-[11px]">Account</span></button>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: SEARCH, FILTERS, TABLES, MOBILE RECORD CARDS & KPI CARDS -->
+    <section class="space-y-space-6">
+      <div class="flex items-baseline justify-between border-b border-light-border dark:border-dark-border pb-space-2">
+        <h2 class="font-headline text-headline-md">B. Search, Filters, Data Tables, Mobile Record Cards &amp; KPI Cards</h2>
+        <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Clear / Loading / No-results / Sortable / Selectable</span>
+      </div>
+
+      <!-- Search Input States + Filter Chips -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-4">
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 space-y-space-3">
+          <p class="font-label text-label-md">Search Input · Clearable</p>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-light-on-surface-muted"></i>
+            <input type="text" value="Azithral 500" class="w-full min-h-[40px] pl-space-10 pr-space-10 rounded border border-brand-emerald bg-light-surface-card dark:bg-dark-surface text-body-md">
+            <button type="button" aria-label="Clear search" class="absolute right-2.5 top-2.5 w-5 h-5 rounded-full bg-light-surface dark:bg-dark-surface-card inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-on-surface"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 space-y-space-3">
+          <p class="font-label text-label-md">Search Input · Loading</p>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-light-on-surface-muted"></i>
+            <input type="text" value="Paracetamol" class="w-full min-h-[40px] pl-space-10 pr-space-10 rounded border border-light-border-strong dark:border-dark-border-strong bg-light-surface-card dark:bg-dark-surface text-body-md">
+            <i data-lucide="loader-2" class="w-4 h-4 absolute right-3 top-3 text-brand-emerald animate-spin"></i>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 space-y-space-3">
+          <p class="font-label text-label-md">Search Input · No Results</p>
+          <div class="p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-center justify-between gap-space-2">
+            <span class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary">No SKUs matched &#34;XYZ-999&#34;</span>
+            <button type="button" class="font-label text-label-md text-brand-emerald hover:underline">Reset filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Chips + Filter Drawer Preview -->
+      <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 flex flex-wrap items-center justify-between gap-space-3">
+        <div class="flex flex-wrap items-center gap-space-2">
+          <span class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary mr-space-1">Active Filters:</span>
+          <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-light-primary-container text-light-on-primary-container font-caption text-caption font-medium">Category: Antibiotics <button type="button" aria-label="Remove filter"><i data-lucide="x" class="w-3 h-3"></i></button></span>
+          <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-warning-container text-on-warning-container font-caption text-caption font-medium">Expiry: &lt; 60 Days <button type="button" aria-label="Remove filter"><i data-lucide="x" class="w-3 h-3"></i></button></span>
+          <button type="button" class="font-caption text-caption text-light-on-surface-muted hover:text-brand-emerald ml-space-2">Clear all</button>
+        </div>
+        <button type="button" class="inline-flex items-center gap-space-2 px-space-3 py-space-1.5 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Open Filter Drawer</button>
+      </div>
+
+      <!-- Desktop Data Table + Mobile Record Card Equivalent -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-space-6">
+        <div class="xl:col-span-2 bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg overflow-hidden">
+          <div class="px-space-4 py-space-3 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+            <span class="font-title text-title-md">Desktop DataTable (Sortable, Selectable, Row Actions)</span>
+            <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">1 selected · Demo Data</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border font-label text-label-md">
+                <tr>
+                  <th class="w-10 px-space-4 py-space-3"><input type="checkbox" aria-label="Select all" class="rounded text-brand-emerald"></th>
+                  <th class="px-space-4 py-space-3">Order Ref <i data-lucide="arrow-up-down" class="w-3 h-3 inline ml-1"></i></th>
+                  <th class="px-space-4 py-space-3">Retail Shopkeeper</th>
+                  <th class="px-space-4 py-space-3 text-right">Amount</th>
+                  <th class="px-space-4 py-space-3">Status</th>
+                  <th class="px-space-4 py-space-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-border dark:divide-dark-border font-body text-body-md">
+                <tr aria-selected="true" class="bg-light-primary-container/40 dark:bg-dark-primary-container/20">
+                  <td class="px-space-4 py-space-3"><input type="checkbox" checked aria-label="Select ORD-0842" class="rounded text-brand-emerald"></td>
+                  <td class="px-space-4 py-space-3 font-mono text-mono-sm">ORD-WB-0842</td>
+                  <td class="px-space-4 py-space-3">New Bengal Medical Hall</td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums font-medium">₹18,940.00</td>
+                  <td class="px-space-4 py-space-3"><span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-caption text-caption"><i data-lucide="clock" class="w-3 h-3"></i> Picking</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><button type="button" aria-label="Row actions" class="p-1 rounded hover:bg-light-surface dark:hover:bg-dark-surface"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button></td>
+                </tr>
+                <tr class="hover:bg-light-surface/60 dark:hover:bg-dark-surface/60">
+                  <td class="px-space-4 py-space-3"><input type="checkbox" aria-label="Select ORD-0841" class="rounded text-brand-emerald"></td>
+                  <td class="px-space-4 py-space-3 font-mono text-mono-sm">ORD-WB-0841</td>
+                  <td class="px-space-4 py-space-3">Ma Tara Pharmacy, Salt Lake</td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums font-medium">₹24,150.00</td>
+                  <td class="px-space-4 py-space-3"><span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-success-container text-on-success-container font-caption text-caption"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Delivered</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><button type="button" aria-label="Row actions" class="p-1 rounded hover:bg-light-surface dark:hover:bg-dark-surface"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-space-4 py-space-3 border-t border-light-border dark:border-dark-border flex items-center justify-between font-caption text-caption">
+            <span>Showing 1–2 of 48 records</span>
+            <div class="flex items-center gap-space-1">
+              <button type="button" class="px-space-2 py-1 rounded border border-light-border dark:border-dark-border">Prev</button>
+              <button type="button" class="px-space-2 py-1 rounded bg-brand-emerald text-on-success">1</button>
+              <button type="button" class="px-space-2 py-1 rounded border border-light-border dark:border-dark-border">2</button>
+              <button type="button" class="px-space-2 py-1 rounded border border-light-border dark:border-dark-border">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile RecordCard Equivalent -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 space-y-space-3">
+          <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Mobile RecordCard (&lt;768px equivalent)</p>
+          <div class="border border-light-border dark:border-dark-border rounded p-space-4 space-y-space-3">
+            <div class="flex items-start justify-between gap-space-2">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">ORD-WB-0842</span>
+                <h3 class="font-title text-title-md">New Bengal Medical Hall</h3>
+              </div>
+              <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-caption text-caption"><i data-lucide="clock" class="w-3 h-3"></i> Picking</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md tabular-nums">
+              <span class="text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Howrah · 4 Cartons</span>
+              <span class="font-semibold">₹18,940.00</span>
+            </div>
+            <div class="flex gap-space-2 pt-space-2 border-t border-light-border dark:border-dark-border">
+              <button type="button" class="flex-1 min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-md">Verify Pick</button>
+              <button type="button" aria-label="More" class="w-10 h-10 rounded border border-light-border-strong dark:border-dark-border-strong inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: FEEDBACK, OVERLAYS, TIMELINE, SKELETONS & FILE UPLOAD -->
+    <section class="space-y-space-6">
+      <div class="flex items-baseline justify-between border-b border-light-border dark:border-dark-border pb-space-2">
+        <h2 class="font-headline text-headline-md">C. Stepper, Timeline, SideDrawer, Dialogs, Feedback &amp; File Upload</h2>
+        <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Auditable states &amp; recovery</span>
+      </div>
+
+      <!-- Progress Stepper + Audit Timeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-4">
+          <p class="font-title text-title-md">Progress Stepper (Order Lifecycle)</p>
+          <div class="flex items-center justify-between gap-space-1">
+            <div class="flex-1 text-center"><div class="h-2 rounded-full bg-brand-emerald mb-space-1"></div><span class="font-caption text-caption font-medium">Placed</span></div>
+            <div class="flex-1 text-center"><div class="h-2 rounded-full bg-brand-emerald mb-space-1"></div><span class="font-caption text-caption font-medium">FEFO</span></div>
+            <div class="flex-1 text-center"><div class="h-2 rounded-full bg-brand-emerald mb-space-1"></div><span class="font-caption text-caption font-medium">Packed</span></div>
+            <div class="flex-1 text-center"><div class="h-2 rounded-full bg-info mb-space-1"></div><span class="font-caption text-caption font-semibold text-info dark:text-info-container">In Transit</span></div>
+            <div class="flex-1 text-center"><div class="h-2 rounded-full bg-light-border dark:bg-dark-border mb-space-1"></div><span class="font-caption text-caption text-light-on-surface-muted">Delivered</span></div>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+          <p class="font-title text-title-md">Activity Timeline</p>
+          <ol class="space-y-space-3 border-l-2 border-light-border dark:border-dark-border pl-space-4">
+            <li class="relative"><span class="w-2.5 h-2.5 rounded-full bg-brand-emerald absolute -left-[21px] top-1.5"></span><p class="font-body text-body-md">FEFO batches allocated by <strong>Anirban Roy</strong></p><span class="font-caption text-caption text-light-on-surface-muted">14 Dec 2026 · 09:42 AM</span></li>
+            <li class="relative"><span class="w-2.5 h-2.5 rounded-full bg-info absolute -left-[21px] top-1.5"></span><p class="font-body text-body-md">Challan #CH-412 dispatched via <strong>Subhasish Das</strong></p><span class="font-caption text-caption text-light-on-surface-muted">14 Dec 2026 · 10:15 AM</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- SideDrawer (Header, Content, Sticky Footer) + Confirmation Dialog + Error Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-6">
+        <!-- SideDrawer -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border-strong dark:border-dark-border-strong rounded-lg shadow-lg flex flex-col justify-between overflow-hidden">
+          <div class="px-space-5 py-space-4 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+            <div>
+              <span class="font-caption text-caption text-brand-emerald font-medium">SideDrawer</span>
+              <h3 class="font-title text-title-md">Stock Adjustment</h3>
+            </div>
+            <button type="button" aria-label="Close drawer" class="w-8 h-8 rounded border border-light-border dark:border-dark-border inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="p-space-5 space-y-space-3">
+            <div class="p-space-3 rounded bg-light-surface dark:bg-dark-surface font-mono text-mono-sm">Batch: B-2609-A · Avail: 120</div>
+            <label class="flex flex-col gap-space-1">
+              <span class="font-label text-label-md">Reason Code <span class="text-danger dark:text-danger-container">*</span></span>
+              <select class="min-h-[38px] rounded border border-light-border-strong dark:border-dark-border-strong bg-light-surface-card dark:bg-dark-surface text-body-md"><option>Damaged in handling</option></select>
+            </label>
+          </div>
+          <div class="px-space-5 py-space-3 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border flex justify-end gap-space-2">
+            <button type="button" class="px-space-3 py-space-1.5 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md">Cancel</button>
+            <button type="button" class="px-space-3 py-space-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Apply Adjustment</button>
+          </div>
+        </div>
+
+        <!-- Confirmation Dialog + Toast -->
+        <div class="space-y-space-4">
+          <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border-strong dark:border-dark-border-strong rounded-lg p-space-5 shadow-lg space-y-space-3">
+            <div class="flex items-center gap-space-2"><i data-lucide="alert-triangle" class="w-5 h-5 text-danger dark:text-danger-container"></i><h3 class="font-title text-title-md">Cancel Order ORD-WB-0842?</h3></div>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Reserved FEFO stock (40 strips) will be released back to warehouse inventory. This cannot be undone.</p>
+            <div class="flex justify-end gap-space-2 pt-space-2">
+              <button type="button" class="px-space-3 py-space-1.5 rounded border border-light-border-strong font-label text-label-md">Keep Order</button>
+              <button type="button" class="px-space-3 py-space-1.5 rounded bg-danger text-on-danger font-label text-label-md">Confirm Cancel</button>
+            </div>
+          </div>
+
+          <div class="p-space-3 rounded-md bg-light-on-surface text-light-surface-card shadow-lg flex items-center justify-between gap-space-3">
+            <div class="flex items-center gap-space-2 font-caption text-caption"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald"></i><span>Toast: Payment receipt #RCP-408 saved</span></div>
+            <button type="button" aria-label="Dismiss"><i data-lucide="x" class="w-3.5 h-3.5 opacity-70"></i></button>
+          </div>
+        </div>
+
+        <!-- Inline Alerts & Error Panel -->
+        <div class="space-y-space-3">
+          <div role="alert" class="p-space-3 rounded bg-success-container text-on-success-container flex items-start gap-space-2 font-caption text-caption"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i><span><strong>Success:</strong> Inward purchase entry #PUR-209 posted 4 new batches.</span></div>
+          <div role="alert" class="p-space-3 rounded bg-warning-container text-on-warning-container flex items-start gap-space-2 font-caption text-caption"><i data-lucide="clock" class="w-4 h-4 shrink-0 mt-0.5"></i><span><strong>Warning:</strong> Offline mode — POD evidence queued for sync.</span></div>
+          <div role="alert" class="p-space-4 rounded-lg border border-danger/30 bg-danger-container text-on-danger-container space-y-space-2">
+            <div class="flex items-center gap-space-2 font-title text-title-md"><i data-lucide="wifi-off" class="w-4 h-4"></i> Error Panel: Unable to load ledger</div>
+            <p class="font-caption text-caption">Ref: ERR-GQL-503. Please check your connection and retry.</p>
+            <button type="button" class="px-space-3 py-space-1 rounded bg-danger text-on-danger font-label text-label-md">Retry</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skeletons + Empty State + File Upload (Progress & Error) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-6">
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+          <p class="font-title text-title-md">Skeleton Variants (Card &amp; Table)</p>
+          <div class="space-y-space-2">
+            <div class="h-4 w-1/3 rounded bg-light-border dark:bg-dark-border animate-pulse"></div>
+            <div class="h-8 w-2/3 rounded bg-light-border dark:bg-dark-border animate-pulse"></div>
+            <div class="h-10 w-full rounded bg-light-border dark:bg-dark-border animate-pulse mt-space-3"></div>
+            <div class="h-10 w-full rounded bg-light-border dark:bg-dark-border animate-pulse"></div>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 flex flex-col items-center justify-center text-center gap-space-3">
+          <span class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center"><i data-lucide="package-open" class="w-5 h-5"></i></span>
+          <div>
+            <p class="font-title text-title-md">Empty State: No orders in queue</p>
+            <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-1">All placed orders have been allocated via FEFO.</p>
+          </div>
+          <button type="button" class="px-space-3 py-space-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">View Confirmed Orders</button>
+        </div>
+
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+          <p class="font-title text-title-md">File Upload (KYC / POD Photo)</p>
+          <div class="p-space-3 rounded border border-light-border dark:border-dark-border space-y-space-1">
+            <div class="flex justify-between font-caption text-caption"><span>drug_license_20B.pdf</span><span class="tabular-nums text-brand-emerald">72%</span></div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface dark:bg-dark-surface overflow-hidden"><div class="h-full bg-brand-emerald" style="width:72%"></div></div>
+          </div>
+          <div class="p-space-3 rounded border border-danger bg-danger-container/30 flex items-center justify-between font-caption text-caption text-danger dark:text-danger-container">
+            <span>shop_stamp.jpg · Upload failed (&gt;5MB)</span>
+            <button type="button" class="font-semibold underline">Retry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: PHARMACEUTICAL WHOLESALE DOMAIN COMPONENTS -->
+    <section class="space-y-space-6">
+      <div class="flex items-baseline justify-between border-b border-light-border dark:border-dark-border pb-space-2">
+        <h2 class="font-headline text-headline-md">D. Pharmaceutical Wholesale Domain Components (Demo Data)</h2>
+        <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Role-scoped · Server-authoritative</span>
+      </div>
+
+      <!-- Product Card, Product Row, Quantity Stepper -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-6">
+        <!-- Product Card -->
+        <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 flex flex-col justify-between gap-space-3">
+          <div>
+            <div class="flex items-center justify-between mb-space-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">ProductCard · Chemist</span>
+              <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-caption text-caption"><i data-lucide="package-check" class="w-3 h-3"></i> In Stock</span>
+            </div>
+            <h3 class="font-title text-title-md">Pan-D Capsule PR</h3>
+            <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Pantoprazole + Domperidone · 15s Strip · Alkem</p>
+            <span class="mt-space-2 inline-block px-space-2 py-0.5 rounded bg-warning-container text-on-warning-container font-caption text-caption font-medium">Scheme: Buy 20 + 2 Free</span>
+          </div>
+          <div class="pt-space-3 border-t border-light-border dark:border-dark-border flex items-center justify-between gap-space-2">
+            <div>
+              <p class="font-caption text-caption text-light-on-surface-muted">Trade Rate (Demo)</p>
+              <p class="font-title text-title-md tabular-nums text-brand-emerald">₹142.50 <span class="font-caption text-caption line-through text-light-on-surface-muted">MRP ₹210.00</span></p>
+            </div>
+            <!-- Quantity Stepper -->
+            <div class="inline-flex items-center border border-light-border-strong dark:border-dark-border-strong rounded overflow-hidden">
+              <button type="button" aria-label="Decrease quantity" class="w-8 h-8 inline-flex items-center justify-center hover:bg-light-surface dark:hover:bg-dark-surface"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+              <span class="w-10 text-center font-label text-label-md tabular-nums">10</span>
+              <button type="button" aria-label="Increase quantity" class="w-8 h-8 inline-flex items-center justify-center hover:bg-light-surface dark:hover:bg-dark-surface"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product Row + Quantity Stepper States -->
+        <div class="lg:col-span-2 bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 space-y-space-4">
+          <p class="font-title text-title-md">ProductRow &amp; QuantityStepper Variants</p>
+          <div class="p-space-3 rounded border border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-space-3">
+            <div>
+              <p class="font-label text-label-lg">Telma 40 Tablet <span class="font-caption text-caption text-light-on-surface-muted">(15s Strip · Glenmark)</span></p>
+              <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">Trade: ₹158.00 · MRP: ₹224.00 · HSN 3004</p>
+            </div>
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-caption text-caption"><i data-lucide="alert-triangle" class="w-3 h-3"></i> Low Stock</span>
+            <div class="inline-flex items-center border border-light-border-strong rounded overflow-hidden">
+              <button type="button" disabled aria-label="Minimum reached" class="w-8 h-8 inline-flex items-center justify-center opacity-40"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+              <span class="w-10 text-center font-label text-label-md tabular-nums">1</span>
+              <button type="button" aria-label="Increase" class="w-8 h-8 inline-flex items-center justify-center hover:bg-light-surface"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <div class="p-space-3 rounded border border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-space-3 opacity-60">
+            <div>
+              <p class="font-label text-label-lg">Dolo 650 Tablet <span class="font-caption text-caption">(15s Strip · Micro Labs)</span></p>
+              <p class="font-caption text-caption tabular-nums">Trade: ₹24.10 · MRP: ₹33.75</p>
+            </div>
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-caption text-caption"><i data-lucide="x-circle" class="w-3 h-3"></i> Out of Stock</span>
+            <button type="button" disabled class="px-space-3 py-space-1.5 rounded border border-light-border font-label text-label-md">Unavailable</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batch/Expiry Card + FEFO Allocation Row + Order Card & Order Item Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-4">
+          <p class="font-title text-title-md">Batch/Expiry Card &amp; FEFO Allocation Row</p>
+          <div class="p-space-3 rounded border border-warning/40 bg-warning-container/20 flex items-center justify-between gap-space-3">
+            <div>
+              <span class="font-mono text-mono-sm">BATCH-AZ5-2607 · Rack B-12</span>
+              <p class="font-label text-label-lg">Azithral 500 Tablet (5s Strip)</p>
+              <p class="font-caption text-caption tabular-nums">Avail: 85 · Reserved: 15 · Exp: Feb 2027</p>
+            </div>
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-1 rounded-full bg-warning-container text-on-warning-container font-caption text-caption font-medium"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 58 Days Left</span>
+          </div>
+
+          <div class="border border-light-border dark:border-dark-border rounded divide-y divide-light-border dark:divide-dark-border font-body text-body-md tabular-nums">
+            <div class="p-space-3 flex items-center justify-between gap-space-2">
+              <div><span class="font-mono text-mono-sm">B-2607-A</span> · Exp Feb 2027</div>
+              <span class="text-success dark:text-dark-on-primary-container font-medium">Allocate 20 / 85</span>
+              <span class="px-space-2 py-0.5 rounded-full bg-success-container text-on-success-container font-caption text-caption">FEFO #1</span>
+            </div>
+            <div class="p-space-3 flex items-center justify-between gap-space-2 bg-danger-container/20 dark:bg-dark-surface">
+              <div><span class="font-mono text-mono-sm">B-2510-E</span> · Exp Oct 2026</div>
+              <span class="text-danger dark:text-danger-container">0 / 12</span>
+              <span class="px-space-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-caption text-caption">Excluded: Expired</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Card & Order Item Row -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">OrderCard · ORD-WB-2026-0842</span>
+              <h3 class="font-title text-title-md">Ma Tara Pharmacy, Salt Lake</h3>
+            </div>
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-1 rounded-full bg-info-container text-on-info-container font-caption text-caption font-medium"><i data-lucide="package" class="w-3.5 h-3.5"></i> Packed (3 Cartons)</span>
+          </div>
+          <div class="border border-light-border dark:border-dark-border rounded divide-y divide-light-border dark:divide-dark-border">
+            <div class="p-space-3 flex items-center justify-between text-body-md tabular-nums">
+              <div>
+                <p class="font-label text-label-md">Augmentin 625 Duo (10s)</p>
+                <p class="font-caption text-caption text-light-on-surface-muted">Qty: 20 + 2 Free · Batch B-2609-A</p>
+              </div>
+              <span class="font-medium">₹3,368.00</span>
+            </div>
+            <div class="p-space-3 flex items-center justify-between text-body-md tabular-nums">
+              <div>
+                <p class="font-label text-label-md">Pan-D Capsule PR (15s)</p>
+                <p class="font-caption text-caption text-light-on-surface-muted">Qty: 40 · Batch B-2701-C</p>
+              </div>
+              <span class="font-medium">₹5,700.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Run/Stop Card + Signature Capture Panel + GST Breakdown / Invoice Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-6">
+        <!-- Delivery Run/Stop Card -->
+        <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-muted">DeliveryStopCard · Stop #2 of 6</span>
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-info-container text-on-info-container font-caption text-caption"><i data-lucide="truck" class="w-3 h-3"></i> In Transit</span>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md">New Bengal Medical Hall</h3>
+            <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary">42 GT Road, Howrah Maidan · +91 98301 44510</p>
+            <p class="font-mono text-mono-sm mt-space-1">Challan #CH-412 · 4 Cartons · COD/UPI: ₹18,940.00</p>
+          </div>
+          <div class="flex gap-space-2 pt-space-2">
+            <button type="button" class="flex-1 min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-md">Arrive &amp; POD</button>
+            <button type="button" class="min-h-[44px] px-space-3 rounded border border-danger text-danger dark:text-danger-container font-label text-label-md">Failed</button>
+          </div>
+        </article>
+
+        <!-- Signature Capture Panel -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md">Signature Capture Panel (POD)</span>
+            <button type="button" class="font-caption text-caption text-light-on-surface-muted hover:text-danger">Clear</button>
+          </div>
+          <div class="h-28 rounded border-2 border-dashed border-light-border-strong dark:border-dark-border-strong bg-light-surface dark:bg-dark-surface flex flex-col items-center justify-center text-light-on-surface-muted gap-space-1">
+            <i data-lucide="pen-tool" class="w-5 h-5 text-brand-emerald"></i>
+            <span class="font-caption text-caption">Shopkeeper signature canvas (44px+ touch area)</span>
+          </div>
+          <div class="flex items-center justify-between font-caption text-caption">
+            <span>Receiver: <strong>S. Chatterjee</strong></span>
+            <span class="inline-flex items-center gap-space-1 text-warning dark:text-warning-container"><i data-lucide="cloud-off" class="w-3.5 h-3.5"></i> Pending Sync</span>
+          </div>
+        </div>
+
+        <!-- GST Breakdown & Invoice Summary -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-space-2">
+            <span class="font-title text-title-md">GST Breakdown &amp; Invoice Summary</span>
+            <span class="font-caption text-caption text-light-on-surface-muted">Demo Data</span>
+          </div>
+          <div class="space-y-space-1 font-body text-body-md tabular-nums">
+            <div class="flex justify-between"><span class="text-light-on-surface-secondary">Taxable Value (HSN 3004)</span><span>₹16,910.71</span></div>
+            <div class="flex justify-between"><span class="text-light-on-surface-secondary">Trade Discount (5%)</span><span class="text-success">-₹845.54</span></div>
+            <div class="flex justify-between"><span class="text-light-on-surface-secondary">CGST (6.0%)</span><span>₹1,014.64</span></div>
+            <div class="flex justify-between"><span class="text-light-on-surface-secondary">SGST (6.0%)</span><span>₹1,014.65</span></div>
+          </div>
+          <div class="flex justify-between items-baseline pt-space-2 border-t border-light-border dark:border-dark-border font-title text-title-md tabular-nums">
+            <span>Grand Total</span>
+            <span class="text-brand-emerald">₹18,940.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method Selector & Receipt + Credit Limit Meter & Ledger Entry Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <!-- Payment Method Selector & Receipt -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-4">
+          <p class="font-title text-title-md">Payment Method Selector &amp; Receipt</p>
+          <div class="grid grid-cols-4 gap-space-2">
+            <button type="button" class="p-space-2 rounded border-2 border-brand-emerald bg-light-primary-container text-light-on-primary-container font-label text-label-md flex flex-col items-center gap-space-1"><i data-lucide="smartphone" class="w-4 h-4"></i> UPI</button>
+            <button type="button" class="p-space-2 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md flex flex-col items-center gap-space-1"><i data-lucide="banknote" class="w-4 h-4"></i> Cash</button>
+            <button type="button" class="p-space-2 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md flex flex-col items-center gap-space-1"><i data-lucide="landmark" class="w-4 h-4"></i> Bank</button>
+            <button type="button" class="p-space-2 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md flex flex-col items-center gap-space-1"><i data-lucide="file-check" class="w-4 h-4"></i> Cheque</button>
+          </div>
+          <div class="p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-center justify-between">
+            <div>
+              <p class="font-mono text-mono-sm">Receipt #RCP-2026-408 · UTR 434918273611</p>
+              <p class="font-caption text-caption text-light-on-surface-muted">Ma Tara Pharmacy · 14 Dec 2026</p>
+            </div>
+            <span class="font-title text-title-md tabular-nums text-success dark:text-dark-on-primary-container">₹20,000.00</span>
+          </div>
+        </div>
+
+        <!-- Credit Limit Meter & Ledger Entry Row -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-4">
+          <div>
+            <div class="flex items-center justify-between mb-space-1">
+              <span class="font-title text-title-md">Credit Limit Meter</span>
+              <span class="font-caption text-caption text-warning dark:text-warning-container font-medium">78% Used · ₹1,10,000.00 Available</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border overflow-hidden">
+              <div class="h-full bg-warning rounded-full" style="width:78%"></div>
+            </div>
+          </div>
+          <div class="border border-light-border dark:border-dark-border rounded divide-y divide-light-border dark:divide-dark-border font-body text-body-md tabular-nums">
+            <div class="p-space-3 flex items-center justify-between">
+              <div><span class="font-mono text-mono-sm">12 Dec · INV-119</span> <span class="text-light-on-surface-muted">GST Invoice</span></div>
+              <span class="text-danger dark:text-danger-container">+₹18,940.00 Dr</span>
+              <span class="font-semibold">₹43,440.00</span>
+            </div>
+            <div class="p-space-3 flex items-center justify-between">
+              <div><span class="font-mono text-mono-sm">14 Dec · RCP-408</span> <span class="text-light-on-surface-muted">UPI Receipt</span></div>
+              <span class="text-success dark:text-dark-on-primary-container">-₹20,000.00 Cr</span>
+              <span class="font-semibold">₹23,440.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+</body></html>

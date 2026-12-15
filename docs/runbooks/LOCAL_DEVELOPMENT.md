@@ -1,0 +1,62 @@
+# Local Development Runbook
+
+## Prerequisites
+
+- Git
+- Docker Engine and Docker Compose plugin
+- Python version compatible with `backend/pyproject.toml` (project baseline: Python 3.12+)
+- Node.js version compatible with `frontend/package.json` (project baseline: Node 20+)
+- Android Studio and required Android SDK/JDK for the Android app
+
+## Setup
+
+```bash
+git clone <repository-url>
+cd pharmacy-fantasy
+cp .env.example .env
+```
+
+Edit `.env`; use local-only credentials and never reuse production secrets.
+
+## Docker workflow
+
+```bash
+docker compose up --build -d
+docker compose ps
+docker compose logs -f backend
+docker compose exec backend alembic upgrade head
+```
+
+Create the initial Super Admin using the interactive setup command documented in the root README. Do not seed a known production password.
+
+## Backend workflow
+
+```bash
+cd backend
+python -m venv .venv
+# Activate the virtual environment.
+pip install -e '.[dev]'
+alembic upgrade head
+uvicorn app.main:app --reload
+pytest
+```
+
+## Frontend workflow
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Android workflow
+
+Open `apps/chemist-android/` in Android Studio, sync Gradle, select the app run configuration and use an emulator/device.
+
+## Troubleshooting
+
+- Check `.env` values and service health before debugging application code.
+- Confirm PostgreSQL and Redis are healthy.
+- Inspect `docker compose logs <service>`.
+- Re-run migrations after pulling schema changes.
+- If dependencies cannot be downloaded, record that tests/builds were not run; do not report them as passed.

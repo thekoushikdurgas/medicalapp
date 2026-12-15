@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Fantasy — WCAG 2.1 AA Accessibility &amp; Usability Review</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <a href="#audit-main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-3 focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:ring-2 focus:ring-offset-2 focus:ring-light-primary font-label text-label-md">
+    Skip to accessibility audit findings
+  </a>
+
+  <header class="bg-light-surface-card border-b border-light-border px-space-8 py-space-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-6">
+      <div>
+        <div class="flex flex-wrap items-center gap-space-2 mb-space-3">
+          <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+            WCAG 2.1 AA Target
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-info-container text-on-info-container font-label text-label-md">
+            <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+            310 UI Kit &amp; Screen Files Audited
+          </span>
+        </div>
+        <h1 class="font-display text-display-lg text-light-on-surface">Pharmacy Fantasy — Accessibility &amp; Usability Review</h1>
+        <p class="font-body text-body-lg text-light-on-surface-secondary mt-space-2 max-w-3xl">
+          Rigorous WCAG 2.1 AA audit across all 13 accessibility and usability criteria, showing exact failed patterns from the UI kit alongside corrected, production-ready variants that preserve 100% of wholesale pharmacy business data.
+        </p>
+      </div>
+
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-space-3 shrink-0">
+        <div class="p-space-4 rounded-lg bg-light-surface border border-light-border">
+          <dt class="font-caption text-caption text-light-on-surface-muted">Criteria Checked</dt>
+          <dd class="font-kpi text-kpi-value tabular-nums text-light-on-surface mt-space-1">13</dd>
+        </div>
+        <div class="p-space-4 rounded-lg bg-danger-container/50 border border-danger/30">
+          <dt class="font-caption text-caption text-on-danger-container">Systemic Gaps</dt>
+          <dd class="font-kpi text-kpi-value tabular-nums text-on-danger-container mt-space-1">9</dd>
+        </div>
+        <div class="p-space-4 rounded-lg bg-warning-container/60 border border-warning/30">
+          <dt class="font-caption text-caption text-on-warning-container">Partial / Scoped</dt>
+          <dd class="font-kpi text-kpi-value tabular-nums text-on-warning-container mt-space-1">4</dd>
+        </div>
+        <div class="p-space-4 rounded-lg bg-success-container/60 border border-success/30">
+          <dt class="font-caption text-caption text-on-success-container">Kit Fixes Applied</dt>
+          <dd class="font-kpi text-kpi-value tabular-nums text-on-success-container mt-space-1">13</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <nav aria-label="Audit sections" class="bg-light-surface-card border-b border-light-border px-space-8 py-space-3 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-space-2">
+      <a href="#c1-contrast" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">1. Contrast</a>
+      <a href="#c2-touch" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">2. Touch Targets</a>
+      <a href="#c3-focus" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">3. Focus</a>
+      <a href="#c4-labels" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">4. Labels</a>
+      <a href="#c5-landmarks" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">5. Landmarks</a>
+      <a href="#c6-status" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">6. Status</a>
+      <a href="#c7-tables" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">7. Tables</a>
+      <a href="#c8-dialogs" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">8. Dialogs</a>
+      <a href="#c9-errors" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">9. Errors</a>
+      <a href="#c10-motion" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">10. Motion</a>
+      <a href="#c11-sr" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">11. Screen Reader</a>
+      <a href="#c12-bengali" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">12. Bengali</a>
+      <a href="#c13-dense" class="inline-flex items-center min-h-[44px] px-space-3 rounded text-label-md font-label text-light-on-surface-secondary hover:bg-light-surface hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">13. Dense Data</a>
+    </div>
+  </nav>
+
+  <main id="audit-main" class="max-w-7xl mx-auto px-space-8 py-space-8 space-y-space-8">
+
+    <!-- 1. Text Contrast and Control Contrast -->
+    <section id="c1-contrast" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">01 · WCAG 1.4.3 (4.5:1 Text) &amp; 1.4.11 (3:1 UI Controls)</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Text Contrast &amp; Control Border Contrast</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Audit found 32 files using <code class="font-mono text-mono-sm">bg-brand-emerald</code> (#059669) with white text (3.77:1 — fails 4.5:1), input borders using <code class="font-mono text-mono-sm">light-border-strong</code> (#CBD5E1, 1.61:1 — fails 3:1), and dark-mode error text using <code class="font-mono text-mono-sm">dark:text-danger-container</code> (#450A0A on #1E293B).
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md shrink-0">
+          <i data-lucide="alert-octagon" class="w-4 h-4" aria-hidden="true"></i>
+          Failed in 32+ files · Fixed in tokens
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="p-space-5 rounded-lg bg-danger-container/20 border border-danger/30 space-y-space-4">
+          <div class="flex items-center gap-space-2 text-danger font-label text-label-md">
+            <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+            Failed Pattern (Before)
+          </div>
+          <div class="flex flex-wrap items-center gap-space-3">
+            <button type="button" class="min-h-[40px] px-space-4 rounded bg-brand-emerald text-white font-label text-label-md">
+              Approve Order (3.77:1 Fail)
+            </button>
+            <input type="text" value="19AABCU9603R1ZM" aria-label="Failed border example" class="min-h-[40px] px-space-3 rounded border border-light-border-strong bg-white text-body-md font-mono">
+          </div>
+          <div class="p-space-3 rounded bg-dark-surface-card text-danger-container font-caption text-caption border border-dark-border">
+            Dark mode error text using <code class="font-mono">dark:text-danger-container</code> renders low-contrast dark-on-dark or mismatched semantic tone.
+          </div>
+        </div>
+
+        <div class="p-space-5 rounded-lg bg-success-container/20 border border-success/30 space-y-space-4">
+          <div class="flex items-center gap-space-2 text-success font-label text-label-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+            Corrected WCAG 2.1 AA Variant (After)
+          </div>
+          <div class="flex flex-wrap items-center gap-space-3">
+            <button type="button" class="min-h-[44px] px-space-4 rounded bg-light-primary text-light-on-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              Approve Order (5.48:1 Pass)
+            </button>
+            <input type="text" value="19AABCU9603R1ZM" aria-label="Corrected 3.85:1 border example" class="min-h-[44px] px-space-3 rounded border border-light-border-control bg-white text-body-md font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </div>
+          <div class="p-space-3 rounded bg-dark-surface-card text-dark-on-danger-container font-caption text-caption border border-dark-border">
+            Dark mode error text uses <code class="font-mono">dark:text-dark-on-danger-container</code> (#FCA5A5 on #1E293B = 9.4:1 Pass).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Minimum Practical Touch Targets -->
+    <section id="c2-touch" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">02 · WCAG 2.5.5 / 2.5.8 · Practical 44×44px Operational Targets</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Minimum Practical Touch Targets</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Audit found 126 files with <code class="font-mono text-mono-sm">w-6 h-6</code>, <code class="font-mono text-mono-sm">w-7 h-7</code>, or <code class="font-mono text-mono-sm">w-8 h-8</code> interactive buttons/toggles, and base <code class="font-mono text-mono-sm">button.html</code> / <code class="font-mono text-mono-sm">input-field.html</code> using <code class="font-mono text-mono-sm">min-h-[40px]</code>.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md shrink-0">
+          <i data-lucide="alert-octagon" class="w-4 h-4" aria-hidden="true"></i>
+          126 files affected · Kit upgraded to 44px
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="p-space-5 rounded-lg bg-danger-container/20 border border-danger/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-danger font-label text-label-md">
+            <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+            Failed Pattern (32×32px packed row actions)
+          </div>
+          <div class="flex items-center gap-1 bg-light-surface-card p-space-3 rounded border border-light-border">
+            <span class="font-body text-body-md mr-auto">Augmentin 625 Duo</span>
+            <button type="button" aria-label="Decrease" class="w-7 h-7 rounded border border-light-border text-xs flex items-center justify-center">-</button>
+            <span class="px-2 font-mono text-mono-sm">10</span>
+            <button type="button" aria-label="Increase" class="w-7 h-7 rounded border border-light-border text-xs flex items-center justify-center">+</button>
+          </div>
+        </div>
+
+        <div class="p-space-5 rounded-lg bg-success-container/20 border border-success/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-success font-label text-label-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+            Corrected Variant (44×44px targets + 8px gap)
+          </div>
+          <div class="flex items-center gap-space-2 bg-light-surface-card p-space-3 rounded border border-light-border">
+            <span class="font-body text-body-md mr-auto">Augmentin 625 Duo</span>
+            <button type="button" aria-label="Decrease quantity for Augmentin 625 Duo" class="min-w-[44px] min-h-[44px] rounded border border-light-border-control flex items-center justify-center hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+            <span class="px-space-2 font-mono text-mono-sm tabular-nums" aria-live="polite">10</span>
+            <button type="button" aria-label="Increase quantity for Augmentin 625 Duo" class="min-w-[44px] min-h-[44px] rounded border border-light-border-control flex items-center justify-center hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Keyboard Focus Visibility -->
+    <section id="c3-focus" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">03 · WCAG 2.4.7 Focus Visible &amp; 2.4.1 Bypass Blocks</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Keyboard Focus Visibility &amp; Skip Links</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Audit found low-contrast <code class="font-mono text-mono-sm">focus:ring-brand-emerald/20</code> on inputs, missing dark-mode <code class="font-mono text-mono-sm">ring-offset</code>, and missing skip-to-content links on multi-landmark shells.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+          <i data-lucide="keyboard" class="w-4 h-4" aria-hidden="true"></i>
+          Partial · Ring contrast upgraded
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="p-space-5 rounded-lg bg-danger-container/20 border border-danger/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-danger font-label text-label-md">
+            <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+            Failed Pattern (Faint 20% opacity ring)
+          </div>
+          <button type="button" class="min-h-[40px] px-space-4 rounded bg-light-surface-card border border-light-border-strong ring-2 ring-brand-emerald/20 font-label text-label-md">
+            Simulated Faint Focus (1.1:1)
+          </button>
+        </div>
+
+        <div class="p-space-5 rounded-lg bg-success-container/20 border border-success/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-success font-label text-label-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+            Corrected Variant (2px solid #047857 + 2px offset)
+          </div>
+          <button type="button" class="min-h-[44px] px-space-4 rounded bg-light-surface-card border border-light-border-control ring-2 ring-light-primary ring-offset-2 font-label text-label-md focus-visible:outline-none">
+            High-Contrast Focus Ring (5.48:1)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Clear Labels for Every Field and Icon-Only Button -->
+    <section id="c4-labels" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">04 · WCAG 1.3.1 Info &amp; Relationships · 4.1.2 Name, Role, Value</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Clear Labels for Every Field &amp; Icon-Only Button</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Placeholder-only inputs disappear on focus, and icon-only row actions without <code class="font-mono text-mono-sm">aria-label</code> read as &#34;button&#34; to screen readers.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+          <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+          Kit compliant · Enforced pattern
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="p-space-5 rounded-lg bg-danger-container/20 border border-danger/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-danger font-label text-label-md">
+            <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+            Failed Pattern (Placeholder-only + unlabeled icon)
+          </div>
+          <div class="flex items-center gap-space-2">
+            <input type="text" placeholder="Enter Drug License No." class="flex-1 min-h-[40px] px-space-3 rounded border border-light-border-strong bg-white text-body-md">
+            <button type="button" class="w-9 h-9 rounded border border-light-border flex items-center justify-center">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-space-5 rounded-lg bg-success-container/20 border border-success/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-success font-label text-label-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+            Corrected Variant (Explicit &lt;label&gt; + aria-label)
+          </div>
+          <div class="flex items-end gap-space-2">
+            <div class="flex-1">
+              <label for="dl-number-good" class="block font-label text-label-md text-light-on-surface mb-space-1">Drug License Number</label>
+              <input id="dl-number-good" type="text" placeholder="WB-KOL-20B-10492" class="w-full min-h-[44px] px-space-3 rounded border border-light-border-control bg-white text-body-md font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <button type="button" aria-label="Print GST invoice INV-2026-0842" class="min-w-[44px] min-h-[44px] rounded border border-light-border-control bg-white flex items-center justify-center hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Heading Hierarchy and Landmarks -->
+    <section id="c5-landmarks" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">05 · WCAG 1.3.1 &amp; 2.4.6 Headings &amp; Landmarks</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Heading Hierarchy &amp; Semantic Landmarks</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Audit found 1 screen missing <code class="font-mono text-mono-sm">&lt;main&gt;</code> (<code class="font-mono text-mono-sm">DarkAuthFamily</code>) and 4 mobile dashboards missing <code class="font-mono text-mono-sm">&lt;h1&gt;</code> (<code class="font-mono text-mono-sm">mob-oa-01</code>, <code class="font-mono text-mono-sm">mob-rs-03</code>, <code class="font-mono text-mono-sm">mob-sa-01</code>, <code class="font-mono text-mono-sm">mob-wh-01</code>).
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+          <i data-lucide="git-branch" class="w-4 h-4" aria-hidden="true"></i>
+          5 screens flagged
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6 font-mono text-mono-sm">
+        <div class="p-space-5 rounded-lg bg-danger-container/20 border border-danger/30 space-y-space-2">
+          <div class="flex items-center gap-space-2 text-danger font-label text-label-md font-sans">
+            <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+            Failed Structure
+          </div>
+          <pre class="p-space-3 rounded bg-white border border-light-border overflow-x-auto text-light-on-surface-secondary">&lt;div class=&#34;wrapper&#34;&gt;      &lt;!-- No &lt;main&gt; landmark --&gt;
+  &lt;div class=&#34;title&#34;&gt;Dashboard&lt;/div&gt; &lt;!-- No &lt;h1&gt; --&gt;
+  &lt;h3&gt;KPIs&lt;/h3&gt;            &lt;!-- Skipped h1, h2 --&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="p-space-5 rounded-lg bg-success-container/20 border border-success/30 space-y-space-2">
+          <div class="flex items-center gap-space-2 text-success font-label text-label-md font-sans">
+            <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+            Corrected Structure
+          </div>
+          <pre class="p-space-3 rounded bg-white border border-light-border overflow-x-auto text-light-on-surface">&lt;header&gt;...&lt;/header&gt;
+&lt;nav aria-label=&#34;Primary&#34;&gt;...&lt;/nav&gt;
+&lt;main id=&#34;main-content&#34;&gt;
+  &lt;h1&gt;Warehouse Dashboard&lt;/h1&gt;
+  &lt;section&gt;&lt;h2&gt;FEFO Dispatch Queue&lt;/h2&gt;&lt;/section&gt;
+&lt;/main&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Status Not Conveyed by Color Alone -->
+    <section id="c6-status" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">06 · WCAG 1.4.1 Use of Color</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Status Not Conveyed by Color Alone</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            In pharmacy expiry and credit workflows, color-only dots or red/amber text fail colorblind staff. Every status must pair color + Lucide icon + explicit text.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+          <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+          Fixed in badge.html
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="p-space-5 rounded-lg bg-danger-container/20 border border-danger/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-danger font-label text-label-md">
+            <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+            Failed Pattern (Color-only dot / unbadged text)
+          </div>
+          <div class="flex items-center gap-space-4 bg-white p-space-3 rounded border border-light-border">
+            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-success"></span> B-2609-A</span>
+            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span> B-2604-C</span>
+            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span> B-2511-X</span>
+          </div>
+        </div>
+
+        <div class="p-space-5 rounded-lg bg-success-container/20 border border-success/30 space-y-space-3">
+          <div class="flex items-center gap-space-2 text-success font-label text-label-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+            Corrected Variant (Icon + Label + Semantic Container)
+          </div>
+          <div class="flex flex-wrap items-center gap-space-2 bg-white p-space-3 rounded border border-light-border">
+            <span role="status" class="inline-flex items-center gap-1 px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container font-caption text-caption font-medium">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i> Eligible
+            </span>
+            <span role="status" class="inline-flex items-center gap-1 px-space-2 py-space-1 rounded-full bg-warning-container text-on-warning-container font-caption text-caption font-medium">
+              <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i> Near Expiry (45d)
+            </span>
+            <span role="status" class="inline-flex items-center gap-1 px-space-2 py-space-1 rounded-full bg-danger-container text-on-danger-container font-caption text-caption font-medium">
+              <i data-lucide="alert-octagon" class="w-3.5 h-3.5" aria-hidden="true"></i> Expired · Excluded
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Table Header Clarity -->
+    <section id="c7-tables" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">07 · WCAG 1.3.1 Info &amp; Relationships (Tables)</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Table Header Clarity, Scope &amp; Sort Controls</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Audit found 77 screens with <code class="font-mono text-mono-sm">&lt;th&gt;</code> missing <code class="font-mono text-mono-sm">scope=&#34;col&#34;</code>, missing <code class="font-mono text-mono-sm">&lt;caption&gt;</code>, and <code class="font-mono text-mono-sm">aria-sort</code> placed on non-interactive headers.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md shrink-0">
+          <i data-lucide="table-2" class="w-4 h-4" aria-hidden="true"></i>
+          77 screens missing scope · Kit fixed
+        </span>
+      </div>
+
+      <div class="overflow-x-auto border border-light-border rounded-lg">
+        <table class="w-full text-left border-collapse">
+          <caption class="px-space-4 py-space-2 text-left font-caption text-caption text-light-on-surface-muted bg-light-surface border-b border-light-border">
+            Corrected Table Pattern: Explicit &lt;caption&gt;, scope=&#34;col&#34;, keyboard &lt;button&gt; sort triggers, and right-aligned tabular INR amounts.
+          </caption>
+          <thead class="bg-light-surface border-b border-light-border">
+            <tr>
+              <th scope="col" class="px-space-4 py-space-2 font-label text-label-md text-light-on-surface-secondary">Batch ID</th>
+              <th scope="col" aria-sort="ascending" class="px-space-4 py-space-2 font-label text-label-md text-light-on-surface">
+                <button type="button" class="inline-flex items-center gap-1 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                  Expiry Date <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th scope="col" class="px-space-4 py-space-2 font-label text-label-md text-light-on-surface-secondary text-right">Stock Qty</th>
+              <th scope="col" class="px-space-4 py-space-2 font-label text-label-md text-light-on-surface-secondary text-right">PTR Value (INR)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-border">
+            <tr>
+              <td class="px-space-4 py-space-3 font-mono text-mono-sm">B-2609-A</td>
+              <td class="px-space-4 py-space-3 font-body text-body-md tabular-nums">Jan 2027</td>
+              <td class="px-space-4 py-space-3 font-body text-body-md tabular-nums text-right">120 Strips</td>
+              <td class="px-space-4 py-space-3 font-body text-body-md tabular-nums text-right font-medium">₹18,940.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. Dialog and Drawer Focus Behavior -->
+    <section id="c8-dialogs" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">08 · WCAG 2.1.2 No Keyboard Trap · 2.4.3 Focus Order</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Dialog &amp; Drawer Focus Behavior</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Modals and slide-over drawers (e.g. Credit Limit Confirmation, FEFO Allocation) must declare <code class="font-mono text-mono-sm">role=&#34;dialog&#34;</code>, <code class="font-mono text-mono-sm">aria-modal=&#34;true&#34;</code>, <code class="font-mono text-mono-sm">aria-labelledby</code>, trap Tab focus, close on <kbd class="px-1.5 py-0.5 rounded bg-light-surface border border-light-border font-mono text-mono-sm">Esc</kbd>, and return focus to the trigger.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+          <i data-lucide="panel-right" class="w-4 h-4" aria-hidden="true"></i>
+          Pattern verified
+        </span>
+      </div>
+
+      <div role="dialog" aria-modal="true" aria-labelledby="dlg-title-demo" class="max-w-xl rounded-lg border-2 border-light-primary bg-light-surface-card p-space-5 shadow-md space-y-space-4">
+        <div class="flex items-start justify-between gap-space-3">
+          <div>
+            <span class="font-caption text-caption text-light-on-surface-muted">Corrected Modal Contract</span>
+            <h3 id="dlg-title-demo" class="font-title text-title-md text-light-on-surface">Confirm Credit Limit Change</h3>
+          </div>
+          <button type="button" aria-label="Close confirmation dialog" class="min-w-[44px] min-h-[44px] rounded border border-light-border-control flex items-center justify-center hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-secondary">
+          New Bengal Medical Hall: <span class="tabular-nums font-medium">₹1,50,000 → ₹2,25,000</span>. Focus moves to the primary confirm or cancel action on open and returns to &#34;Edit Limit&#34; on Esc/close.
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. Error Message Placement and Recovery -->
+    <section id="c9-errors" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">09 · WCAG 3.3.1 Error Identification · 3.3.3 Error Suggestion</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Error Message Placement &amp; Actionable Recovery</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Errors must sit directly below the invalid field, link via <code class="font-mono text-mono-sm">aria-describedby</code>, carry <code class="font-mono text-mono-sm">aria-invalid=&#34;true&#34;</code> and <code class="font-mono text-mono-sm">role=&#34;alert&#34;</code>, and explain how to recover.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+          <i data-lucide="alert-circle" class="w-4 h-4" aria-hidden="true"></i>
+          Fixed in input-field.html
+        </span>
+      </div>
+
+      <div class="max-w-lg p-space-4 rounded-lg bg-light-surface border border-light-border space-y-space-2">
+        <label for="batch-err-demo" class="block font-label text-label-md text-light-on-surface">Allocated Batch ID <span class="text-danger" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+        <input id="batch-err-demo" type="text" value="B-2511-X" aria-invalid="true" aria-describedby="batch-err-msg" class="w-full min-h-[44px] px-space-3 rounded border-2 border-danger bg-white font-mono text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40">
+        <p id="batch-err-msg" role="alert" class="font-caption text-caption text-danger flex items-start gap-1.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span>Batch B-2511-X expired Nov 2026 and cannot be dispatched. <strong>Recovery:</strong> Select eligible FEFO batch <button type="button" class="underline font-semibold text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">B-2609-A (Jan 2027)</button>.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. Reduced Motion Behavior -->
+    <section id="c10-motion" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">10 · WCAG 2.3.3 Animation from Interactions</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Reduced Motion Behavior</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Audit found <strong>310 of 310 files</strong> lacked <code class="font-mono text-mono-sm">@media (prefers-reduced-motion: reduce)</code> or <code class="font-mono text-mono-sm">motion-reduce:transition-none</code>. Global CSS reset + utility classes are now required on all transitions and pulse indicators.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md shrink-0">
+          <i data-lucide="pause-circle" class="w-4 h-4" aria-hidden="true"></i>
+          310/310 missing · Pattern added
+        </span>
+      </div>
+
+      <pre class="p-space-4 rounded-lg bg-dark-surface text-dark-on-surface font-mono text-mono-sm overflow-x-auto">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}</pre>
+    </section>
+
+    <!-- 11. Screen Reader Clarity -->
+    <section id="c11-sr" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">11 · WCAG 2.4.4 Link Purpose · 4.1.3 Status Messages</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Screen Reader Clarity</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Repeated &#34;Details&#34; or &#34;View&#34; buttons in order lists must include <code class="font-mono text-mono-sm">sr-only</code> order references, and live sync/toast banners must use <code class="font-mono text-mono-sm">aria-live=&#34;polite&#34;</code>.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+          <i data-lucide="volume-2" class="w-4 h-4" aria-hidden="true"></i>
+          Fixed in card.html
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-space-4">
+        <button type="button" class="min-h-[44px] px-space-4 rounded border border-light-border-control bg-white font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          Details<span class="sr-only"> for order ORD-WB-2026-0842 (New Bengal Medical Hall)</span>
+        </button>
+        <div role="status" aria-live="polite" class="px-space-3 py-space-2 rounded bg-light-primary-container text-light-on-primary-container font-caption text-caption">
+          Live region: 4 cartons verified · Ready for challan generation.
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Bengali Text Wrapping and Clipping -->
+    <section id="c12-bengali" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">12 · Bilingual Typography &amp; Diacritic Clearance</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Bengali Text Wrapping &amp; Clipping</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Audit found <code class="font-mono text-mono-sm">tailwind.config.js</code> omitted <code class="font-mono text-mono-sm">Noto Sans Bengali</code> from <code class="font-mono text-mono-sm">fontFamily</code>, and 5 screens applied <code class="font-mono text-mono-sm">truncate</code> to Bengali strings, clipping ascenders/matras.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md shrink-0">
+          <i data-lucide="languages" class="w-4 h-4" aria-hidden="true"></i>
+          Config + 5 screens fixed
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-6">
+        <div class="p-space-5 rounded-lg bg-danger-container/20 border border-danger/30 space-y-space-2">
+          <div class="flex items-center gap-space-2 text-danger font-label text-label-md">
+            <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+            Failed Pattern (Single-line truncate clips Bengali)
+          </div>
+          <p class="w-64 truncate font-body text-body-md leading-none bg-white p-space-3 rounded border border-light-border">
+            অর্ডারটি কলকাতা হাব থেকে পাঠানো হয়েছে। আনুমানিক ডেলিভারি সন্ধ্যা ৬:৩০।
+          </p>
+        </div>
+
+        <div class="p-space-5 rounded-lg bg-success-container/20 border border-success/30 space-y-space-2">
+          <div class="flex items-center gap-space-2 text-success font-label text-label-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+            Corrected Variant (Noto Sans Bengali + natural wrap)
+          </div>
+          <p class="max-w-md font-body text-body-md leading-relaxed bg-white p-space-3 rounded border border-light-border">
+            অর্ডারটি কলকাতা হাব থেকে পাঠানো হয়েছে। আনুমানিক ডেলিভারি সন্ধ্যা ৬:৩০।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Dense Financial & Inventory Information Readability -->
+    <section id="c13-dense" class="bg-light-surface-card border border-light-border rounded-lg p-space-6">
+      <div class="flex flex-wrap items-start justify-between gap-space-4 mb-space-5">
+        <div>
+          <span class="font-mono text-mono-sm text-light-on-surface-muted">13 · Cognitive Load &amp; Scannability (Zero Data Loss)</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mt-space-1">Dense Financial &amp; Inventory Information Readability</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary mt-space-1">
+            Instead of removing business fields (PTR, MRP, GST, Batch, Expiry, Credit Headroom), reorganize dense rows into scannable semantic groups (<code class="font-mono text-mono-sm">&lt;dl&gt;</code>) with <code class="font-mono text-mono-sm">tabular-nums</code> and unmistakable status badges.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          100% Data Preserved
+        </span>
+      </div>
+
+      <article class="rounded-lg border border-light-border bg-light-surface p-space-5 space-y-space-4">
+        <header class="flex flex-wrap items-start justify-between gap-space-3 border-b border-light-border pb-space-3">
+          <div>
+            <span class="font-mono text-mono-sm text-light-on-surface-muted">ORD-WB-2026-0842 · GSTIN 19AABCU9603R1ZM</span>
+            <h3 class="font-title text-title-md text-light-on-surface mt-space-1">New Bengal Medical Hall (মা তারা ফার্মেসি)</h3>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-space-3 py-space-1 rounded-full bg-warning-container text-on-warning-container font-caption text-caption font-medium">
+            <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            Credit Review Required
+          </span>
+        </header>
+
+        <dl class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-space-4">
+          <div>
+            <dt class="font-caption text-caption text-light-on-surface-muted">Order Taxable</dt>
+            <dd class="font-title text-title-md tabular-nums text-light-on-surface">₹16,910.71</dd>
+          </div>
+          <div>
+            <dt class="font-caption text-caption text-light-on-surface-muted">GST (12%)</dt>
+            <dd class="font-title text-title-md tabular-nums text-light-on-surface">₹2,029.29</dd>
+          </div>
+          <div>
+            <dt class="font-caption text-caption text-light-on-surface-muted">Invoice Total</dt>
+            <dd class="font-title text-title-md tabular-nums text-light-primary">₹18,940.00</dd>
+          </div>
+          <div>
+            <dt class="font-caption text-caption text-light-on-surface-muted">Credit Limit</dt>
+            <dd class="font-title text-title-md tabular-nums text-light-on-surface">₹2,00,000.00</dd>
+          </div>
+          <div>
+            <dt class="font-caption text-caption text-light-on-surface-muted">Outstanding</dt>
+            <dd class="font-title text-title-md tabular-nums text-warning">₹1,72,400.00</dd>
+          </div>
+          <div>
+            <dt class="font-caption text-caption text-light-on-surface-muted">Headroom After Order</dt>
+            <dd class="font-title text-title-md tabular-nums text-success">₹8,660.00</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+  </main>
+
+
+</body></html>

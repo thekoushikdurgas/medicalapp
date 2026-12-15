@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUB-01 Landing Page — Pharmacy Fantasy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Public Header -->
+    <header class="bg-light-surface-card dark:bg-dark-surface-card border-b border-light-border dark:border-dark-border sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-space-4 sm:px-space-6 lg:px-space-8 h-16 flex items-center justify-between gap-space-4">
+        <a href="#top" class="flex items-center gap-space-3">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <i data-lucide="pill" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="leading-tight">
+            <span data-design-text-token="title-md" class="font-title text-title-md block">Pharmacy Fantasy</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">West Bengal B2B Wholesale</span>
+          </div>
+        </a>
+
+        <nav aria-label="Public navigation" class="hidden md:flex items-center gap-space-6 font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+          <a href="#workflow" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Workflow</a>
+          <a href="#features" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Capabilities</a>
+          <a href="#portals" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Role Portals</a>
+          <a href="#contact" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-space-3">
+          <a href="../auth-03/Login.html" class="inline-flex items-center justify-center h-10 px-space-4 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-md hover:bg-light-surface dark:hover:bg-dark-surface">Sign In</a>
+          <a href="../auth-04/Registration.html" class="inline-flex items-center justify-center h-10 px-space-4 rounded bg-light-primary text-light-on-primary hover:bg-brand-emerald-hover font-label text-label-lg">Register Chemist / Rider</a>
+        </div>
+
+        <button type="button" onclick="document.getElementById(&#39;pub-mobile-menu&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-border dark:border-dark-border">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="pub-mobile-menu" class="hidden md:hidden border-t border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card px-space-4 py-space-4 space-y-space-3">
+        <a href="#workflow" class="block font-label text-label-md py-space-1">Workflow</a>
+        <a href="#features" class="block font-label text-label-md py-space-1">Capabilities</a>
+        <a href="#portals" class="block font-label text-label-md py-space-1">Role Portals</a>
+        <div class="flex flex-col gap-space-2 pt-space-2 border-t border-light-border dark:border-dark-border">
+          <a href="../auth-03/Login.html" class="inline-flex items-center justify-center h-10 rounded border border-light-border-strong font-label text-label-md">Sign In</a>
+          <a href="../auth-04/Registration.html" class="inline-flex items-center justify-center h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Register Chemist / Rider</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-light-surface-card dark:bg-dark-surface-card border-b border-light-border dark:border-dark-border py-space-12 px-space-4 sm:px-space-6 lg:px-space-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-8 items-center">
+          <div class="lg:col-span-7 space-y-space-5">
+            <span class="inline-flex items-center gap-space-2 px-space-3 py-space-1 rounded-full bg-light-primary-container text-light-on-primary-container font-caption text-caption font-medium">
+              <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+              B2B Pharmaceutical Supply Chain · West Bengal
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Compliant pharmaceutical wholesale distribution from warehouse to retail chemist.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty">
+              Pharmacy Fantasy connects central warehouse operations, retail chemists, delivery personnel, and finance teams on one auditable platform—enforcing FEFO batch allocation, credit-checked ordering, GST invoicing, and proof of delivery.
+            </p>
+            <div class="flex flex-wrap items-center gap-space-3 pt-space-2">
+              <a href="../auth-03/Login.html" class="inline-flex items-center gap-space-2 h-11 px-space-5 rounded bg-light-primary text-light-on-primary hover:bg-brand-emerald-hover font-label text-label-lg">
+                <span>Sign In to Portal</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a href="../auth-04/Registration.html" class="inline-flex items-center gap-space-2 h-11 px-space-5 rounded border border-light-border-strong dark:border-dark-border-strong font-label text-label-lg hover:bg-light-surface dark:hover:bg-dark-surface">
+                <span>Register as Chemist or Delivery Staff</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Operational Summary Card -->
+          <div class="lg:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-space-6 space-y-space-4">
+            <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-space-3">
+              <span class="font-title text-title-md">Distribution Control Snapshot</span>
+              <span class="font-caption text-caption text-light-on-surface-muted">Demo Data</span>
+            </div>
+            <div class="grid grid-cols-2 gap-space-3 tabular-nums">
+              <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded p-space-3">
+                <p class="font-caption text-caption text-light-on-surface-muted">Batch Traceability</p>
+                <p class="font-title text-title-md text-light-on-primary-container dark:text-dark-primary mt-space-1">100% FEFO</p>
+              </div>
+              <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded p-space-3">
+                <p class="font-caption text-caption text-light-on-surface-muted">GST &amp; Challans</p>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-space-1">CGST / SGST</p>
+              </div>
+              <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded p-space-3">
+                <p class="font-caption text-caption text-light-on-surface-muted">Delivery Evidence</p>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-space-1">Signature + Photo</p>
+              </div>
+              <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded p-space-3">
+                <p class="font-caption text-caption text-light-on-surface-muted">Role Workspaces</p>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-space-1">5 Scoped Roles</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow Explanation -->
+      <section id="workflow" class="py-space-10 px-space-4 sm:px-space-6 lg:px-space-8 max-w-7xl mx-auto space-y-space-6">
+        <div>
+          <h2 class="font-headline text-headline-md">End-to-End Distribution Workflow</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary mt-space-1">Every wholesale order is credit-checked, FEFO-allocated, verified, and financially reconciled.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-4">
+          <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container"><i data-lucide="shopping-cart" class="w-4 h-4"></i></span>
+            <h3 class="font-title text-title-md">1. Chemist Order</h3>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Retailers browse permitted trade rates, schemes, and availability within approved credit limits.</p>
+          </div>
+          <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container"><i data-lucide="boxes" class="w-4 h-4"></i></span>
+            <h3 class="font-title text-title-md">2. Warehouse Fulfilment</h3>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Staff allocate earliest valid expiry batches (FEFO), verify picking by rack, and pack cartons.</p>
+          </div>
+          <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container"><i data-lucide="truck" class="w-4 h-4"></i></span>
+            <h3 class="font-title text-title-md">3. Delivery &amp; POD</h3>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Assigned couriers confirm pickup, capture shopkeeper signature/photo POD, and record Cash/UPI.</p>
+          </div>
+          <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container"><i data-lucide="file-text" class="w-4 h-4"></i></span>
+            <h3 class="font-title text-title-md">4. GST Invoice &amp; Ledger</h3>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Statutory GST invoices, challans, credit notes, advances, and chemist ledgers stay reconciled.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Cards (5 Core Modules) -->
+      <section id="features" class="py-space-8 px-space-4 sm:px-space-6 lg:px-space-8 max-w-7xl mx-auto space-y-space-6">
+        <h2 class="font-headline text-headline-md">Core Platform Capabilities</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-4">
+          <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <div class="flex items-center gap-space-2"><i data-lucide="pill" class="w-5 h-5 text-light-on-primary-container dark:text-dark-primary"></i><h3 class="font-title text-title-md">Trade Catalogue &amp; Schemes</h3></div>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Search by brand, composition, or HSN with clear trade rates, free-quantity schemes, and stock availability indicators.</p>
+          </article>
+          <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <div class="flex items-center gap-space-2"><i data-lucide="calendar-clock" class="w-5 h-5 text-light-on-primary-container dark:text-dark-primary"></i><h3 class="font-title text-title-md">FEFO Stock &amp; Expiry Control</h3></div>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Batch-level traceability with 30/60/90-day expiry alerts and automatic exclusion of expired stock from dispatch.</p>
+          </article>
+          <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <div class="flex items-center gap-space-2"><i data-lucide="receipt" class="w-5 h-5 text-light-on-primary-container dark:text-dark-primary"></i><h3 class="font-title text-title-md">GST Billing &amp; Challans</h3></div>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Statutory GST invoices with batch, expiry, HSN, SGST/CGST breakdowns, plus separate challan returns and credit notes.</p>
+          </article>
+          <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <div class="flex items-center gap-space-2"><i data-lucide="map-pin" class="w-5 h-5 text-light-on-primary-container dark:text-dark-primary"></i><h3 class="font-title text-title-md">Delivery Tracking &amp; POD</h3></div>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Assign packed runs, track stops from pickup to delivery, capture digital signatures, and log failed attempts with reasons.</p>
+          </article>
+          <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+            <div class="flex items-center gap-space-2"><i data-lucide="book-open" class="w-5 h-5 text-light-on-primary-container dark:text-dark-primary"></i><h3 class="font-title text-title-md">Account Ledger &amp; Credit</h3></div>
+            <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Track approved credit limits, advance payments, invoice debits, and running chemist balances in real time.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Role Portal Entry Points -->
+      <section id="portals" class="py-space-8 px-space-4 sm:px-space-6 lg:px-space-8 max-w-7xl mx-auto space-y-space-6">
+        <div>
+          <h2 class="font-headline text-headline-md">Role Portal Entry Points</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary mt-space-1">One unified platform with five server-enforced operational workspaces.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-4">
+          <a href="../auth-03/Login.html" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 hover:border-brand-emerald space-y-space-2">
+            <p class="font-title text-title-md">Retail Shopkeeper</p>
+            <p class="font-caption text-caption text-light-on-surface-muted">Browse catalogue, place orders, track deliveries &amp; ledger.</p>
+            <span class="inline-flex items-center gap-space-1 font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Sign In <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </a>
+          <a href="../auth-03/Login.html" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 hover:border-brand-emerald space-y-space-2">
+            <p class="font-title text-title-md">Delivery Boy</p>
+            <p class="font-caption text-caption text-light-on-surface-muted">Assigned runs, pickup verification, POD &amp; collections.</p>
+            <span class="inline-flex items-center gap-space-1 font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Sign In <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </a>
+          <a href="../auth-03/Login.html" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 hover:border-brand-emerald space-y-space-2">
+            <p class="font-title text-title-md">Warehouse Staff</p>
+            <p class="font-caption text-caption text-light-on-surface-muted">Inward stock, FEFO allocation, picking, packing &amp; billing.</p>
+            <span class="inline-flex items-center gap-space-1 font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Sign In <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </a>
+          <a href="../auth-03/Login.html" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 hover:border-brand-emerald space-y-space-2">
+            <p class="font-title text-title-md">Operations Admin</p>
+            <p class="font-caption text-caption text-light-on-surface-muted">Chemist KYC, credit limits, dispatch &amp; daily oversight.</p>
+            <span class="inline-flex items-center gap-space-1 font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Sign In <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </a>
+          <a href="../auth-03/Login.html" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-4 hover:border-brand-emerald space-y-space-2">
+            <p class="font-title text-title-md">Super Admin</p>
+            <p class="font-caption text-caption text-light-on-surface-muted">Global governance, RBAC permissions, audit &amp; finance.</p>
+            <span class="inline-flex items-center gap-space-1 font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Sign In <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-light-surface-card dark:bg-dark-surface-card border-t border-light-border dark:border-dark-border py-space-6 px-space-4 sm:px-space-6 lg:px-space-8">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-space-4 font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <span>Pharmacy Fantasy · B2B Pharmaceutical Distribution Platform (West Bengal)</span>
+        <div class="flex items-center gap-space-4">
+          <a href="#privacy" class="hover:text-light-on-surface">Privacy Policy</a>
+          <a href="#terms" class="hover:text-light-on-surface">Terms of Service</a>
+          <a href="../auth-03/Login.html" class="hover:text-light-on-surface">Portal Login</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+
+
+</body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MOB-01 Splash &amp; Onboarding — Pharmacy Fantasy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .safe-top { padding-top: max(16px, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto bg-light-surface-card dark:bg-dark-surface-card" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Mode Switcher (Splash vs Onboarding) -->
+    <header class="safe-top px-space-4 pb-space-3 border-b border-light-border dark:border-dark-border flex items-center justify-between gap-space-2">
+      <div class="flex items-center gap-space-1">
+        <button type="button" id="btn-splash" onclick="showView(&#39;splash&#39;)" class="h-11 px-space-3 rounded font-label text-label-md bg-light-primary-container text-light-on-primary-container focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none active:scale-95 transition-transform">Splash</button>
+        <button type="button" id="btn-onboard" onclick="showView(&#39;onboard&#39;)" class="h-11 px-space-3 rounded font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none active:scale-95 transition-transform">Onboarding</button>
+      </div>
+      <a href="../mob-02/MobileLoginOtp.html" class="h-11 px-space-3 inline-flex items-center font-label text-label-md text-light-on-primary-container dark:text-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none">Skip</a>
+    </header>
+
+    <!-- Splash View -->
+    <main id="view-splash" class="flex-1 flex flex-col items-center justify-center px-space-6 py-space-8 text-center space-y-space-6">
+      <div class="w-20 h-20 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+        <i data-lucide="pill" class="w-10 h-10" aria-hidden="true"></i>
+      </div>
+      <div class="space-y-space-2">
+        <h1 class="font-headline text-headline-lg">Pharmacy Fantasy</h1>
+        <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-balance">B2B Pharmaceutical Distribution across West Bengal</p>
+      </div>
+      <div class="pt-space-4 flex items-center gap-space-2 text-light-on-surface-muted font-caption text-caption">
+        <span class="w-2 h-2 rounded-full bg-light-primary animate-pulse"></span>
+        <span>Android App v2.4 · Syncing Hub Catalogue</span>
+      </div>
+      <button type="button" onclick="showView(&#39;onboard&#39;)" class="h-12 px-space-6 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center gap-space-2 active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none">
+        <span>Continue to Onboarding</span>
+        <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </main>
+
+    <!-- Onboarding View -->
+    <main id="view-onboard" hidden class="flex-1 flex flex-col justify-between px-space-5 py-space-6">
+      <div class="flex-1 flex flex-col items-center justify-center text-center space-y-space-6">
+        <div id="ob-icon-wrap" class="w-20 h-20 rounded-xl bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-10 h-10" aria-hidden="true"></i>
+        </div>
+        <div class="space-y-space-2">
+          <p id="ob-step-label" class="font-caption text-caption text-light-on-primary-container dark:text-dark-primary uppercase tracking-wider">Step 1 of 3</p>
+          <h2 id="ob-title" class="font-headline text-headline-lg">Fast B2B Chemist Ordering</h2>
+          <p id="ob-desc" class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-balance">Browse 4,500+ medicines by composition, brand, or scheme, and place verified orders in seconds.</p>
+        </div>
+        <div class="flex items-center gap-space-2" role="tablist" aria-label="Onboarding slides">
+          <button type="button" onclick="setSlide(0)" aria-label="Slide 1" class="h-2.5 w-6 rounded-full bg-light-primary"></button>
+          <button type="button" onclick="setSlide(1)" aria-label="Slide 2" class="h-2.5 w-2.5 rounded-full bg-light-border-strong"></button>
+          <button type="button" onclick="setSlide(2)" aria-label="Slide 3" class="h-2.5 w-2.5 rounded-full bg-light-border-strong"></button>
+        </div>
+      </div>
+
+      <div class="safe-bottom pt-space-4 flex items-center justify-between gap-space-3">
+        <button type="button" onclick="prevSlide()" class="h-12 px-space-4 rounded border border-light-border dark:border-dark-border font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none">Back</button>
+        <button type="button" id="ob-next" onclick="nextSlide()" class="flex-1 h-12 px-space-5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-space-2 active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none">
+          <span>Next</span>
+          <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </main>
+
+    <footer class="safe-bottom px-space-4 py-space-3 border-t border-light-border dark:border-dark-border text-center">
+      <p class="font-caption text-caption text-light-on-surface-muted">Tested for 320px, 360px &amp; 390px Android viewports</p>
+    </footer>
+  </div>
+  <script>
+    const slides = [
+      { step: 'Step 1 of 3', title: 'Fast B2B Chemist Ordering', desc: 'Browse 4,500+ medicines by composition, brand, or scheme, and place verified orders in seconds.', cta: 'Next' },
+      { step: 'Step 2 of 3', title: 'FEFO Allocation & GST Billing', desc: 'Warehouse teams pick earliest-valid-expiry batches and issue clear GST invoices with HSN & batch details.', cta: 'Next' },
+      { step: 'Step 3 of 3', title: 'Doorstep Delivery & Ledger', desc: 'Delivery executives capture proof of delivery, collect payments, and sync your live account ledger.', cta: 'Get Started' }
+    ];
+    let idx = 0;
+    function showView(v){
+      document.getElementById('view-splash').hidden = v !== 'splash';
+      document.getElementById('view-onboard').hidden = v !== 'onboard';
+      document.getElementById('btn-splash').className = v === 'splash'
+        ? 'h-11 px-space-3 rounded font-label text-label-md bg-light-primary-container text-light-on-primary-container'
+        : 'h-11 px-space-3 rounded font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary';
+      document.getElementById('btn-onboard').className = v === 'onboard'
+        ? 'h-11 px-space-3 rounded font-label text-label-md bg-light-primary-container text-light-on-primary-container'
+        : 'h-11 px-space-3 rounded font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary';
+    }
+    function setSlide(i){
+      idx = i;
+      document.getElementById('ob-step-label').textContent = slides[i].step;
+      document.getElementById('ob-title').textContent = slides[i].title;
+      document.getElementById('ob-desc').textContent = slides[i].desc;
+      document.getElementById('ob-next').querySelector('span').textContent = slides[i].cta;
+    }
+    function nextSlide(){
+      if(idx < 2){ setSlide(idx + 1); }
+      else { window.location.href = '../mob-02/MobileLoginOtp.html'; }
+    }
+    function prevSlide(){ if(idx > 0) setSlide(idx - 1); else showView('splash'); }
+    lucide.createIcons();
+  </script>
+
+
+</body></html>

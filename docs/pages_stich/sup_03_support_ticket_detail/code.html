@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUP-03 Support Ticket Detail — Pharmacy Fantasy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
+  <div id="mobile-nav-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-40 bg-light-on-surface/40 md:hidden"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 md:static md:flex md:flex-col min-h-[1024px] bg-light-surface-card dark:bg-dark-surface-card border-r border-light-border dark:border-dark-border transition-transform duration-drawer-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-space-4 flex items-center justify-between border-b border-light-border dark:border-dark-border">
+        <div class="flex items-center gap-space-3 overflow-hidden">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="pill" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="font-title text-title-md block">Pharmacy Fantasy</span>
+            <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Help &amp; Support</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeMobileNav()" aria-label="Close navigation" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-border dark:border-dark-border">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex-1 p-space-3 space-y-space-1 overflow-y-auto">
+        <a href="../sup-01/HelpCentre.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="life-buoy" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Help Centre</span>
+        </a>
+        <a href="../sup-02/ContactSupport.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="message-square-plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Contact Support</span>
+        </a>
+        <a href="../sup-03/SupportTicketDetail.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+          <i data-lucide="ticket" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">My Support Tickets</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-card dark:bg-dark-surface-card border-b border-light-border dark:border-dark-border px-space-4 lg:px-space-6 flex items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-3">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-border dark:border-dark-border">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <a href="../sup-01/HelpCentre.html" class="inline-flex items-center gap-space-2 font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Help Centre</span>
+          </a>
+        </div>
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+          <i data-lucide="sun-moon" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <main class="flex-1 min-w-0 p-space-4 sm:p-space-6 lg:p-space-8">
+        <div class="max-w-4xl mx-auto space-y-space-6">
+          <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-6 space-y-space-3">
+            <div class="flex flex-wrap items-center justify-between gap-space-2">
+              <div class="flex flex-wrap items-center gap-space-2">
+                <span class="font-mono text-mono-sm px-space-2.5 py-0.5 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">SUP-WB-2026-0194</span>
+                <span class="px-space-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-caption text-caption font-medium">In Progress</span>
+              </div>
+              <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Opened 14 Dec 2026, 09:30 AM IST</span>
+            </div>
+            <h1 class="font-headline text-headline-md">HSN 3004 GST rate split mismatch on Challan CHL-WB-0312</h1>
+            <p class="font-caption text-caption text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Category: GST Invoice &amp; Challan · Related Record: <span class="font-mono text-mono-sm">CHL-WB-0312</span></p>
+          </div>
+
+          <!-- Conversation Thread -->
+          <section id="thread" class="space-y-space-4">
+            <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+              <div class="flex items-center justify-between gap-space-2">
+                <p class="font-label text-label-md">Anirban Roy <span class="font-caption text-caption text-light-on-surface-muted">(You · Warehouse Staff)</span></p>
+                <time class="font-caption text-caption text-light-on-surface-muted">09:30 AM IST</time>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                Challan CHL-WB-0312 shows 12% GST on Insulin Glargine vials instead of the configured 5% lifesaving schedule. Please check the SKU tax master before we finalize the GST invoice.
+              </p>
+            </article>
+
+            <article class="bg-light-primary-container/35 dark:bg-dark-primary-container/20 border border-light-primary/30 rounded-lg p-space-5 space-y-space-2">
+              <div class="flex items-center justify-between gap-space-2">
+                <p class="font-label text-label-md text-light-on-primary-container dark:text-dark-primary">Subhamita Sen <span class="font-caption text-caption text-light-on-surface-muted">(Pharmacy Fantasy Support Desk)</span></p>
+                <time class="font-caption text-caption text-light-on-surface-muted">10:05 AM IST</time>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                Thank you for flagging this before invoice generation. We have escalated SKU <span class="font-mono text-mono-sm">MED-INS-009</span> to Operations Admin to verify the HSN 300410 tax slab. We will update you shortly.
+              </p>
+            </article>
+          </section>
+
+          <!-- Reply Box -->
+          <form onsubmit="addReply(event)" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-3">
+            <label for="reply-text" class="block font-label text-label-md">Add a Reply</label>
+            <textarea id="reply-text" rows="3" required placeholder="Write a follow-up message or attach additional batch/challan notes..." class="w-full p-space-3 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="inline-flex items-center gap-space-2 h-10 px-space-5 rounded bg-light-primary text-light-on-primary hover:bg-brand-emerald-hover dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">
+                <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Send Reply</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function openMobileNav() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-nav-backdrop').hidden = false;
+    }
+    function closeMobileNav() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-nav-backdrop').hidden = true;
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('light');
+    }
+    function addReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('reply-text');
+      const val = input.value.trim();
+      if (!val) return;
+      const article = document.createElement('article');
+      article.className = 'bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2';
+      article.innerHTML = `<div class="flex items-center justify-between gap-space-2"><p class="font-label text-label-md">Anirban Roy <span class="font-caption text-caption text-light-on-surface-muted">(You)</span></p><time class="font-caption text-caption text-light-on-surface-muted">Just now</time></div><p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary"></p>`;
+      article.querySelector('p.font-body').textContent = val;
+      document.getElementById('thread').appendChild(article);
+      input.value = '';
+    }
+    lucide.createIcons();
+  </script>
+
+
+</body></html>

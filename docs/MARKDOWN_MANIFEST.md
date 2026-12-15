@@ -1,0 +1,69 @@
+# Markdown Documentation Manifest
+
+Markdown files: 63
+
+| File | Size (bytes) |
+|---|---:|
+| `.changeset/README.md` | 265 |
+| `AGENTS.md` | 3267 |
+| `CHANGELOG.md` | 841 |
+| `CODE_OF_CONDUCT.md` | 984 |
+| `CONTRIBUTING.md` | 2041 |
+| `README.md` | 5601 |
+| `SECURITY.md` | 1327 |
+| `apps/chemist-android/README.md` | 812 |
+| `docs/ACCESSIBILITY.md` | 916 |
+| `docs/ANDROID_APP.md` | 1651 |
+| `docs/ARCHITECTURE.md` | 2011 |
+| `docs/BUSINESS_WORKFLOWS.md` | 4179 |
+| `docs/DATABASE_GUIDE.md` | 2777 |
+| `docs/DECISIONS_AND_OPEN_QUESTIONS.md` | 3080 |
+| `docs/DESIGN_SYSTEM.md` | 1939 |
+| `docs/GLOSSARY.md` | 1743 |
+| `docs/IMPLEMENTATION_PLAN.md` | 2701 |
+| `docs/IMPLEMENTATION_STATUS.md` | 2890 |
+| `docs/INDEX.md` | 3412 |
+| `docs/KNOWN_LIMITATIONS.md` | 1135 |
+| `docs/LOCALIZATION.md` | 810 |
+| `docs/MARKDOWN_MANIFEST.md` | 2407 |
+| `docs/PRODUCT_REQUIREMENTS.md` | 5387 |
+| `docs/RELEASE_CHECKLIST.md` | 1321 |
+| `docs/USER_GUIDES.md` | 643 |
+| `docs/adr/0001-modular-monolith.md` | 1033 |
+| `docs/adr/0002-postgresql-as-primary-database.md` | 751 |
+| `docs/adr/0003-fefo-batch-allocation.md` | 866 |
+| `docs/api/API_CHANGE_POLICY.md` | 436 |
+| `docs/api/GRAPHQL_CONVENTIONS.md` | 2266 |
+| `docs/database/ERD.md` | 1788 |
+| `docs/domains/CATALOGUE_AND_PRICING.md` | 1712 |
+| `docs/domains/COMPLIANCE_CONSIDERATIONS.md` | 1801 |
+| `docs/domains/DELIVERY_AND_POD.md` | 1486 |
+| `docs/domains/FINANCE_AND_LEDGER.md` | 2044 |
+| `docs/domains/INVENTORY_AND_BATCHES.md` | 1800 |
+| `docs/domains/NOTIFICATIONS.md` | 1225 |
+| `docs/domains/ORDERS_AND_FULFILMENT.md` | 1653 |
+| `docs/domains/RETURNS_AND_CREDIT_NOTES.md` | 1370 |
+| `docs/domains/SUPPLIERS_AND_PROCUREMENT.md` | 1645 |
+| `docs/reference/API.md` | 11774 |
+| `docs/reference/DATABASE.md` | 16206 |
+| `docs/reference/DEPLOYMENT.md` | 8735 |
+| `docs/reference/INDEX.md` | 6520 |
+| `docs/reference/PROJECT.md` | 13921 |
+| `docs/reference/ROLES.md` | 11094 |
+| `docs/reference/TODO.md` | 12291 |
+| `docs/reference/backend.md` | 11411 |
+| `docs/reference/frontend.md` | 8834 |
+| `docs/reference/pages.md` | 9489 |
+| `docs/reference/ui_ux_audit.md` | 21940 |
+| `docs/runbooks/DATABASE_BACKUP_RESTORE.md` | 1568 |
+| `docs/runbooks/INCIDENT_RESPONSE.md` | 1373 |
+| `docs/runbooks/LOCAL_DEVELOPMENT.md` | 1549 |
+| `docs/runbooks/MONITORING_AND_ALERTS.md` | 1228 |
+| `docs/security/DATA_HANDLING.md` | 1255 |
+| `docs/security/THREAT_MODEL.md` | 2434 |
+| `docs/testing/TEST_STRATEGY.md` | 2078 |
+| `docs/user-guides/admin/ADMIN_OPERATIONS_GUIDE.md` | 1248 |
+| `docs/user-guides/chemist/GETTING_STARTED.md` | 1622 |
+| `docs/user-guides/delivery/DELIVERY_GUIDE.md` | 1005 |
+| `docs/user-guides/supplier/SUPPLIER_PORTAL_GUIDE.md` | 1134 |
+| `docs/user-guides/warehouse/OPERATIONS_GUIDE.md` | 1474 |

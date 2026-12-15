@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SA-01 Super Admin Dashboard — Pharmacy Fantasy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#059669',
+        'brand-emerald-hover': '#047857',
+        'brand-emerald-soft': '#ECFDF5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-secondary': '#475569',
+        'light-on-surface-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-border-control': '#738296',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#022C22',
+        'dark-primary-container': '#064E3B',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-secondary': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-secondary': '#CBD5E1',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-border-control': '#64748B',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-1.5': '6px',
+        'space-2': '8px',
+        'space-2.5': '10px',
+        'space-3': '12px',
+        'space-3.5': '14px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'headline': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'kpi': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'caption': ['"Inter"', '"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+        'toast-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
+  <div id="mobile-nav-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-40 bg-light-on-surface/40 md:hidden"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Super Admin Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 md:static md:flex md:flex-col min-h-[1024px] bg-light-surface-card dark:bg-dark-surface-card border-r border-light-border dark:border-dark-border transition-transform duration-drawer-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-space-4 flex items-center justify-between border-b border-light-border dark:border-dark-border">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="pill" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="leading-tight min-w-0">
+            <span class="font-title text-title-md block truncate">Pharmacy Fantasy</span>
+            <span class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted block truncate">Super Admin Governance</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeMobileNav()" aria-label="Close navigation" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-border dark:border-dark-border">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav aria-label="Super Admin navigation" class="flex-1 p-space-3 space-y-space-1 overflow-y-auto">
+        <p class="px-space-3 py-space-1 font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Executive Overview</p>
+        <a href="../sa-01/SuperAdminDashboard.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Dashboard</span>
+        </a>
+        <a href="../sa-02/BusinessOverview.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Business Overview</span>
+        </a>
+
+        <p class="px-space-3 pt-space-4 pb-space-1 font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Analytics</p>
+        <a href="../sa-03/SalesAnalytics.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="trending-up" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Sales Analytics</span>
+        </a>
+        <a href="../sa-04/PurchaseAnalytics.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Purchase Analytics</span>
+        </a>
+
+        <p class="px-space-3 pt-space-4 pb-space-1 font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Stock &amp; Operations</p>
+        <a href="../sa-05/InventoryOverview.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="boxes" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Inventory Overview</span>
+        </a>
+        <a href="../sa-06/ExpiryOverview.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Expiry Overview</span>
+        </a>
+        <a href="../sa-07/OrderMonitoring.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Order Monitoring</span>
+        </a>
+        <a href="../sa-08/DeliveryMonitoring.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="truck" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Delivery Monitoring</span>
+        </a>
+      </nav>
+
+      <div class="p-space-3 border-t border-light-border dark:border-dark-border space-y-space-1">
+        <a href="../com-01/NotificationsInbox.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="bell" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Notifications</span>
+        </a>
+        <a href="../acc-04/AppSettings.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface dark:hover:bg-dark-surface">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-card dark:bg-dark-surface-card border-b border-light-border dark:border-dark-border px-space-4 lg:px-space-6 flex items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-3 flex-1 max-w-xl">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-border dark:border-dark-border">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <label class="relative flex-1">
+            <span class="sr-only">Global search</span>
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-light-on-surface-muted" aria-hidden="true"></i>
+            <input type="search" placeholder="Search chemist, warehouse, order #, batch or challan..." class="w-full h-10 pl-space-10 pr-space-4 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+        </div>
+        <div class="flex items-center gap-space-2 sm:gap-space-3">
+          <a href="../acc-05/LanguageSelection.html" class="inline-flex items-center gap-space-1 h-9 px-space-3 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+            <i data-lucide="languages" class="w-4 h-4 text-light-on-primary-container dark:text-dark-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-md hidden sm:inline">EN / বাংলা</span>
+          </a>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+            <i data-lucide="sun-moon" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <a href="../com-01/NotificationsInbox.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger text-on-danger font-caption text-caption flex items-center justify-center tabular-nums">4</span>
+          </a>
+          <a href="../acc-01/Profile.html" class="flex items-center gap-space-2 pl-space-2 pr-space-2 py-space-1 rounded border border-light-border dark:border-dark-border">
+            <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-md">SD</div>
+            <div class="hidden lg:block text-left leading-tight">
+              <p class="font-label text-label-md">Subhajit Dutta</p>
+              <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Super Admin</p>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 min-w-0 p-space-4 sm:p-space-6 lg:p-space-8">
+        <div class="max-w-7xl mx-auto space-y-space-6">
+          <!-- 1. Page Heading with Date Range & Export -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-4 pb-space-4 border-b border-light-border dark:border-dark-border">
+            <div>
+              <h1 class="font-headline text-headline-lg">Super Admin Dashboard</h1>
+              <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary mt-space-1">West Bengal wholesale distribution performance, credit exposure, and operational exceptions.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-3 min-w-0">
+              <select aria-label="Date range" class="h-10 px-space-3 rounded border border-light-border-strong dark:border-dark-border-strong bg-light-surface-card dark:bg-dark-surface-card font-label text-label-md">
+                <option>Last 30 Days (15 Nov – 14 Dec 2026)</option>
+                <option>This Quarter (Q4 2026)</option>
+                <option>Financial Year 2026–27</option>
+              </select>
+              <a href="../sa-11/StaffDirectory.html" class="inline-flex items-center gap-space-2 h-10 px-space-4 rounded border border-light-border-strong dark:border-dark-border-strong bg-light-surface-card dark:bg-dark-surface-card font-label text-label-md">
+                <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+                <span>User Directory</span>
+              </a>
+              <button type="button" onclick="this.textContent=&#39;Summary Exported (Demo)&#39;;" class="inline-flex items-center gap-space-2 h-10 px-space-4 rounded bg-light-primary text-light-on-primary hover:bg-brand-emerald-hover dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-md">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Export Summary</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Four Primary KPIs: Sales, Orders, Outstanding Balance, Active Retailers -->
+          <section aria-label="Primary KPIs" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-4">
+            <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Wholesale Sales (30d)</span>
+                <span class="w-8 h-8 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <i data-lucide="indian-rupee" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="font-kpi text-kpi-value tabular-nums">₹1,42,84,500</p>
+              <p class="font-caption text-caption text-light-on-primary-container dark:text-dark-primary flex items-center gap-space-1">
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>+12.4% vs prior 30 days</span>
+              </p>
+            </div>
+
+            <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Wholesale Orders</span>
+                <span class="w-8 h-8 rounded bg-info-container text-on-info-container flex items-center justify-center">
+                  <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="font-kpi text-kpi-value tabular-nums">3,418</p>
+              <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">96.8% fulfilled within 24h SLA</p>
+            </div>
+
+            <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Outstanding Balance</span>
+                <span class="w-8 h-8 rounded bg-warning-container text-on-warning-container flex items-center justify-center">
+                  <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="font-kpi text-kpi-value tabular-nums">₹28,64,200</p>
+              <p class="font-caption text-caption text-warning dark:text-warning-container">₹4,12,800 overdue (&gt;30 days)</p>
+            </div>
+
+            <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Active Retailers</span>
+                <span class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center">
+                  <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="font-kpi text-kpi-value tabular-nums">486</p>
+              <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Across 14 West Bengal districts</p>
+            </div>
+          </section>
+
+          <!-- 3. Sales / Order Trend Chart + 4. Critical Exceptions -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-6">
+            <!-- Sales & Order Trend Chart (2 cols) -->
+            <section class="lg:col-span-2 bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-6 space-y-space-4">
+              <div class="flex flex-wrap items-center justify-between gap-space-2">
+                <div>
+                  <h2 class="font-title text-title-md">Sales &amp; Order Trend</h2>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">Weekly wholesale revenue (₹ Lakhs) and order count</p>
+                </div>
+                <div class="flex items-center gap-space-4 font-caption text-caption">
+                  <span class="inline-flex items-center gap-space-1.5"><span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span>Revenue (₹L)</span>
+                  <span class="inline-flex items-center gap-space-1.5"><span class="w-3 h-3 rounded-full bg-info inline-block"></span>Orders</span>
+                </div>
+              </div>
+
+              <!-- Crisp SVG Bar + Line Chart -->
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 640 230" class="w-full h-56" role="img" aria-label="Weekly wholesale sales and order trend chart">
+                  <!-- Grid lines -->
+                  <line x1="48" y1="30" x2="610" y2="30" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                  <line x1="48" y1="80" x2="610" y2="80" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                  <line x1="48" y1="130" x2="610" y2="130" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                  <line x1="48" y1="180" x2="610" y2="180" stroke="#CBD5E1"></line>
+
+                  <!-- Y-axis labels -->
+                  <text x="40" y="34" text-anchor="end" fill="#64748B" font-size="11">₹45L</text>
+                  <text x="40" y="84" text-anchor="end" fill="#64748B" font-size="11">₹30L</text>
+                  <text x="40" y="134" text-anchor="end" fill="#64748B" font-size="11">₹15L</text>
+                  <text x="40" y="184" text-anchor="end" fill="#64748B" font-size="11">₹0</text>
+
+                  <!-- Bars (Revenue) -->
+                  <rect x="78" y="94" width="44" height="86" rx="4" fill="#047857"></rect>
+                  <rect x="172" y="76" width="44" height="104" rx="4" fill="#047857"></rect>
+                  <rect x="266" y="84" width="44" height="96" rx="4" fill="#047857"></rect>
+                  <rect x="360" y="60" width="44" height="120" rx="4" fill="#047857"></rect>
+                  <rect x="454" y="52" width="44" height="128" rx="4" fill="#047857"></rect>
+                  <rect x="548" y="42" width="44" height="138" rx="4" fill="#047857"></rect>
+
+                  <!-- Line (Orders) -->
+                  <polyline fill="none" stroke="#1D4ED8" stroke-width="2.5" points="100,115 194,102 288,108 382,85 476,78 570,66"></polyline>
+                  <circle cx="100" cy="115" r="4" fill="#1D4ED8"></circle>
+                  <circle cx="194" cy="102" r="4" fill="#1D4ED8"></circle>
+                  <circle cx="288" cy="108" r="4" fill="#1D4ED8"></circle>
+                  <circle cx="382" cy="85" r="4" fill="#1D4ED8"></circle>
+                  <circle cx="476" cy="78" r="4" fill="#1D4ED8"></circle>
+                  <circle cx="570" cy="66" r="4" fill="#1D4ED8"></circle>
+
+                  <!-- X-axis labels -->
+                  <text x="100" y="204" text-anchor="middle" fill="#64748B" font-size="11">Wk 1</text>
+                  <text x="194" y="204" text-anchor="middle" fill="#64748B" font-size="11">Wk 2</text>
+                  <text x="288" y="204" text-anchor="middle" fill="#64748B" font-size="11">Wk 3</text>
+                  <text x="382" y="204" text-anchor="middle" fill="#64748B" font-size="11">Wk 4</text>
+                  <text x="476" y="204" text-anchor="middle" fill="#64748B" font-size="11">Wk 5</text>
+                  <text x="570" y="204" text-anchor="middle" fill="#64748B" font-size="11">Wk 6</text>
+                </svg>
+              </div>
+            </section>
+
+            <!-- 4. Critical Exceptions Panel (Icon + Label + Severity Pill, never color alone) -->
+            <section class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md flex items-center gap-space-2">
+                  <i data-lucide="alert-octagon" class="w-5 h-5 text-danger dark:text-danger-container" aria-hidden="true"></i>
+                  <span>Critical Exceptions</span>
+                </h2>
+                <span class="px-space-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-caption text-caption font-medium">4 Active</span>
+              </div>
+
+              <div class="space-y-space-3">
+                <a href="../sa-06/ExpiryOverview.html" class="block p-space-3 rounded-lg border border-light-border dark:border-dark-border hover:border-light-primary bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center justify-between gap-space-2">
+                    <span class="inline-flex items-center gap-space-1.5 font-label text-label-md">
+                      <i data-lucide="calendar-clock" class="w-4 h-4 text-warning dark:text-warning-container" aria-hidden="true"></i>
+                      Near-Expiry Batches
+                    </span>
+                    <span class="px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-caption text-caption font-medium">18 Batches</span>
+                  </div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-1">Expiring within 30 days · ₹3.42L value</p>
+                </a>
+
+                <a href="../sa-05/InventoryOverview.html" class="block p-space-3 rounded-lg border border-light-border dark:border-dark-border hover:border-light-primary bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center justify-between gap-space-2">
+                    <span class="inline-flex items-center gap-space-1.5 font-label text-label-md">
+                      <i data-lucide="package-x" class="w-4 h-4 text-danger dark:text-danger-container" aria-hidden="true"></i>
+                      Low-Stock SKUs
+                    </span>
+                    <span class="px-space-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-caption text-caption font-medium">14 Critical</span>
+                  </div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-1">Below reorder threshold across Dankuni &amp; Siliguri</p>
+                </a>
+
+                <a href="../sa-02/BusinessOverview.html" class="block p-space-3 rounded-lg border border-light-border dark:border-dark-border hover:border-light-primary bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center justify-between gap-space-2">
+                    <span class="inline-flex items-center gap-space-1.5 font-label text-label-md">
+                      <i data-lucide="credit-card" class="w-4 h-4 text-warning dark:text-warning-container" aria-hidden="true"></i>
+                      Overdue Balances
+                    </span>
+                    <span class="px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-caption text-caption font-medium">9 Chemists</span>
+                  </div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-1">₹4,12,800 past 30-day credit terms</p>
+                </a>
+
+                <a href="../sa-08/DeliveryMonitoring.html" class="block p-space-3 rounded-lg border border-light-border dark:border-dark-border hover:border-light-primary bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center justify-between gap-space-2">
+                    <span class="inline-flex items-center gap-space-1.5 font-label text-label-md">
+                      <i data-lucide="truck" class="w-4 h-4 text-danger dark:text-danger-container" aria-hidden="true"></i>
+                      Failed Deliveries
+                    </span>
+                    <span class="px-space-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-caption text-caption font-medium">3 Runs</span>
+                  </div>
+                  <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted mt-space-1">Shop closed / payment hold · Re-attempt needed</p>
+                </a>
+              </div>
+            </section>
+          </div>
+
+          <!-- 5. Recent Orders Table + 6. Recent Activity Timeline -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-space-6">
+            <!-- Recent Orders Table (2 cols) -->
+            <section class="xl:col-span-2 bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg overflow-hidden">
+              <div class="px-space-5 py-space-4 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+                <h2 class="font-title text-title-md">Recent Wholesale Orders</h2>
+                <a href="../sa-07/OrderMonitoring.html" class="font-label text-label-md text-light-on-primary-container dark:text-dark-primary hover:underline">View all orders</a>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase">
+                      <th class="py-space-3 px-space-4">Order ID</th>
+                      <th class="py-space-3 px-space-4">Retail Chemist</th>
+                      <th class="py-space-3 px-space-4">Warehouse</th>
+                      <th class="py-space-3 px-space-4 text-right">Amount</th>
+                      <th class="py-space-3 px-space-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-border dark:divide-dark-border font-body text-body-md">
+                    <tr>
+                      <td class="py-space-3 px-space-4 font-mono text-mono-sm">ORD-WB-0842</td>
+                      <td class="py-space-3 px-space-4">New Bengal Medical Hall</td>
+                      <td class="py-space-3 px-space-4">Dankuni Hub</td>
+                      <td class="py-space-3 px-space-4 text-right tabular-nums">₹18,940.00</td>
+                      <td class="py-space-3 px-space-4"><span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-info-container text-on-info-container font-caption text-caption font-medium"><i data-lucide="layers" class="w-3 h-3" aria-hidden="true"></i>FEFO Picking</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-space-3 px-space-4 font-mono text-mono-sm">ORD-WB-0841</td>
+                      <td class="py-space-3 px-space-4">Maa Tara Pharmacy</td>
+                      <td class="py-space-3 px-space-4">Dankuni Hub</td>
+                      <td class="py-space-3 px-space-4 text-right tabular-nums">₹12,400.00</td>
+                      <td class="py-space-3 px-space-4"><span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-success-container text-on-success-container font-caption text-caption font-medium"><i data-lucide="check-circle-2" class="w-3 h-3" aria-hidden="true"></i>Delivered</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-space-3 px-space-4 font-mono text-mono-sm">ORD-WB-0839</td>
+                      <td class="py-space-3 px-space-4">Seva Kendra Chemists</td>
+                      <td class="py-space-3 px-space-4">Barasat Depot</td>
+                      <td class="py-space-3 px-space-4 text-right tabular-nums">₹34,120.00</td>
+                      <td class="py-space-3 px-space-4"><span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-caption text-caption font-medium"><i data-lucide="pause-circle" class="w-3 h-3" aria-hidden="true"></i>Credit Hold</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-space-3 px-space-4 font-mono text-mono-sm">ORD-WB-0836</td>
+                      <td class="py-space-3 px-space-4">Deshbandhu Pharmacy</td>
+                      <td class="py-space-3 px-space-4">Siliguri Hub</td>
+                      <td class="py-space-3 px-space-4 text-right tabular-nums">₹56,780.00</td>
+                      <td class="py-space-3 px-space-4"><span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-caption text-caption font-medium"><i data-lucide="truck" class="w-3 h-3" aria-hidden="true"></i>In Transit</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 6. Recent Activity Timeline -->
+            <section class="bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border rounded-lg p-space-5 space-y-space-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md">Recent Activity</h2>
+                <a href="../com-03/ActivityTimeline.html" class="font-label text-label-md text-light-on-primary-container dark:text-dark-primary hover:underline">Full log</a>
+              </div>
+              <ol class="space-y-space-4">
+                <li class="flex items-start gap-space-3">
+                  <span class="w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="layers" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md"><strong>Anirban Roy</strong> allocated FEFO batches for <span class="font-mono text-mono-sm">ORD-WB-0842</span></p>
+                    <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">2m ago · Dankuni Hub</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-space-3">
+                  <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md"><strong>Soumya Das</strong> captured POD &amp; ₹12,400 UPI for <span class="font-mono text-mono-sm">CHL-WB-0319</span></p>
+                    <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">42m ago · Salt Lake Beat</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-space-3">
+                  <span class="w-7 h-7 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="shield-alert" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md"><strong>Rituparna Sen</strong> approved credit override on <span class="font-mono text-mono-sm">ORD-WB-0837</span></p>
+                    <p class="font-caption text-caption text-light-on-surface-muted dark:text-dark-on-surface-muted">1h ago · Operations Admin</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function openMobileNav() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-nav-backdrop').hidden = false;
+    }
+    function closeMobileNav() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-nav-backdrop').hidden = true;
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('light');
+    }
+    lucide.createIcons();
+  </script>
+
+
+</body></html>
