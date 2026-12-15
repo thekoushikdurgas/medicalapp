@@ -17,8 +17,9 @@ jobs:
           cache-dependency-path: backend/pyproject.toml
       - run: pip install -e '.[dev]'
       - run: python -m compileall -q app alembic tests
-      - run: pytest -q
       - run: ruff check app tests
+      - run: pytest -q
+      - run: alembic upgrade head --sql > /dev/null
   frontend:
     runs-on: ubuntu-latest
     defaults:

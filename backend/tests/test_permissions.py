@@ -1,5 +1,6 @@
 from app.core.permissions import can_manage_role, can_modify_user
 
+
 def test_admin_cannot_create_super_admin():
     assert can_manage_role("ADMIN", "SUPER_ADMIN") is False
 

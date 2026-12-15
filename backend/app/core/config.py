@@ -1,6 +1,20 @@
 from functools import lru_cache
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from urllib.parse import urlsplit
+
 from pydantic import model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_PLACEHOLDER_SECRET_MARKERS = (
+    "dev-only",
+    "replace-with",
+    "change-me",
+    "changeme",
+    "placeholder",
+    "insecure",
+    "openssl-rand",
+)
+_WEAK_DB_PASSWORDS = {"", "password", "postgres", "pharmacy"}
+
 
 class Settings(BaseSettings):
     app_name: str = "Pharmacy Fantasy"
@@ -16,8 +30,23 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_secrets(self):
-        if self.environment.lower() == "production" and (self.secret_key.startswith("dev-only") or len(self.secret_key) < 32):
-            raise ValueError("A strong SECRET_KEY must be configured in production")
+        if self.environment.strip().lower() in {"prod", "production"}:
+            secret = self.secret_key.strip()
+            lower_secret = secret.lower()
+            if len(secret) < 32 or any(
+                marker in lower_secret for marker in _PLACEHOLDER_SECRET_MARKERS
+            ):
+                raise ValueError("A strong SECRET_KEY must be configured in production")
+
+            db_password = urlsplit(self.database_url).password
+            if db_password is not None:
+                lower_pw = db_password.strip().lower()
+                if lower_pw in _WEAK_DB_PASSWORDS or any(
+                    marker in lower_pw for marker in _PLACEHOLDER_SECRET_MARKERS
+                ):
+                    raise ValueError(
+                        "A non-placeholder DATABASE_URL password must be configured in production"
+                    )
         return self
 
     @property

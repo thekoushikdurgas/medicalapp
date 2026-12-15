@@ -1,5 +1,7 @@
 import pytest
+
 from app.core.security import hash_password, verify_password
+
 
 def test_password_hash_round_trip():
     hashed = hash_password("correct-horse-battery-staple")

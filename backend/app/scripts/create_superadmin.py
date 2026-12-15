@@ -1,9 +1,12 @@
 import asyncio
 from getpass import getpass
+
 from sqlalchemy import select
-from app.db.session import AsyncSessionLocal
-from app.db.models import User, UserRole
+
 from app.core.security import hash_password
+from app.db.models import User, UserRole
+from app.db.session import AsyncSessionLocal
+
 
 async def main():
     email = input("Super Admin email: ").strip().lower()

@@ -1,52 +1,28 @@
 # Implementation Status
 
-This document prevents a scaffold from being mistaken for a completed product.
+> **Last Updated:** Phase 14 / Final QA (`docs/FINAL_QA_REPORT.md`).
 
-## Status vocabulary
+---
 
-- **Implemented**: code exists and is connected to the required runtime path.
-- **Verified**: automated or documented manual verification has passed.
-- **Scaffolded**: folder, placeholder, mock or partial interface exists.
-- **Planned**: documented but not implemented.
-- **Blocked**: cannot proceed until a dependency or business decision is resolved.
+## Status Vocabulary
 
-## Current repository baseline
+- **Implemented & Unit-Tested:** Code exists and passes isolated unit/service tests (`pytest`).
+- **Implemented (Unverified Runtime):** Code exists, but runtime build/test requires missing local dependencies (`node_modules`, `gradlew`) or live services (PostgreSQL/Redis/S3).
+- **Blocked:** Cannot be finalized for commercial launch until business/compliance sign-off (`docs/DECISION_REGISTER.md`, `docs/COMPLIANCE_CHECKLIST.md`).
+
+---
+
+## Component Status
 
 | Area | Status | Notes |
 |---|---|---|
-| Monorepo layout | Scaffolded | Backend, web, Android, infra, scripts and docs directories exist |
-| Backend foundation | Partial / scaffolded | FastAPI, GraphQL, ORM and auth primitives exist; inspect actual code before extending |
-| Authentication | Partial | Initial primitives exist; complete session lifecycle and recovery need verification |
-| RBAC | Partial | Five role names and helpers exist; verify every resolver/service and object-level boundary |
-| Product catalogue | Partial | Initial model/query foundation; full supplier-linked lifecycle remains |
-| Chemist Android | Scaffolded | UI shell; API integration and complete ordering workflow are not verified |
-| Staff web | Partial | Starter screens exist; several route files are placeholders |
-| Supplier portal | Planned | Required for hybrid supply model; not yet a complete workflow |
-| Procurement/receiving | Planned / scaffolded | Domain folders exist; end-to-end purchase receipt must be implemented |
-| Batch inventory and FEFO | Partial | Initial service foundation exists; concurrency/integration tests required |
-| Orders | Planned / partial | Full cart-to-delivery workflow is not complete |
-| Invoicing and ledger | Planned | Requires immutable posting model and reconciliation |
-| Delivery and POD | Planned / scaffolded | UI/file structure exists; real upload and validation are not verified |
-| Returns and credit notes | Planned | Needs complete stock and financial reversal workflow |
-| Monitoring and backup | Planned | Documentation exists; production-grade execution and restore drill required |
-
-## Previously recorded checks
-
-The initial archive build reported:
-- Python source compilation passed.
-- Backend unit tests: 10 passed in that build environment.
-- ORM metadata import registered 9 initial tables.
-- ZIP integrity passed.
-- Full FastAPI/GraphQL runtime and Next.js production build were not run because dependencies could not be downloaded.
-- Android build was not verified in Android Studio.
-
-These are historical checks, not proof that the current checkout still passes. Re-run checks after changes and update this file with date, commit and environment.
-
-## Update protocol
-
-For each material feature, record:
-- Feature and owner.
-- Status and evidence.
-- Test command and result.
-- Migration/release dependency.
-- Known limitations.
+| Backend Core, Auth, RBAC & Middleware | Implemented & Unit-Tested | `security.py`, `permissions.py`, `config.py`, `RequestIDMiddleware`, `SecurityHeadersMiddleware` |
+| Backend Domain Services & FEFO | Implemented & Unit-Tested | `inventory_service.py` (`allocate_fefo`), `order_service.py`, `warehouse_service.py`, `delivery_service.py` |
+| Backend Finance, Ledger & Returns | Implemented & Unit-Tested | `invoice_service.py`, `ledger_service.py`, `returns_service.py`, `gst.py` |
+| Backend Suppliers, Procurement & Reporting | Implemented & Unit-Tested | `supplier_service.py`, `procurement_service.py`, `reporting_service.py` |
+| Backend GraphQL API & Subscriptions | Implemented & Unit-Tested | `schema.py` (queries, mutations, `warehouse_alerts`/`order_events` subscriptions) |
+| Live PostgreSQL / Redis Integration | Implemented (Unverified Runtime) | Offline `alembic upgrade head --sql` verified; live DB concurrency & Redis tests require Docker |
+| Next.js Staff/Chemist/Supplier Web (`frontend/`) | Implemented (Unverified Runtime) | `node_modules` absent in this environment; `lint`/`typecheck`/`build` not run |
+| Chemist Android App (`apps/chemist-android/`) | Implemented (Unverified Runtime) | `TokenStore.kt` & Compose scaffolds present; `gradlew` absent, not built in Android Studio |
+| Infra, Nginx, Prometheus, Backups & CI | Implemented (Unverified Runtime) | `docker-compose.yml`, `pharmacy-fantasy.conf`, `prometheus.yml`, `scripts/db/*`, `ci.yml` |
+| Business Policies & Indian Compliance | Blocked | Pending sign-off in `docs/DECISION_REGISTER.md` & `docs/COMPLIANCE_CHECKLIST.md` |

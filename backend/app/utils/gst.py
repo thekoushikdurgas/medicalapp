@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 CENT = Decimal("0.01")
 def money(value: Decimal) -> Decimal:
@@ -20,8 +20,8 @@ def calculate_line_total(*, quantity: int, unit_rate: Decimal, discount_pct: Dec
     if any(rate < 0 or rate > 100 for rate in (discount_pct, cgst_pct, sgst_pct)):
         raise ValueError("Rates must be between 0 and 100")
     gross = money(Decimal(quantity) * unit_rate)
-    discount = money(gross * discount_pct / Decimal("100"))
+    discount = money(gross * discount_pct / Decimal(100))
     taxable = money(gross - discount)
-    cgst = money(taxable * cgst_pct / Decimal("100"))
-    sgst = money(taxable * sgst_pct / Decimal("100"))
+    cgst = money(taxable * cgst_pct / Decimal(100))
+    sgst = money(taxable * sgst_pct / Decimal(100))
     return TaxBreakdown(gross, discount, taxable, cgst, sgst, money(taxable + cgst + sgst))
