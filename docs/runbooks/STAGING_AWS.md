@@ -168,7 +168,7 @@ Later backend deploys on the host (also used by GitHub Actions via `DEPLOY_SHA`)
 DEPLOY_SHA=<git-sha> bash scripts/deploy/ec2_backend_deploy.sh
 ```
 
-The script builds `backend` and `worker`, runs migrations, restarts services, and gates on **`/health`** returning HTTP **200** (HTTP or HTTPS on loopback depending on whether the cert marker file exists in the Nginx container).
+The script builds `backend` and `worker`, runs migrations, recreates Nginx so it picks up the new backend container IP, and gates on **`/health`** returning HTTP **200** (HTTP or HTTPS on loopback depending on whether the cert marker file exists in the Nginx container).
 
 ## 5. Connect AWS Amplify
 

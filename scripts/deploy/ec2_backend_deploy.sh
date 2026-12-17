@@ -15,7 +15,10 @@ git checkout --detach "${DEPLOY_SHA}"
 docker compose -f "${COMPOSE_FILE}" build backend worker
 docker compose -f "${COMPOSE_FILE}" up -d postgres redis
 docker compose -f "${COMPOSE_FILE}" run --rm backend alembic upgrade head
-docker compose -f "${COMPOSE_FILE}" up -d backend worker nginx
+docker compose -f "${COMPOSE_FILE}" up -d backend worker
+# Recreate Nginx after backend so it re-resolves the Compose DNS name.
+# A leftover Nginx container keeps the previous backend IP and returns 502.
+docker compose -f "${COMPOSE_FILE}" up -d --force-recreate nginx
 
 health_url="http://127.0.0.1/health"
 curl_extra=()

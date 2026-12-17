@@ -22,6 +22,7 @@ def test_staging_nginx_proxies_api_paths_only():
     assert "location /graphql" in text
     assert "location /health" in text
     assert "location /api/" in text
+    assert "resolver 127.0.0.11" in text
     assert "frontend_upstream" not in text
     assert "proxy_pass http://frontend" not in text
 
@@ -59,3 +60,4 @@ def test_staging_deploy_workflow_uses_sha_not_reset_hard():
     assert "alembic upgrade head" in script
     assert "/health" in script
     assert "git reset --hard" not in script
+    assert "--force-recreate nginx" in script
