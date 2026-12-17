@@ -30,7 +30,7 @@
 | Phase 9–10 advanced | Blocked UI | Honest EmptyState (`BLOCKED`) for scanner/fleet/backups/integrations — deferred outside DEMO-overlap pass |
 | Chemist Android App | Implemented (Unverified Runtime) | Unchanged this wave |
 | Infra / Docker | Implemented (Unverified Runtime) | Compose present; Windows `start.bat` rewrites local host URLs (`15432`/`6379`/GraphQL `:8000`); seed script `backend/app/scripts/seed_demo_data.py`. Local/online env templates live in `backend/` and `frontend/` |
-| AWS staging (EC2 + Amplify) | Implemented | `docker-compose.staging.yml`, staging Nginx, Amplify build spec, SHA-based deploy script + `deploy-staging-backend` workflow with a final URL summary step, runbook `docs/runbooks/STAGING_AWS.md`. Live API `https://13-202-125-195.sslip.io`; Amplify `https://staging.d35tldblw1992n.amplifyapp.com`. Online env files use those URLs; secrets stay off git |
+| AWS staging (EC2 + Amplify) | Implemented | `docker-compose.staging.yml`, staging Nginx, Amplify build spec, SHA-based deploy script + `deploy-staging-backend` workflow that waits for the single `CI` workflow, then prints a final URL summary, runbook `docs/runbooks/STAGING_AWS.md`. Live API `https://13-202-125-195.sslip.io`; Amplify `https://staging.d35tldblw1992n.amplifyapp.com`. Online env files use those URLs; secrets stay off git |
 
 ---
 

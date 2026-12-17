@@ -42,7 +42,18 @@ def test_amplify_builds_frontend_with_https_graphql_placeholder():
 
 
 def test_staging_deploy_workflow_uses_sha_not_reset_hard():
+    ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     text = (ROOT / ".github/workflows/deploy-staging-backend.yml").read_text(encoding="utf-8")
+    assert "workflow_call:" in ci
+    assert "pytest -q" in ci
+    assert "npm run build" in ci
+    assert "workflow_run:" in text
+    assert 'workflows: ["CI"]' in text
+    assert "uses: ./.github/workflows/ci.yml" in text
+    assert "pytest -q" not in text
+    assert "ruff check app tests" not in text
+    assert "npm run typecheck" not in text
+    assert text.count("actions/checkout@v5") == 1
     assert "scripts/deploy/ec2_backend_deploy.sh" in text
     assert "git reset --hard" not in text
     assert "Show staging URLs" in text

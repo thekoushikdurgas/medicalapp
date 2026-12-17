@@ -38,7 +38,7 @@ Browser
 - First AWS staging cut deploys from a **`staging` branch** created from a **cleaned, reviewed commit** — not from an unreviewed local working tree full of untracked junk.
 - Keep `docs/1/`, browser result dumps, and local `.env` files **out** of the deploy commit unless explicitly required.
 - **Frontend CD:** AWS Amplify watches the chosen branch (typically `staging`) and builds only `frontend/` per `amplify.yml`.
-- **Backend CD:** `.github/workflows/deploy-staging-backend.yml` runs on push to `staging` when paths under `backend/`, `docker-compose.staging.yml`, `infra/`, `scripts/deploy/`, or the workflow itself change. It runs the same backend and frontend CI checks as `.github/workflows/ci.yml`, then SSHs to EC2 and runs `scripts/deploy/ec2_backend_deploy.sh` with `DEPLOY_SHA=<git sha>`.
+- **Backend CD:** `.github/workflows/ci.yml` is the single CI gate. After a successful **CI** push on `staging`, `.github/workflows/deploy-staging-backend.yml` runs once, deploys only when backend/infra/deploy paths changed, then SSHs to EC2 and runs `scripts/deploy/ec2_backend_deploy.sh` with `DEPLOY_SHA=<git sha>`. Manual `workflow_dispatch` reuses the same CI workflow instead of copying those jobs.
 - **On EC2**, deploys use **`git fetch`** and **`git checkout --detach <SHA>`** — never **`git pull`** and never **`git reset --hard`** as the deploy method.
 
 ## Operator prohibitions
