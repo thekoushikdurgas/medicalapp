@@ -26,6 +26,8 @@ Browser
 | `docker-compose.staging.yml` | EC2 stack |
 | `infra/nginx/pharmacy-fantasy.staging.conf` | API-only TLS reverse proxy |
 | `.env.staging.example` | Non-secret env template for the EC2 host |
+| `backend/.env.online.example` | Backend online template (`PF_ENV=online` loads `backend/.env.online`) |
+| `frontend/.env.online` | Amplify/online GraphQL placeholder; console env overrides at build |
 | `amplify.yml` | Amplify monorepo build (`appRoot: frontend`) |
 | `scripts/deploy/ec2_backend_deploy.sh` | SHA-based backend deploy on the host |
 | `.github/workflows/deploy-staging-backend.yml` | Backend CD after CI on `staging` |
@@ -83,10 +85,11 @@ From `/opt/pharmacyfantasy`:
 
 ```bash
 cp .env.staging.example .env
-chmod 600 .env
+cp backend/.env.online.example backend/.env.online
+chmod 600 .env backend/.env.online
 ```
 
-Edit `.env` and replace every placeholder:
+Edit `.env` and `backend/.env.online` and replace every placeholder. Compose still interpolates `POSTGRES_PASSWORD` from the repo-root `.env`. Set `PF_ENV=online` if a host process should load `backend/.env.online` instead of the local profile.
 
 - `SECRET_KEY` — generate with `openssl rand -hex 32` (must pass production secret validation because `ENVIRONMENT=production`).
 - `POSTGRES_PASSWORD` and matching password in `DATABASE_URL`.
@@ -177,6 +180,8 @@ The script builds `backend` and `worker`, runs migrations, restarts services, an
 
    - `NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://<api-host>/graphql`
 
+   `frontend/.env.online` is the committed online placeholder. Amplify copies it to `.env.production` before `npm run build`. The Amplify console value overrides that file when set.
+
 6. Trigger a build and note the **Amplify HTTPS URL**.
 
 7. On EC2, set **`ALLOWED_ORIGINS`** in `.env` to that **exact** origin (scheme + host, no trailing path). Recreate the backend so CORS picks up the change:
@@ -195,7 +200,15 @@ In the GitHub repository, add **Actions secrets** (values are operator-specific;
 | `STAGING_EC2_USER` | SSH user (e.g. `ubuntu`) |
 | `STAGING_EC2_SSH_KEY` | Private key for deploy SSH |
 
-Add these secrets only **after** [§3 TLS bootstrap](#3-tls-bootstrap-chicken-and-egg) has placed the `pharmacyfantasy-api` PEMs in the `letsencrypt` volume. The deploy script starts Nginx; missing certs make that step fail. After secrets exist, pushing to **`staging`** with backend-related path filters should run CI and deploy via `appleboy/ssh-action` + `ec2_backend_deploy.sh`.
+Also add these **Actions variables** (public URLs, not secrets):
+
+| Variable | Purpose |
+| --- | --- |
+| `STAGING_API_HOST` | API hostname, e.g. `api-staging.example.com` |
+| `STAGING_FRONTEND_URL` | Amplify HTTPS origin, e.g. `https://staging.<app-id>.amplifyapp.com` |
+| `STAGING_AMPLIFY_APP_ID` | Optional Amplify app id used when `STAGING_FRONTEND_URL` is empty |
+
+Add these secrets only **after** [§3 TLS bootstrap](#3-tls-bootstrap-chicken-and-egg) has placed the `pharmacyfantasy-api` PEMs in the `letsencrypt` volume. The deploy script starts Nginx; missing certs make that step fail. After secrets exist, pushing to **`staging`** with backend-related path filters should run CI and deploy via `appleboy/ssh-action` + `ec2_backend_deploy.sh`. The workflow’s final **Show staging URLs** step writes the frontend, API, GraphQL, bill-upload, Postgres, and Redis table to the Actions log and job summary. Database passwords are never printed.
 
 ## 7. Create Super Admin (interactive)
 

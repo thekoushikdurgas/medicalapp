@@ -1,6 +1,6 @@
 # Implementation Status
 
-> **Last Updated:** AWS staging deploy docs and artifacts (2026-12-17). **Staging AWS artifacts are implemented in-repo; live AWS cut is unverified** until operator credentials and DNS exist.
+> **Last Updated:** Staging deploy workflow URL summary (2026-12-17). **Staging AWS artifacts are implemented in-repo; live AWS cut is unverified** until operator credentials and DNS exist.
 
 ---
 
@@ -29,8 +29,8 @@
 | Supplier portal | Implemented (Unverified Runtime) | `/supplier`, `/supplier/offers` |
 | Phase 9–10 advanced | Blocked UI | Honest EmptyState (`BLOCKED`) for scanner/fleet/backups/integrations — deferred outside DEMO-overlap pass |
 | Chemist Android App | Implemented (Unverified Runtime) | Unchanged this wave |
-| Infra / Docker | Implemented (Unverified Runtime) | Compose present; Windows `start.bat` rewrites local host URLs (`15432`/`6379`/GraphQL `:8000`); seed script `backend/app/scripts/seed_demo_data.py` |
-| AWS staging (EC2 + Amplify) | Implemented (Unverified Runtime) | `docker-compose.staging.yml`, staging Nginx, Amplify build spec, `.env.staging.example`, SHA-based deploy script + `deploy-staging-backend` workflow, runbook `docs/runbooks/STAGING_AWS.md`; **live AWS cut unverified** until operator credentials/DNS |
+| Infra / Docker | Implemented (Unverified Runtime) | Compose present; Windows `start.bat` rewrites local host URLs (`15432`/`6379`/GraphQL `:8000`); seed script `backend/app/scripts/seed_demo_data.py`. Local/online env templates live in `backend/` and `frontend/` |
+| AWS staging (EC2 + Amplify) | Implemented (Unverified Runtime) | `docker-compose.staging.yml`, staging Nginx, Amplify build spec, `.env.staging.example`, SHA-based deploy script + `deploy-staging-backend` workflow with a final URL summary step, runbook `docs/runbooks/STAGING_AWS.md`; **live AWS cut unverified** until operator credentials/DNS |
 
 ---
 

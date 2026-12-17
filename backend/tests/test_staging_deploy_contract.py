@@ -30,16 +30,23 @@ def test_amplify_builds_frontend_with_https_graphql_placeholder():
     text = (ROOT / "amplify.yml").read_text(encoding="utf-8")
     assert "appRoot: frontend" in text
     assert "npm run build" in text
+    assert ".env.online" in text
     example = (ROOT / ".env.staging.example").read_text(encoding="utf-8")
     assert "NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://" in example
     assert "ALLOWED_ORIGINS=https://" in example
     assert "ENVIRONMENT=production" in example
+    frontend_online = (ROOT / "frontend/.env.online").read_text(encoding="utf-8")
+    assert "NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://" in frontend_online
 
 
 def test_staging_deploy_workflow_uses_sha_not_reset_hard():
     text = (ROOT / ".github/workflows/deploy-staging-backend.yml").read_text(encoding="utf-8")
     assert "scripts/deploy/ec2_backend_deploy.sh" in text
     assert "git reset --hard" not in text
+    assert "Show staging URLs" in text
+    assert "scripts/deploy/print_staging_urls.py" in text
+    assert "vars.STAGING_API_HOST" in text
+    assert "POSTGRES_PASSWORD" not in text
     script = (ROOT / "scripts/deploy/ec2_backend_deploy.sh").read_text(encoding="utf-8")
     assert "alembic upgrade head" in script
     assert "/health" in script

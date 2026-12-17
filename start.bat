@@ -451,15 +451,32 @@ if not exist "%PROJECT_DIR%.env" (
         echo [WARNING] .env missing and no .env.example found.
     )
 )
+if not exist "%PROJECT_DIR%backend\.env.local" (
+    if exist "%PROJECT_DIR%backend\.env.local.example" (
+        echo [INFO] Creating backend\.env.local from backend\.env.local.example...
+        copy "%PROJECT_DIR%backend\.env.local.example" "%PROJECT_DIR%backend\.env.local" >nul
+        echo [OK] Created backend\.env.local
+    )
+)
 if not exist "%PROJECT_DIR%frontend\.env.local" (
     echo [INFO] Creating frontend\.env.local for local GraphQL...
-    > "%PROJECT_DIR%frontend\.env.local" echo NEXT_PUBLIC_GRAPHQL_ENDPOINT=http://localhost:8000/graphql
+    if exist "%PROJECT_DIR%frontend\.env.local.example" (
+        copy "%PROJECT_DIR%frontend\.env.local.example" "%PROJECT_DIR%frontend\.env.local" >nul
+    ) else (
+        > "%PROJECT_DIR%frontend\.env.local" echo NEXT_PUBLIC_GRAPHQL_ENDPOINT=http://localhost:8000/graphql
+        >> "%PROJECT_DIR%frontend\.env.local" echo NEXT_PUBLIC_GRAPHQL_URL=http://localhost:8000/graphql
+    )
     echo [OK] Created frontend\.env.local
 ) else (
     findstr /I /C:"localhost:8000/graphql" /C:"127.0.0.1:8000/graphql" "%PROJECT_DIR%frontend\.env.local" >nul
     if errorlevel 1 (
         echo [INFO] Pointing frontend\.env.local at http://localhost:8000/graphql...
-        > "%PROJECT_DIR%frontend\.env.local" echo NEXT_PUBLIC_GRAPHQL_ENDPOINT=http://localhost:8000/graphql
+        if exist "%PROJECT_DIR%frontend\.env.local.example" (
+            copy /Y "%PROJECT_DIR%frontend\.env.local.example" "%PROJECT_DIR%frontend\.env.local" >nul
+        ) else (
+            > "%PROJECT_DIR%frontend\.env.local" echo NEXT_PUBLIC_GRAPHQL_ENDPOINT=http://localhost:8000/graphql
+            >> "%PROJECT_DIR%frontend\.env.local" echo NEXT_PUBLIC_GRAPHQL_URL=http://localhost:8000/graphql
+        )
         echo [OK] Updated frontend\.env.local
     )
 )

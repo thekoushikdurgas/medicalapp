@@ -19,6 +19,11 @@ dist/
 .env.*
 !.env.example
 !.env.staging.example
+!.env.local.example
+!.env.online.example
+!**/.env.local.example
+!**/.env.online.example
+!frontend/.env.online
 *.sqlite3
 pgdata/
 redisdata/

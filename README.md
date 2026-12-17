@@ -47,7 +47,7 @@ Suppliers/stockists are external business actors and are not one of these five i
 ## Quick start
 
 1. Install Docker Engine and Docker Compose.
-2. Copy `.env.example` to `.env`.
+2. Copy `.env.example` to `.env`, `backend/.env.local.example` to `backend/.env.local`, and `frontend/.env.local.example` to `frontend/.env.local`. Online templates are `backend/.env.online.example` and `frontend/.env.online`.
 3. Replace every development placeholder and generate unique secrets.
 4. Start the local stack. On Windows, double-click `start.bat` and choose an option (default is hybrid: Postgres/Redis in Docker, API and frontend in CMD windows). Or run:
    ```bash

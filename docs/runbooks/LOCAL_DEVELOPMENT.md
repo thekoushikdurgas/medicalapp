@@ -14,9 +14,11 @@
 git clone <repository-url>
 cd pharmacy-fantasy
 cp .env.example .env
+cp backend/.env.local.example backend/.env.local
+cp frontend/.env.local.example frontend/.env.local
 ```
 
-Edit `.env`; use local-only credentials and never reuse production secrets.
+Edit `.env` and `backend/.env.local`; use local-only credentials and never reuse production secrets. Host API processes load `backend/.env.local` (Postgres `127.0.0.1:15432`, Redis `127.0.0.1:6379`). Docker Compose still uses the repo-root `.env` and service hostnames.
 
 ## Windows launcher
 
@@ -48,6 +50,7 @@ cd backend
 python -m venv .venv
 # Activate the virtual environment.
 pip install -e '.[dev]'
+# Uses backend/.env.local when PF_ENV is unset.
 alembic upgrade head
 uvicorn app.main:app --reload
 pytest
@@ -58,6 +61,7 @@ pytest
 ```bash
 cd frontend
 npm install
+# next dev reads frontend/.env.local
 npm run dev
 ```
 

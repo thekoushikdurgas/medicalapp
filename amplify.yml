@@ -6,6 +6,7 @@ applications:
         preBuild:
           commands:
             - npm ci
+            - if [ -f .env.online ]; then cp .env.online .env.production; fi
         build:
           commands:
             - npm run build

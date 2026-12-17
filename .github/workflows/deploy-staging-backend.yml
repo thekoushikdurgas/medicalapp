@@ -51,6 +51,7 @@ jobs:
     needs: [backend-ci, frontend-ci]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - name: Check staging deploy secrets
         id: secrets
         env:
@@ -65,6 +66,7 @@ jobs:
             echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Deploy backend on staging EC2
+        id: deploy
         if: steps.secrets.outputs.configured == 'true'
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -78,3 +80,13 @@ jobs:
             git fetch origin "${{ github.sha }}"
             git checkout --detach "${{ github.sha }}"
             DEPLOY_SHA=${{ github.sha }} bash scripts/deploy/ec2_backend_deploy.sh
+      - name: Show staging URLs
+        if: always()
+        env:
+          STAGING_API_HOST: ${{ vars.STAGING_API_HOST }}
+          STAGING_FRONTEND_URL: ${{ vars.STAGING_FRONTEND_URL }}
+          STAGING_AMPLIFY_APP_ID: ${{ vars.STAGING_AMPLIFY_APP_ID }}
+          STAGING_BRANCH: ${{ github.ref_name }}
+          STAGING_DEPLOY_CONFIGURED: ${{ steps.secrets.outputs.configured }}
+          STAGING_DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
+        run: python scripts/deploy/print_staging_urls.py

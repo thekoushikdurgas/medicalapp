@@ -8,6 +8,8 @@ The project is in an initial scaffold/documentation phase. This file will follow
 
 ### Added
 
+- Staging backend deploy workflow now ends with a **Show staging URLs** step that prints the frontend, API, GraphQL, bill-upload, Postgres, and Redis table without database passwords.
+- Local and online env files for `backend/` and `frontend/`, with committed `.example` templates. Host API loads `backend/.env.local` by default and `backend/.env.online` when `PF_ENV=online`. Amplify copies `frontend/.env.online` to `.env.production` before `next build`.
 - AWS staging deploy artifacts: `docker-compose.staging.yml`, `infra/nginx/pharmacy-fantasy.staging.conf`, root `amplify.yml`, `.env.staging.example`, `scripts/deploy/ec2_backend_deploy.sh`, `.github/workflows/deploy-staging-backend.yml`, and operator runbook `docs/runbooks/STAGING_AWS.md`.
 - Staging deploy contract tests in `backend/tests/test_staging_deploy_contract.py`.
 - Windows `start.bat` launcher for hybrid, local, and Docker Compose startup, migrations, and local seed. Local CMD mode rewrites Postgres/Redis to host ports `15432`/`6379` and frontend GraphQL to `:8000`.
