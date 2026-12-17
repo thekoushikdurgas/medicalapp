@@ -1,7 +1,7 @@
 # AWS Staging Runbook — EC2 + Amplify
 
 > **Scope:** Staging/demo only. No real customer data, chemist records, or production secrets in this environment.
-> **Status:** Repository artifacts for this topology are implemented. A live AWS cut is **unverified** until an operator supplies AWS credentials, DNS, and secrets (see [Task 7 in the implementation plan](../superpowers/plans/2026-12-17-aws-staging-ec2-amplify.md)).
+> **Status:** Live staging is on AWS in `ap-south-1`: API `https://13-202-125-195.sslip.io` and Amplify `https://staging.d35tldblw1992n.amplifyapp.com`. Secrets stay on the host and in operator files, not in git.
 > **Production:** Production deployment remains gated; see [Production deployment](../PRODUCTION_DEPLOYMENT.md). Staging uses a different topology (Amplify UI + EC2 API) and is documented here only.
 
 ## Topology
@@ -27,7 +27,7 @@ Browser
 | `infra/nginx/pharmacy-fantasy.staging.conf` | API-only TLS reverse proxy |
 | `.env.staging.example` | Non-secret env template for the EC2 host |
 | `backend/.env.online.example` | Backend online template (`PF_ENV=online` loads `backend/.env.online`) |
-| `frontend/.env.online` | Amplify/online GraphQL placeholder; console env overrides at build |
+| `frontend/.env.online` | Amplify/online GraphQL URL (`https://13-202-125-195.sslip.io/graphql`); console env overrides at build |
 | `amplify.yml` | Amplify monorepo build (`appRoot: frontend`) |
 | `scripts/deploy/ec2_backend_deploy.sh` | SHA-based backend deploy on the host |
 | `.github/workflows/deploy-staging-backend.yml` | Backend CD after CI on `staging` |
@@ -180,7 +180,7 @@ The script builds `backend` and `worker`, runs migrations, restarts services, an
 
    - `NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://<api-host>/graphql`
 
-   `frontend/.env.online` is the committed online placeholder. Amplify copies it to `.env.production` before `npm run build`. The Amplify console value overrides that file when set.
+   `frontend/.env.online` is the committed online GraphQL URL (`https://13-202-125-195.sslip.io/graphql`). Amplify copies it to `.env.production` before `npm run build`. The Amplify console value overrides that file when set.
 
 6. Trigger a build and note the **Amplify HTTPS URL**.
 
@@ -208,7 +208,7 @@ Also add these **Actions variables** (public URLs, not secrets):
 | `STAGING_FRONTEND_URL` | Amplify HTTPS origin, e.g. `https://staging.<app-id>.amplifyapp.com` |
 | `STAGING_AMPLIFY_APP_ID` | Optional Amplify app id used when `STAGING_FRONTEND_URL` is empty |
 
-Add these secrets only **after** [§3 TLS bootstrap](#3-tls-bootstrap-chicken-and-egg) has placed the `pharmacyfantasy-api` PEMs in the `letsencrypt` volume. The deploy script starts Nginx; missing certs make that step fail. After secrets exist, pushing to **`staging`** with backend-related path filters should run CI and deploy via `appleboy/ssh-action` + `ec2_backend_deploy.sh`. The workflow’s final **Show staging URLs** step writes the frontend, API, GraphQL, bill-upload, Postgres, and Redis table to the Actions log and job summary. Database passwords are never printed.
+Add these secrets only **after** [§3 TLS bootstrap](#3-tls-bootstrap-chicken-and-egg) has placed the `pharmacyfantasy-api` PEMs in the `letsencrypt` volume. The deploy script starts Nginx; missing certs make that step fail. After secrets exist, pushing to **`staging`** with the workflow path filters, or running **workflow_dispatch**, runs CI and deploys via `appleboy/ssh-action` + `ec2_backend_deploy.sh`. Missing `STAGING_EC2_*` secrets fail the deploy job. After a successful SSH deploy, the workflow smoke-tests public `/health`, `/graphql`, and Amplify `/login`. The final **Show staging URLs** step writes the frontend, API, GraphQL, bill-upload, Postgres, and Redis table to the Actions log and job summary. Database passwords are never printed.
 
 ## 7. Create Super Admin (interactive)
 

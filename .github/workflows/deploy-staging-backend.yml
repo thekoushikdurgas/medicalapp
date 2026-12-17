@@ -10,6 +10,9 @@ on:
       - infra/**
       - scripts/deploy/**
       - .github/workflows/deploy-staging-backend.yml
+      - frontend/.env.online
+      - amplify.yml
+  workflow_dispatch:
 
 jobs:
   backend-ci:
@@ -50,6 +53,7 @@ jobs:
   deploy:
     needs: [backend-ci, frontend-ci]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - name: Check staging deploy secrets
@@ -59,12 +63,16 @@ jobs:
           STAGING_EC2_USER: ${{ secrets.STAGING_EC2_USER }}
           STAGING_EC2_SSH_KEY: ${{ secrets.STAGING_EC2_SSH_KEY }}
         run: |
-          if [ -z "$STAGING_EC2_HOST" ] || [ -z "$STAGING_EC2_USER" ] || [ -z "$STAGING_EC2_SSH_KEY" ]; then
+          missing=0
+          if [ -z "$STAGING_EC2_HOST" ]; then echo "Missing secret STAGING_EC2_HOST"; missing=1; fi
+          if [ -z "$STAGING_EC2_USER" ]; then echo "Missing secret STAGING_EC2_USER"; missing=1; fi
+          if [ -z "$STAGING_EC2_SSH_KEY" ]; then echo "Missing secret STAGING_EC2_SSH_KEY"; missing=1; fi
+          if [ "$missing" -ne 0 ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "Staging EC2 secrets are not configured; skipping deploy."
-          else
-            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "Staging EC2 secrets are required for backend deploy."
+            exit 1
           fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
       - name: Deploy backend on staging EC2
         id: deploy
         if: steps.secrets.outputs.configured == 'true'
@@ -74,12 +82,20 @@ jobs:
           username: ${{ secrets.STAGING_EC2_USER }}
           key: ${{ secrets.STAGING_EC2_SSH_KEY }}
           script_stop: true
+          command_timeout: 25m
           script: |
             set -euo pipefail
             cd /opt/pharmacyfantasy
             git fetch origin "${{ github.sha }}"
             git checkout --detach "${{ github.sha }}"
             DEPLOY_SHA=${{ github.sha }} bash scripts/deploy/ec2_backend_deploy.sh
+      - name: Smoke-test public staging URLs
+        id: smoke
+        if: steps.deploy.outcome == 'success'
+        env:
+          STAGING_API_HOST: ${{ vars.STAGING_API_HOST }}
+          STAGING_FRONTEND_URL: ${{ vars.STAGING_FRONTEND_URL }}
+        run: python scripts/deploy/smoke_staging_urls.py
       - name: Show staging URLs
         if: always()
         env:

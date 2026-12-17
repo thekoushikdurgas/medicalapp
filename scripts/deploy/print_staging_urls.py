@@ -68,7 +68,7 @@ def build_rows(api_host: str, frontend_url: str) -> list[tuple[str, str, str]]:
 
 def render_markdown(status: str, rows: list[tuple[str, str, str]]) -> str:
     lines = [
-        "## After a real deploy, the URLs will be",
+        "## Staging URLs",
         "",
         status,
         "",

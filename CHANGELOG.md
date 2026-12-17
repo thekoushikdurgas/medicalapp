@@ -9,7 +9,9 @@ The project is in an initial scaffold/documentation phase. This file will follow
 ### Added
 
 - Staging backend deploy workflow now ends with a **Show staging URLs** step that prints the frontend, API, GraphQL, bill-upload, Postgres, and Redis table without database passwords.
+- Staging backend deploy now fails when `STAGING_EC2_*` secrets are missing, supports `workflow_dispatch`, and smoke-tests public health, GraphQL, and Amplify login after SSH deploy.
 - Local and online env files for `backend/` and `frontend/`, with committed `.example` templates. Host API loads `backend/.env.local` by default and `backend/.env.online` when `PF_ENV=online`. Amplify copies `frontend/.env.online` to `.env.production` before `next build`.
+- Online env files now point at the live staging GraphQL host `https://13-202-125-195.sslip.io/graphql` and Amplify origin `https://staging.d35tldblw1992n.amplifyapp.com`. Secrets stay out of git.
 - AWS staging deploy artifacts: `docker-compose.staging.yml`, `infra/nginx/pharmacy-fantasy.staging.conf`, root `amplify.yml`, `.env.staging.example`, `scripts/deploy/ec2_backend_deploy.sh`, `.github/workflows/deploy-staging-backend.yml`, and operator runbook `docs/runbooks/STAGING_AWS.md`.
 - Staging deploy contract tests in `backend/tests/test_staging_deploy_contract.py`.
 - Windows `start.bat` launcher for hybrid, local, and Docker Compose startup, migrations, and local seed. Local CMD mode rewrites Postgres/Redis to host ports `15432`/`6379` and frontend GraphQL to `:8000`.
@@ -21,7 +23,7 @@ The project is in an initial scaffold/documentation phase. This file will follow
 
 ### Changed
 
-- Documented AWS staging (EC2 + Amplify) separately from production deployment; live AWS staging cut remains unverified until operator credentials and DNS exist.
+- Documented AWS staging (EC2 + Amplify) separately from production deployment. Online env files now use the live staging API and Amplify URLs.
 - Staging backend CD now waits for both backend and frontend CI checks before SSH deploy.
 - CI lint, report tests, GitHub Action runtimes, and Next.js 14.2 patch level were updated so push workflows can pass.
 - Clarified that chemist approval is required before order placement.

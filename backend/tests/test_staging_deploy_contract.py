@@ -36,7 +36,8 @@ def test_amplify_builds_frontend_with_https_graphql_placeholder():
     assert "ALLOWED_ORIGINS=https://" in example
     assert "ENVIRONMENT=production" in example
     frontend_online = (ROOT / "frontend/.env.online").read_text(encoding="utf-8")
-    assert "NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://" in frontend_online
+    assert "NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://13-202-125-195.sslip.io/graphql" in frontend_online
+    assert "https://staging.d35tldblw1992n.amplifyapp.com" in example
 
 
 def test_staging_deploy_workflow_uses_sha_not_reset_hard():
@@ -45,8 +46,15 @@ def test_staging_deploy_workflow_uses_sha_not_reset_hard():
     assert "git reset --hard" not in text
     assert "Show staging URLs" in text
     assert "scripts/deploy/print_staging_urls.py" in text
+    assert "scripts/deploy/smoke_staging_urls.py" in text
+    assert "workflow_dispatch" in text
     assert "vars.STAGING_API_HOST" in text
     assert "POSTGRES_PASSWORD" not in text
+    assert "skipping deploy" not in text
+    smoke = (ROOT / "scripts/deploy/smoke_staging_urls.py").read_text(encoding="utf-8")
+    assert "POSTGRES_PASSWORD" not in smoke
+    assert "/health" in smoke
+    assert "/graphql" in smoke
     script = (ROOT / "scripts/deploy/ec2_backend_deploy.sh").read_text(encoding="utf-8")
     assert "alembic upgrade head" in script
     assert "/health" in script

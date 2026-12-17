@@ -38,7 +38,7 @@ def test_print_staging_urls_uses_placeholders_and_hides_passwords():
             "SECRET_KEY": "super-secret-app-key",
         }
     )
-    assert "After a real deploy, the URLs will be" in output
+    assert "## Staging URLs" in output
     assert "https://staging.<amplify-app-id>.amplifyapp.com" in output
     assert "https://<api-host>/health" in output
     assert "https://<api-host>/graphql" in output

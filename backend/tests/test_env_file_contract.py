@@ -16,9 +16,10 @@ def test_backend_and_frontend_env_examples_exist():
     assert "redis://127.0.0.1:6379/0" in local_backend
     assert "ENVIRONMENT=production" in online_backend
     assert "@postgres:5432" in online_backend
-    assert "ALLOWED_ORIGINS=https://" in online_backend
+    assert "ALLOWED_ORIGINS=https://staging.d35tldblw1992n.amplifyapp.com" in online_backend
     assert "http://localhost:8000/graphql" in local_frontend
-    assert "NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://" in online_frontend
+    assert "NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://13-202-125-195.sslip.io/graphql" in online_frontend
+    assert "NEXT_PUBLIC_GRAPHQL_URL=https://13-202-125-195.sslip.io/graphql" in online_frontend
 
 
 def test_resolve_env_files_defaults_to_local_profile(monkeypatch):
