@@ -1,0 +1,1555 @@
+{
+  "generated": "2026-12-15T18:49:40.068315+00:00",
+  "count": 173,
+  "uniqueRoutes": [
+    "/",
+    "/access-denied",
+    "/account-activation",
+    "/contact",
+    "/dashboard",
+    "/dashboard/activity",
+    "/dashboard/audit",
+    "/dashboard/batches",
+    "/dashboard/batches/[id]",
+    "/dashboard/batches/create",
+    "/dashboard/cart",
+    "/dashboard/cart/quantity",
+    "/dashboard/catalogue",
+    "/dashboard/catalogue/[id]",
+    "/dashboard/catalogue/[id]/availability",
+    "/dashboard/catalogue/[id]/pricing",
+    "/dashboard/catalogue/categories",
+    "/dashboard/catalogue/search",
+    "/dashboard/categories",
+    "/dashboard/challans/[id]",
+    "/dashboard/challans/create",
+    "/dashboard/challans/returns",
+    "/dashboard/checkout",
+    "/dashboard/checkout/credit",
+    "/dashboard/checkout/place",
+    "/dashboard/chemist",
+    "/dashboard/credit-limits",
+    "/dashboard/credit-notes",
+    "/dashboard/deliveries",
+    "/dashboard/deliveries/[id]",
+    "/dashboard/deliveries/[id]/arrive",
+    "/dashboard/deliveries/[id]/cash",
+    "/dashboard/deliveries/[id]/confirm",
+    "/dashboard/deliveries/[id]/contact",
+    "/dashboard/deliveries/[id]/evidence",
+    "/dashboard/deliveries/[id]/failed",
+    "/dashboard/deliveries/[id]/in-transit",
+    "/dashboard/deliveries/[id]/pickup",
+    "/dashboard/deliveries/[id]/pickup-confirm",
+    "/dashboard/deliveries/[id]/pod",
+    "/dashboard/deliveries/[id]/stops",
+    "/dashboard/deliveries/[id]/upi",
+    "/dashboard/deliveries/[id]/verify",
+    "/dashboard/deliveries/assigned",
+    "/dashboard/deliveries/assignments",
+    "/dashboard/deliveries/collections",
+    "/dashboard/deliveries/handover",
+    "/dashboard/deliveries/history",
+    "/dashboard/deliveries/my-runs",
+    "/dashboard/deliveries/routes",
+    "/dashboard/deliveries/tracking",
+    "/dashboard/expiry",
+    "/dashboard/inventory",
+    "/dashboard/inventory/adjustments",
+    "/dashboard/inventory/inward",
+    "/dashboard/inventory/low-stock",
+    "/dashboard/inventory/movements",
+    "/dashboard/inventory/stock-audit",
+    "/dashboard/invoices/[id]",
+    "/dashboard/invoices/[id]/print",
+    "/dashboard/invoices/create",
+    "/dashboard/ledger",
+    "/dashboard/manufacturers",
+    "/dashboard/my-account/credit",
+    "/dashboard/my-account/drug-license",
+    "/dashboard/my-account/gstin",
+    "/dashboard/my-account/ledger",
+    "/dashboard/my-account/outstanding",
+    "/dashboard/my-account/shop",
+    "/dashboard/my-account/statement",
+    "/dashboard/my-invoices",
+    "/dashboard/my-invoices/[id]",
+    "/dashboard/my-invoices/[id]/print",
+    "/dashboard/my-orders",
+    "/dashboard/my-orders/[id]",
+    "/dashboard/my-orders/[id]/delivered",
+    "/dashboard/my-orders/[id]/delivery",
+    "/dashboard/my-orders/[id]/tracking",
+    "/dashboard/my-payments",
+    "/dashboard/notifications",
+    "/dashboard/notifications/[id]",
+    "/dashboard/orders",
+    "/dashboard/orders/[id]",
+    "/dashboard/orders/[id]/allocate",
+    "/dashboard/orders/confirmation",
+    "/dashboard/orders/packed",
+    "/dashboard/orders/packing",
+    "/dashboard/orders/pending",
+    "/dashboard/orders/picking",
+    "/dashboard/orders/picking/[id]",
+    "/dashboard/payments",
+    "/dashboard/payments/advance",
+    "/dashboard/payments/collections",
+    "/dashboard/pending-orders",
+    "/dashboard/products",
+    "/dashboard/products/[id]",
+    "/dashboard/products/[id]/edit",
+    "/dashboard/products/create",
+    "/dashboard/profile",
+    "/dashboard/profile/edit",
+    "/dashboard/profile/password",
+    "/dashboard/purchases/[id]",
+    "/dashboard/purchases/create",
+    "/dashboard/reports/gst",
+    "/dashboard/reports/purchases",
+    "/dashboard/reports/sales",
+    "/dashboard/reports/stock",
+    "/dashboard/retailer-verification",
+    "/dashboard/retailers",
+    "/dashboard/retailers/[id]",
+    "/dashboard/retailers/create",
+    "/dashboard/returns",
+    "/dashboard/schemes",
+    "/dashboard/settings",
+    "/dashboard/settings/language",
+    "/dashboard/settings/permissions",
+    "/dashboard/staff",
+    "/dashboard/staff/[id]",
+    "/dashboard/staff/create",
+    "/dashboard/super-admin",
+    "/dashboard/super-admin/business",
+    "/dashboard/super-admin/deliveries",
+    "/dashboard/super-admin/expiry",
+    "/dashboard/super-admin/finance",
+    "/dashboard/super-admin/inventory",
+    "/dashboard/super-admin/orders",
+    "/dashboard/super-admin/purchases",
+    "/dashboard/super-admin/retailers",
+    "/dashboard/super-admin/retailers/[id]",
+    "/dashboard/super-admin/sales",
+    "/dashboard/suppliers",
+    "/dashboard/support",
+    "/dashboard/system/backups",
+    "/dashboard/system/health",
+    "/dashboard/system/integrations",
+    "/dashboard/system/notifications",
+    "/dashboard/system/security",
+    "/dashboard/system/settings",
+    "/dashboard/system/tax",
+    "/dashboard/system/warehouses",
+    "/dashboard/users",
+    "/dashboard/users/[id]",
+    "/dashboard/users/create",
+    "/dashboard/users/permissions",
+    "/dashboard/users/roles",
+    "/dashboard/warehouse",
+    "/dashboard/warehouse/scanner",
+    "/forgot-password",
+    "/help",
+    "/login",
+    "/logout",
+    "/maintenance",
+    "/offline",
+    "/portals",
+    "/privacy",
+    "/register",
+    "/reset-password",
+    "/session-expired",
+    "/splash",
+    "/support/tickets",
+    "/terms",
+    "/update-required",
+    "/verify-account"
+  ],
+  "screens": [
+    {
+      "id": "PUB-01",
+      "title": "Landing page",
+      "route": "/",
+      "stitch": "pub_01_landing_page",
+      "role": "Public",
+      "graphql": "none"
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Splash / app loading",
+      "route": "/splash",
+      "stitch": "mobile_auth_01_splash",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Onboarding",
+      "route": "/portals",
+      "stitch": "mobile_auth_02_onboarding",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Login",
+      "route": "/login",
+      "stitch": "auth_03_login",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Registration",
+      "route": "/register",
+      "stitch": "auth_04_registration",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-05",
+      "title": "OTP verification",
+      "route": "/verify-account",
+      "stitch": "auth_05_otp_verification",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-06",
+      "title": "Forgot password",
+      "route": "/forgot-password",
+      "stitch": "auth_06_forgot_password",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-07",
+      "title": "Reset password",
+      "route": "/reset-password",
+      "stitch": "auth_07_reset_password",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-08",
+      "title": "Account activation",
+      "route": "/account-activation",
+      "stitch": "auth_08_account_activation",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-09",
+      "title": "Session expired",
+      "route": "/session-expired",
+      "stitch": "auth_09_session_expired",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-10",
+      "title": "Access denied",
+      "route": "/access-denied",
+      "stitch": "auth_10_access_denied",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "AUTH-11",
+      "title": "Logout confirmation",
+      "route": "/logout",
+      "stitch": "mobile_auth_11_logout_confirmation",
+      "role": "Public",
+      "graphql": "login/register/requestPasswordReset/resetPassword/me"
+    },
+    {
+      "id": "COM-01",
+      "title": "Notifications inbox",
+      "route": "/dashboard/notifications",
+      "stitch": "com_01_notifications_inbox",
+      "role": "All authenticated",
+      "graphql": "myNotifications/markNotificationRead"
+    },
+    {
+      "id": "COM-02",
+      "title": "Notification detail",
+      "route": "/dashboard/notifications/[id]",
+      "stitch": "com_02_notification_detail",
+      "role": "All authenticated",
+      "graphql": "myNotifications/markNotificationRead"
+    },
+    {
+      "id": "COM-03",
+      "title": "Activity timeline",
+      "route": "/dashboard/activity",
+      "stitch": "com_03_activity_timeline",
+      "role": "All authenticated",
+      "graphql": "myNotifications/markNotificationRead"
+    },
+    {
+      "id": "ACC-01",
+      "title": "Profile",
+      "route": "/dashboard/profile",
+      "stitch": "acc_01_profile",
+      "role": "All authenticated",
+      "graphql": "me"
+    },
+    {
+      "id": "ACC-02",
+      "title": "Edit profile",
+      "route": "/dashboard/profile/edit",
+      "stitch": "acc_02_edit_profile",
+      "role": "All authenticated",
+      "graphql": "me"
+    },
+    {
+      "id": "ACC-03",
+      "title": "Change password",
+      "route": "/dashboard/profile/password",
+      "stitch": "acc_03_change_password",
+      "role": "All authenticated",
+      "graphql": "me"
+    },
+    {
+      "id": "ACC-04",
+      "title": "App settings",
+      "route": "/dashboard/settings",
+      "stitch": "acc_04_app_settings",
+      "role": "All authenticated",
+      "graphql": "me"
+    },
+    {
+      "id": "ACC-05",
+      "title": "Language selection",
+      "route": "/dashboard/settings/language",
+      "stitch": "acc_05_language_selection",
+      "role": "All authenticated",
+      "graphql": "me"
+    },
+    {
+      "id": "ACC-06",
+      "title": "Device and permissions",
+      "route": "/dashboard/settings/permissions",
+      "stitch": "acc_06_device_permissions",
+      "role": "All authenticated",
+      "graphql": "me"
+    },
+    {
+      "id": "SUP-01",
+      "title": "Help centre",
+      "route": "/help",
+      "stitch": "sup_01_help_centre",
+      "role": "All",
+      "graphql": "none/static"
+    },
+    {
+      "id": "SUP-02",
+      "title": "Contact support",
+      "route": "/contact",
+      "stitch": "sup_02_contact_support",
+      "role": "All",
+      "graphql": "none/static"
+    },
+    {
+      "id": "SUP-03",
+      "title": "Complaint / support ticket",
+      "route": "/support/tickets",
+      "stitch": "sup_03_complaint_ticket",
+      "role": "All",
+      "graphql": "none/static"
+    },
+    {
+      "id": "LEG-01",
+      "title": "Privacy policy",
+      "route": "/privacy",
+      "stitch": "leg_01_privacy_policy",
+      "role": "Public",
+      "graphql": "none"
+    },
+    {
+      "id": "LEG-02",
+      "title": "Terms and conditions",
+      "route": "/terms",
+      "stitch": "leg_02_terms_and_conditions",
+      "role": "Public",
+      "graphql": "none"
+    },
+    {
+      "id": "SYS-01",
+      "title": "Maintenance screen",
+      "route": "/maintenance",
+      "stitch": "sys_01_maintenance",
+      "role": "Public",
+      "graphql": "health"
+    },
+    {
+      "id": "SYS-02",
+      "title": "Offline screen",
+      "route": "/offline",
+      "stitch": "sys_02_offline",
+      "role": "Public",
+      "graphql": "health"
+    },
+    {
+      "id": "SYS-03",
+      "title": "Update required",
+      "route": "/update-required",
+      "stitch": "sys_03_update_required",
+      "role": "Public",
+      "graphql": "health"
+    },
+    {
+      "id": "SA-01",
+      "title": "Super Admin dashboard",
+      "route": "/dashboard/super-admin",
+      "stitch": "sa_01_super_admin_dashboard",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-02",
+      "title": "Business overview",
+      "route": "/dashboard/super-admin/business",
+      "stitch": "sa_02_business_overview",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-03",
+      "title": "Sales analytics",
+      "route": "/dashboard/super-admin/sales",
+      "stitch": "sa_03_sales_analytics",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-04",
+      "title": "Purchase analytics",
+      "route": "/dashboard/super-admin/purchases",
+      "stitch": "sa_04_purchase_analytics",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-05",
+      "title": "Inventory overview",
+      "route": "/dashboard/super-admin/inventory",
+      "stitch": "sa_05_inventory_overview",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-06",
+      "title": "Expiry overview",
+      "route": "/dashboard/super-admin/expiry",
+      "stitch": "sa_06_expiry_overview",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-07",
+      "title": "Order monitoring",
+      "route": "/dashboard/super-admin/orders",
+      "stitch": "sa_07_order_monitoring",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-08",
+      "title": "Delivery monitoring",
+      "route": "/dashboard/super-admin/deliveries",
+      "stitch": "sa_08_delivery_monitoring",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-09",
+      "title": "Retailer directory",
+      "route": "/dashboard/super-admin/retailers",
+      "stitch": "sa_09_retailer_directory",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-10",
+      "title": "Retailer details",
+      "route": "/dashboard/super-admin/retailers/[id]",
+      "stitch": "sa_10_retailer_details",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-11",
+      "title": "Staff directory",
+      "route": "/dashboard/users",
+      "stitch": "sa_11_staff_directory",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-12",
+      "title": "Staff details",
+      "route": "/dashboard/users/[id]",
+      "stitch": "sa_12_staff_details",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-13",
+      "title": "Create user",
+      "route": "/dashboard/users/create",
+      "stitch": "sa_13_create_user",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-14",
+      "title": "Role management",
+      "route": "/dashboard/users/roles",
+      "stitch": "sa_14_role_management",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-15",
+      "title": "Permission management",
+      "route": "/dashboard/users/permissions",
+      "stitch": "sa_15_permission_management",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-16",
+      "title": "Financial overview",
+      "route": "/dashboard/super-admin/finance",
+      "stitch": "sa_16_financial_overview",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-17",
+      "title": "Ledger overview",
+      "route": "/dashboard/ledger",
+      "stitch": "sa_17_ledger_overview",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-18",
+      "title": "GST reports",
+      "route": "/dashboard/reports/gst",
+      "stitch": "sa_18_gst_reports",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-19",
+      "title": "Audit logs",
+      "route": "/dashboard/audit",
+      "stitch": "sa_19_audit_logs",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-20",
+      "title": "System settings",
+      "route": "/dashboard/system/settings",
+      "stitch": "sa_20_system_settings",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-21",
+      "title": "Warehouse / branch management",
+      "route": "/dashboard/system/warehouses",
+      "stitch": "sa_21_warehouse_branch_management",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-22",
+      "title": "Tax settings",
+      "route": "/dashboard/system/tax",
+      "stitch": "sa_22_tax_settings",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-23",
+      "title": "Notification settings",
+      "route": "/dashboard/system/notifications",
+      "stitch": "sa_23_notification_settings",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-24",
+      "title": "Integrations",
+      "route": "/dashboard/system/integrations",
+      "stitch": "sa_24_integrations",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-25",
+      "title": "System health",
+      "route": "/dashboard/system/health",
+      "stitch": "sa_25_system_health",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-26",
+      "title": "Backup management",
+      "route": "/dashboard/system/backups",
+      "stitch": "sa_26_backup_management",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "SA-27",
+      "title": "Security management",
+      "route": "/dashboard/system/security",
+      "stitch": "sa_27_security_management",
+      "role": "SUPER_ADMIN",
+      "graphql": "salesSummaryReport/users/shopkeepers/orders/deliveries"
+    },
+    {
+      "id": "OA-01",
+      "title": "Operations dashboard",
+      "route": "/dashboard",
+      "stitch": "oa_01_operations_dashboard",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-02",
+      "title": "Order management",
+      "route": "/dashboard/orders",
+      "stitch": "oa_02_order_management",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-03",
+      "title": "Order details",
+      "route": "/dashboard/orders/[id]",
+      "stitch": "oa_03_order_details",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-04",
+      "title": "Pending orders",
+      "route": "/dashboard/pending-orders",
+      "stitch": "oa_04_pending_orders",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-05",
+      "title": "Retailer directory",
+      "route": "/dashboard/retailers",
+      "stitch": "oa_05_retailer_directory",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-06",
+      "title": "Add retailer",
+      "route": "/dashboard/retailers/create",
+      "stitch": "oa_06_add_retailer",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-07",
+      "title": "Retailer verification",
+      "route": "/dashboard/retailer-verification",
+      "stitch": "oa_07_retailer_verification",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-08",
+      "title": "Retailer details",
+      "route": "/dashboard/retailers/[id]",
+      "stitch": "oa_08_retailer_details",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-09",
+      "title": "Credit limit management",
+      "route": "/dashboard/credit-limits",
+      "stitch": "oa_09_credit_limit_management",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-10",
+      "title": "Outstanding payments",
+      "route": "/dashboard/payments",
+      "stitch": "oa_10_outstanding_payments",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-11",
+      "title": "Staff directory",
+      "route": "/dashboard/staff",
+      "stitch": "oa_11_staff_directory",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-12",
+      "title": "Add staff",
+      "route": "/dashboard/staff/create",
+      "stitch": "oa_12_add_staff",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-13",
+      "title": "Staff details",
+      "route": "/dashboard/staff/[id]",
+      "stitch": "oa_13_staff_details",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-14",
+      "title": "Delivery assignment",
+      "route": "/dashboard/deliveries",
+      "stitch": "oa_14_delivery_assignment",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-15",
+      "title": "Delivery tracking",
+      "route": "/dashboard/deliveries/tracking",
+      "stitch": "oa_15_delivery_tracking",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-16",
+      "title": "Delivery history",
+      "route": "/dashboard/deliveries/history",
+      "stitch": "oa_16_delivery_history",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-17",
+      "title": "Product catalogue",
+      "route": "/dashboard/products",
+      "stitch": "oa_17_product_catalogue",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-18",
+      "title": "Inventory overview",
+      "route": "/dashboard/inventory",
+      "stitch": "oa_18_inventory_overview",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-19",
+      "title": "Expiry monitoring",
+      "route": "/dashboard/expiry",
+      "stitch": "oa_19_expiry_monitoring",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-20",
+      "title": "Payment collection overview",
+      "route": "/dashboard/payments/collections",
+      "stitch": "oa_20_payment_collection_overview",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-21",
+      "title": "Sales reports",
+      "route": "/dashboard/reports/sales",
+      "stitch": "oa_21_sales_reports",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-22",
+      "title": "Purchase reports",
+      "route": "/dashboard/reports/purchases",
+      "stitch": "oa_22_purchase_reports",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-23",
+      "title": "Stock reports",
+      "route": "/dashboard/reports/stock",
+      "stitch": "oa_23_stock_reports",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-24",
+      "title": "GST reports",
+      "route": "/dashboard/reports/gst",
+      "stitch": "oa_24_gst_reports",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "OA-25",
+      "title": "Notifications",
+      "route": "/dashboard/notifications",
+      "stitch": "oa_25_notifications",
+      "role": "ADMIN",
+      "graphql": "orders/shopkeepers/users/deliveries/products/stockBatches/payments"
+    },
+    {
+      "id": "WH-01",
+      "title": "Warehouse dashboard",
+      "route": "/dashboard/warehouse",
+      "stitch": "wh_01_warehouse_dashboard",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-02",
+      "title": "Product catalogue",
+      "route": "/dashboard/products",
+      "stitch": "wh_02_product_catalogue",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-03",
+      "title": "Product details",
+      "route": "/dashboard/products/[id]",
+      "stitch": "wh_03_product_details",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-04",
+      "title": "Add product",
+      "route": "/dashboard/products/create",
+      "stitch": "wh_04_add_product",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-05",
+      "title": "Edit product",
+      "route": "/dashboard/products/[id]/edit",
+      "stitch": "wh_05_edit_product",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-06",
+      "title": "Categories",
+      "route": "/dashboard/categories",
+      "stitch": "wh_06_categories",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-07",
+      "title": "Manufacturers",
+      "route": "/dashboard/manufacturers",
+      "stitch": "wh_07_manufacturers",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-08",
+      "title": "Inventory dashboard",
+      "route": "/dashboard/inventory",
+      "stitch": "wh_08_inventory_dashboard",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-09",
+      "title": "Batch inventory",
+      "route": "/dashboard/batches",
+      "stitch": "wh_09_batch_inventory",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-10",
+      "title": "Batch details",
+      "route": "/dashboard/batches/[id]",
+      "stitch": "wh_10_batch_details",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-11",
+      "title": "Add batch",
+      "route": "/dashboard/batches/create",
+      "stitch": "wh_11_add_batch",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-12",
+      "title": "Barcode scanner",
+      "route": "/dashboard/warehouse/scanner",
+      "stitch": "wh_12_barcode_scanner",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-13",
+      "title": "Stock inward",
+      "route": "/dashboard/inventory/inward",
+      "stitch": "wh_13_stock_inward",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-14",
+      "title": "Supplier purchase entry",
+      "route": "/dashboard/purchases/create",
+      "stitch": "wh_14_supplier_purchase_entry",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-15",
+      "title": "Supplier directory",
+      "route": "/dashboard/suppliers",
+      "stitch": "wh_15_supplier_directory",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-16",
+      "title": "Purchase details",
+      "route": "/dashboard/purchases/[id]",
+      "stitch": "wh_16_purchase_details",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-17",
+      "title": "Stock adjustment",
+      "route": "/dashboard/inventory/adjustments",
+      "stitch": "wh_17_stock_adjustment",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-18",
+      "title": "Stock audit",
+      "route": "/dashboard/inventory/stock-audit",
+      "stitch": "wh_18_stock_audit",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-19",
+      "title": "Expiry management",
+      "route": "/dashboard/expiry",
+      "stitch": "wh_19_expiry_management",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-20",
+      "title": "Low stock",
+      "route": "/dashboard/inventory/low-stock",
+      "stitch": "wh_20_low_stock",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-21",
+      "title": "Stock movement",
+      "route": "/dashboard/inventory/movements",
+      "stitch": "wh_21_stock_movement",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-22",
+      "title": "New orders queue",
+      "route": "/dashboard/orders/pending",
+      "stitch": "wh_22_new_orders_queue",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-23",
+      "title": "Order details",
+      "route": "/dashboard/orders/[id]",
+      "stitch": "wh_23_order_details",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-24",
+      "title": "FEFO allocation",
+      "route": "/dashboard/orders/[id]/allocate",
+      "stitch": "wh_24_fefo_allocation",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-25",
+      "title": "Picking list",
+      "route": "/dashboard/orders/picking",
+      "stitch": "wh_25_picking_list",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-26",
+      "title": "Picking verification",
+      "route": "/dashboard/orders/picking/[id]",
+      "stitch": "wh_26_picking_verification",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-27",
+      "title": "Packing",
+      "route": "/dashboard/orders/packing",
+      "stitch": "wh_27_packing",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-28",
+      "title": "Packed orders",
+      "route": "/dashboard/orders/packed",
+      "stitch": "wh_28_packed_orders",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-29",
+      "title": "Delivery assignment",
+      "route": "/dashboard/deliveries/assignments",
+      "stitch": "wh_29_delivery_assignment",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-30",
+      "title": "Delivery challan",
+      "route": "/dashboard/challans/create",
+      "stitch": "wh_30_delivery_challan",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-31",
+      "title": "Challan details",
+      "route": "/dashboard/challans/[id]",
+      "stitch": "wh_31_challan_details",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-32",
+      "title": "Challan returns",
+      "route": "/dashboard/challans/returns",
+      "stitch": "wh_32_challan_returns",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-33",
+      "title": "GST invoice generation",
+      "route": "/dashboard/invoices/create",
+      "stitch": "wh_33_gst_invoice_generation",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-34",
+      "title": "Invoice details",
+      "route": "/dashboard/invoices/[id]",
+      "stitch": "wh_34_invoice_details",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-35",
+      "title": "Invoice PDF preview",
+      "route": "/dashboard/invoices/[id]/print",
+      "stitch": "wh_35_invoice_pdf_preview",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-36",
+      "title": "Invoice returns",
+      "route": "/dashboard/returns",
+      "stitch": "wh_36_invoice_returns",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-37",
+      "title": "Credit note",
+      "route": "/dashboard/credit-notes",
+      "stitch": "wh_37_credit_note",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-38",
+      "title": "Advance payment entry",
+      "route": "/dashboard/payments/advance",
+      "stitch": "wh_38_advance_payment_entry",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-39",
+      "title": "Payment collection",
+      "route": "/dashboard/payments",
+      "stitch": "wh_39_payment_collection",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "WH-40",
+      "title": "Retailer ledger",
+      "route": "/dashboard/ledger",
+      "stitch": "wh_40_retailer_ledger",
+      "role": "WAREHOUSE",
+      "graphql": "products/stockBatches/warehouseQueue/purchaseOrders/goodsReceipts/invoices"
+    },
+    {
+      "id": "DB-01",
+      "title": "Delivery dashboard",
+      "route": "/dashboard/deliveries/my-runs",
+      "stitch": "mobile_db_01_delivery_dashboard",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-02",
+      "title": "Assigned deliveries",
+      "route": "/dashboard/deliveries/assigned",
+      "stitch": "mobile_db_02_assigned_deliveries",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-03",
+      "title": "Delivery details",
+      "route": "/dashboard/deliveries/[id]",
+      "stitch": "mobile_db_03_delivery_details",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-04",
+      "title": "Pickup verification",
+      "route": "/dashboard/deliveries/[id]/pickup",
+      "stitch": "mobile_db_04_pickup_verification",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-05",
+      "title": "Pickup confirmation",
+      "route": "/dashboard/deliveries/[id]/pickup-confirm",
+      "stitch": "mobile_db_05_pickup_confirmation",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-06",
+      "title": "Route map",
+      "route": "/dashboard/deliveries/routes",
+      "stitch": "mobile_db_06_route_map",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-07",
+      "title": "Delivery stops",
+      "route": "/dashboard/deliveries/[id]/stops",
+      "stitch": "mobile_db_07_delivery_stops",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-08",
+      "title": "Shop contact",
+      "route": "/dashboard/deliveries/[id]/contact",
+      "stitch": "mobile_db_08_shop_contact",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-09",
+      "title": "In transit",
+      "route": "/dashboard/deliveries/[id]/in-transit",
+      "stitch": "mobile_db_09_in_transit",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-10",
+      "title": "Arrival confirmation",
+      "route": "/dashboard/deliveries/[id]/arrive",
+      "stitch": "mobile_db_10_arrival_confirmation",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-11",
+      "title": "Item verification",
+      "route": "/dashboard/deliveries/[id]/verify",
+      "stitch": "mobile_db_11_item_verification",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-12",
+      "title": "POD signature",
+      "route": "/dashboard/deliveries/[id]/pod",
+      "stitch": "mobile_db_12_pod_signature",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-13",
+      "title": "Shop stamp / photo",
+      "route": "/dashboard/deliveries/[id]/evidence",
+      "stitch": "mobile_db_13_shop_stamp_photo",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-14",
+      "title": "Delivery confirmation",
+      "route": "/dashboard/deliveries/[id]/confirm",
+      "stitch": "mobile_db_14_delivery_confirmation",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-15",
+      "title": "Failed delivery",
+      "route": "/dashboard/deliveries/[id]/failed",
+      "stitch": "mobile_db_15_failed_delivery",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-16",
+      "title": "Cash collection",
+      "route": "/dashboard/deliveries/[id]/cash",
+      "stitch": "mobile_db_16_cash_collection",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-17",
+      "title": "UPI collection",
+      "route": "/dashboard/deliveries/[id]/upi",
+      "stitch": "mobile_db_17_upi_collection",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-18",
+      "title": "Collection summary",
+      "route": "/dashboard/deliveries/collections",
+      "stitch": "mobile_db_18_collection_summary",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-19",
+      "title": "Handover summary",
+      "route": "/dashboard/deliveries/handover",
+      "stitch": "mobile_db_19_handover_summary",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-20",
+      "title": "Delivery history",
+      "route": "/dashboard/deliveries/history",
+      "stitch": "mobile_db_20_delivery_history",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "DB-21",
+      "title": "Delivery profile",
+      "route": "/dashboard/profile",
+      "stitch": "mobile_db_21_delivery_profile",
+      "role": "DELIVERY",
+      "graphql": "myDeliveries/confirmDeliveryPickup/submitProofOfDelivery"
+    },
+    {
+      "id": "RS-01",
+      "title": "Chemist home",
+      "route": "/dashboard/chemist",
+      "stitch": "mobile_rs_01_chemist_home",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-02",
+      "title": "Medicine catalogue",
+      "route": "/dashboard/catalogue",
+      "stitch": "mobile_rs_02_medicine_catalogue",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-03",
+      "title": "Search results",
+      "route": "/dashboard/catalogue/search",
+      "stitch": "mobile_rs_03_search_results",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-04",
+      "title": "Category listing",
+      "route": "/dashboard/catalogue/categories",
+      "stitch": "mobile_rs_04_category_listing",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-05",
+      "title": "Medicine details",
+      "route": "/dashboard/catalogue/[id]",
+      "stitch": "mobile_rs_05_medicine_details",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-06",
+      "title": "Trade price details",
+      "route": "/dashboard/catalogue/[id]/pricing",
+      "stitch": "mobile_rs_06_trade_price_details",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-07",
+      "title": "Schemes and offers",
+      "route": "/dashboard/schemes",
+      "stitch": "mobile_rs_07_schemes_and_offers",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-08",
+      "title": "Availability",
+      "route": "/dashboard/catalogue/[id]/availability",
+      "stitch": "mobile_rs_08_availability",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-09",
+      "title": "Cart",
+      "route": "/dashboard/cart",
+      "stitch": "mobile_rs_09_cart",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-10",
+      "title": "Quantity selection",
+      "route": "/dashboard/cart/quantity",
+      "stitch": "mobile_rs_10_quantity_selection",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-11",
+      "title": "Order summary",
+      "route": "/dashboard/checkout",
+      "stitch": "mobile_rs_11_order_summary",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-12",
+      "title": "Credit availability",
+      "route": "/dashboard/checkout/credit",
+      "stitch": "mobile_rs_12_credit_availability",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-13",
+      "title": "Place order",
+      "route": "/dashboard/checkout/place",
+      "stitch": "mobile_rs_13_place_order",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-14",
+      "title": "Order confirmation",
+      "route": "/dashboard/orders/confirmation",
+      "stitch": "mobile_rs_14_order_confirmation",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-15",
+      "title": "My orders",
+      "route": "/dashboard/my-orders",
+      "stitch": "mobile_rs_15_my_orders",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-16",
+      "title": "Order details",
+      "route": "/dashboard/my-orders/[id]",
+      "stitch": "mobile_rs_16_order_details",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-17",
+      "title": "Live order tracking",
+      "route": "/dashboard/my-orders/[id]/tracking",
+      "stitch": "mobile_rs_17_live_order_tracking",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-18",
+      "title": "Delivery tracking",
+      "route": "/dashboard/my-orders/[id]/delivery",
+      "stitch": "mobile_rs_18_delivery_tracking",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-19",
+      "title": "Delivery confirmation",
+      "route": "/dashboard/my-orders/[id]/delivered",
+      "stitch": "mobile_rs_19_delivery_confirmation",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-20",
+      "title": "Invoice list",
+      "route": "/dashboard/my-invoices",
+      "stitch": "mobile_rs_20_invoice_list",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-21",
+      "title": "Invoice details",
+      "route": "/dashboard/my-invoices/[id]",
+      "stitch": "mobile_rs_21_invoice_details",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-22",
+      "title": "Invoice download",
+      "route": "/dashboard/my-invoices/[id]/print",
+      "stitch": "mobile_rs_22_invoice_download",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-23",
+      "title": "Payment history",
+      "route": "/dashboard/my-payments",
+      "stitch": "mobile_rs_23_payment_history",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-24",
+      "title": "Outstanding balance",
+      "route": "/dashboard/my-account/outstanding",
+      "stitch": "mobile_rs_24_outstanding_balance",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-25",
+      "title": "Credit limit details",
+      "route": "/dashboard/my-account/credit",
+      "stitch": "mobile_rs_25_credit_limit_details",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-26",
+      "title": "Ledger",
+      "route": "/dashboard/my-account/ledger",
+      "stitch": "mobile_rs_26_ledger",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-27",
+      "title": "Account statement",
+      "route": "/dashboard/my-account/statement",
+      "stitch": "mobile_rs_27_account_statement",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-28",
+      "title": "Shop profile",
+      "route": "/dashboard/my-account/shop",
+      "stitch": "mobile_rs_28_shop_profile",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-29",
+      "title": "Drug license details",
+      "route": "/dashboard/my-account/drug-license",
+      "stitch": "mobile_rs_29_drug_license_details",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-30",
+      "title": "GSTIN details",
+      "route": "/dashboard/my-account/gstin",
+      "stitch": "mobile_rs_30_gstin_details",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    },
+    {
+      "id": "RS-31",
+      "title": "Support / complaint",
+      "route": "/dashboard/support",
+      "stitch": "mobile_rs_31_support_complaint",
+      "role": "SHOPKEEPER",
+      "graphql": "products/orders/invoices/placeOrder/chemistStatementReport"
+    }
+  ]
+}

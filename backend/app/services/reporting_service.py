@@ -65,16 +65,16 @@ async def get_sales_summary_report(
     total_grand = sum((inv.grand_total for inv in invoices), ZERO)
     return {
         "invoice_count": len(invoices),
-        "total_taxable_value": total_taxable,
-        "total_tax": total_tax,
-        "total_grand_total": total_grand,
+        "total_taxable_value": str(total_taxable),
+        "total_tax": str(total_tax),
+        "total_grand_total": str(total_grand),
         "rows": [
             {
                 "invoice_number": inv.invoice_number,
                 "invoice_date": inv.invoice_date.isoformat(),
                 "taxable_value": str(inv.taxable_value),
                 "grand_total": str(inv.grand_total),
-                "status": inv.status.value,
+                "status": inv.status.value if hasattr(inv.status, "value") else str(inv.status),
             }
             for inv in invoices
         ],
@@ -118,7 +118,7 @@ async def get_inventory_health_report(
         rows.append(
             {
                 "batch_number": batch.batch_number,
-                "status": b_status.value,
+                "status": b_status.value if hasattr(b_status, "value") else str(b_status),
                 "expiry_date": batch.expiry_date.isoformat(),
                 "available_quantity": available,
             }
@@ -173,10 +173,10 @@ async def get_chemist_statement_report(
     )
     return {
         "shopkeeper_profile_id": str(shopkeeper_profile_id),
-        "current_balance": balance,
+        "current_balance": str(balance),
         "rows": [
             {
-                "entry_type": e.entry_type.value,
+                "entry_type": e.entry_type.value if hasattr(e.entry_type, "value") else str(e.entry_type),
                 "amount": str(e.amount),
                 "source_type": e.source_type,
                 "description": e.description or "",
@@ -224,10 +224,10 @@ async def get_supplier_settlement_report(
     )
     return {
         "supplier_id": str(supplier_id),
-        "current_balance": balance,
+        "current_balance": str(balance),
         "rows": [
             {
-                "entry_type": e.entry_type.value,
+                "entry_type": e.entry_type.value if hasattr(e.entry_type, "value") else str(e.entry_type),
                 "amount": str(e.amount),
                 "source_type": e.source_type,
                 "description": e.description or "",

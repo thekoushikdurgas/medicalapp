@@ -183,6 +183,21 @@ class SchemeType(str, enum.Enum):
     COMBINED = "COMBINED"
 
 
+class BillDocClass(str, enum.Enum):
+    PURCHASE = "PURCHASE"
+    SALE = "SALE"
+    CLOSING_STOCK = "CLOSING_STOCK"
+    UNKNOWN = "UNKNOWN"
+
+
+class BillParseStatus(str, enum.Enum):
+    UPLOADED = "UPLOADED"
+    PARSED = "PARSED"
+    NEEDS_REVIEW = "NEEDS_REVIEW"
+    COMMITTED = "COMMITTED"
+    FAILED = "FAILED"
+
+
 class OutboxStatus(str, enum.Enum):
     QUEUED = "QUEUED"
     SENT = "SENT"
@@ -1966,6 +1981,37 @@ class NotificationOutbox(Base):
     next_retry_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_error: Mapped[str | None] = mapped_column(Text)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False
+    )
+
+
+class BillDocument(Base):
+    __tablename__ = "bill_documents"
+    __table_args__ = (Index("idx_bill_documents_status", "parse_status", "created_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    content_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    storage_path: Mapped[str] = mapped_column(String(500), nullable=False)
+    doc_class: Mapped[BillDocClass] = mapped_column(
+        Enum(BillDocClass, name="bill_doc_class"),
+        default=BillDocClass.UNKNOWN,
+        nullable=False,
+    )
+    parse_status: Mapped[BillParseStatus] = mapped_column(
+        Enum(BillParseStatus, name="bill_parse_status"),
+        default=BillParseStatus.UPLOADED,
+        nullable=False,
+    )
+    parsed_json: Mapped[dict | None] = mapped_column(JSONB_VARIANT, nullable=True)
+    committed_ref_type: Mapped[str | None] = mapped_column(String(50))
+    committed_ref_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    uploaded_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
+    error_message: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )

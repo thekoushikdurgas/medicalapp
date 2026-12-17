@@ -7,15 +7,25 @@ The project is in an initial scaffold/documentation phase. This file will follow
 ## [Unreleased]
 
 ### Added
+
+- AWS staging deploy artifacts: `docker-compose.staging.yml`, `infra/nginx/pharmacy-fantasy.staging.conf`, root `amplify.yml`, `.env.staging.example`, `scripts/deploy/ec2_backend_deploy.sh`, `.github/workflows/deploy-staging-backend.yml`, and operator runbook `docs/runbooks/STAGING_AWS.md`.
+- Staging deploy contract tests in `backend/tests/test_staging_deploy_contract.py`.
+- Windows `start.bat` launcher for hybrid, local, and Docker Compose startup, migrations, and local seed. Local CMD mode rewrites Postgres/Redis to host ports `15432`/`6379` and frontend GraphQL to `:8000`.
+- Alembic `0003_bill_documents` now creates PostgreSQL enums once, matching the `0002` `create_type=False` pattern.
+- Hybrid dashboard shell: role-sectioned left nav, center workbench, and optional staff Quick Actions rail.
 - Initial monorepo foundation for backend, web frontend and chemist Android client.
 - Project architecture, domain, security, API, database, testing and operations documentation.
 - Expanded directory and documentation scaffold.
 
 ### Changed
+
+- Documented AWS staging (EC2 + Amplify) separately from production deployment; live AWS staging cut remains unverified until operator credentials and DNS exist.
+- Staging backend CD now waits for both backend and frontend CI checks before SSH deploy.
 - Clarified that chemist approval is required before order placement.
 - Clarified that supplier offers do not constitute sellable inventory.
 
 ### Known limitations
+
 - Several domain folders and route files are placeholders.
 - Supplier portal and complete supplier onboarding are not yet implemented.
 - Full end-to-end order-to-cash workflow requires implementation and verification.

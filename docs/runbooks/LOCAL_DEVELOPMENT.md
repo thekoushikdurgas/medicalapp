@@ -18,6 +18,18 @@ cp .env.example .env
 
 Edit `.env`; use local-only credentials and never reuse production secrets.
 
+## Windows launcher
+
+From the repository root, run `start.bat`. It creates `.env` from `.env.example` when needed, checks Docker, and offers hybrid, local, and full Compose modes. For local CMD processes it rewrites Docker hostnames to published host ports and points the frontend GraphQL URL at `http://localhost:8000/graphql`.
+
+Useful defaults:
+- Postgres is published on host port `15432`
+- Redis is published on host port `6379`
+- Local API/frontend processes must use `DATABASE_URL` pointing at `127.0.0.1:15432` and `REDIS_URL=redis://127.0.0.1:6379/0`
+- Health check: `http://127.0.0.1:8000/health`
+- GraphQL: `http://127.0.0.1:8000/graphql`
+- Default option `1` is hybrid: Postgres/Redis in Docker, API and frontend in CMD windows
+
 ## Docker workflow
 
 ```bash

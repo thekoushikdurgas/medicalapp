@@ -45,7 +45,8 @@ This directory is the working documentation set for Pharmacy Fantasy. The source
 - [Data handling and privacy](security/DATA_HANDLING.md)
 - [Test strategy](testing/TEST_STRATEGY.md)
 - [Release checklist](RELEASE_CHECKLIST.md)
-- [Local development](runbooks/LOCAL_DEVELOPMENT.md)
+- [Local development](runbooks/LOCAL_DEVELOPMENT.md) — includes Windows `start.bat`
+- [AWS staging (EC2 + Amplify)](runbooks/STAGING_AWS.md)
 - [Backup and restore](runbooks/DATABASE_BACKUP_RESTORE.md)
 - [Incident response](runbooks/INCIDENT_RESPONSE.md)
 - [Monitoring and alerts](runbooks/MONITORING_AND_ALERTS.md)

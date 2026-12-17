@@ -25,7 +25,8 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = 7
     database_url: str = "postgresql+asyncpg://pharmacy:change-me@localhost:5432/pharmacy_fantasy"
     redis_url: str = "redis://localhost:6379/0"
-    allowed_origins: str = "http://localhost:3000"
+    allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    upload_dir: str = "uploads"
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
     @model_validator(mode="after")

@@ -1,5 +1,5 @@
 from collections.abc import AsyncGenerator
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Annotated
 from uuid import UUID
@@ -14,12 +14,27 @@ from strawberry.scalars import JSON
 from app.core.config import settings
 from app.core.permissions import PermissionDeniedError, Role
 from app.db.models import (
+    AdvancePayment,
+    BillDocument,
+    Category,
+    ChallanReturn,
+    CreditNote,
+    DeliveryAssignment,
+    DeliveryChallan,
     DeliveryStatus,
+    DocumentMetadata,
     GoodsReceipt,
+    InvoiceReturn,
+    Manufacturer,
+    Order,
     PodEvidenceType,
     Product,
+    ProofOfDelivery,
     PurchaseOrder,
+    Scheme,
+    ShopkeeperProfile,
     StockBatch,
+    StockMovement,
     SupplierUser,
 )
 from app.events.bus import get_event_bus
@@ -33,19 +48,31 @@ from app.services.auth_service import (
     revoke_session,
 )
 from app.services.auth_service import (
+    change_password as svc_change_password,
+)
+from app.services.auth_service import (
     request_password_reset as svc_request_password_reset,
 )
 from app.services.auth_service import (
     reset_password as svc_reset_password,
 )
 from app.services.auth_service import (
+    update_my_profile as svc_update_my_profile,
+)
+from app.services.auth_service import (
     update_user_role as svc_update_user_role,
+)
+from app.services.auth_service import (
+    verify_contact_otp as svc_verify_contact_otp,
 )
 from app.services.catalog_service import (
     CatalogError,
 )
 from app.services.catalog_service import (
     create_product as svc_create_product,
+)
+from app.services.catalog_service import (
+    update_product as svc_update_product,
 )
 from app.services.chemist_service import (
     ChemistError,
@@ -55,6 +82,54 @@ from app.services.chemist_service import (
 )
 from app.services.chemist_service import (
     update_credit_limit as svc_update_credit_limit,
+)
+from app.services.directory_service import (
+    get_notification as svc_get_notification,
+)
+from app.services.directory_service import (
+    get_product as svc_get_product,
+)
+from app.services.directory_service import (
+    get_shopkeeper as svc_get_shopkeeper,
+)
+from app.services.directory_service import (
+    get_user as svc_get_user,
+)
+from app.services.directory_service import (
+    list_activity_events as svc_list_activity,
+)
+from app.services.directory_service import (
+    list_system_configs as svc_list_system_configs,
+)
+from app.services.directory_service import (
+    list_tax_configurations as svc_list_tax_configs,
+)
+from app.services.directory_service import (
+    list_warehouses as svc_list_warehouses,
+)
+from app.services.directory_service import (
+    list_customer_outstanding as svc_list_outstanding,
+)
+from app.services.directory_service import (
+    list_deliveries_for_staff as svc_list_deliveries,
+)
+from app.services.directory_service import (
+    list_payments as svc_list_payments,
+)
+from app.services.directory_service import (
+    list_shopkeepers as svc_list_shopkeepers,
+)
+from app.services.directory_service import (
+    list_stock_batches as svc_list_stock_batches,
+)
+from app.services.directory_service import (
+    list_suppliers as svc_list_suppliers,
+)
+from app.services.directory_service import (
+    list_users as svc_list_users,
+)
+from app.services.directory_service import (
+    operations_dashboard_counts as svc_ops_dashboard,
 )
 from app.services.delivery_service import (
     DeliveryError,
@@ -110,8 +185,15 @@ from app.services.invoice_service import (
 from app.services.invoice_service import (
     list_invoices as svc_list_invoices,
 )
+from app.services.bill_import_service import BillImportError
+from app.services.bill_import_service import (
+    confirm_bill_import as svc_confirm_bill_import,
+)
 from app.services.ledger_service import (
     LedgerError,
+)
+from app.services.ledger_service import (
+    record_advance_payment as svc_record_advance_payment,
 )
 from app.services.ledger_service import (
     record_payment as svc_record_payment,
@@ -132,6 +214,9 @@ from app.services.order_service import (
 )
 from app.services.order_service import (
     OrderLineInput as SvcOrderLineInput,
+)
+from app.services.order_service import (
+    get_order as svc_get_order,
 )
 from app.services.order_service import (
     list_orders as svc_list_orders,
@@ -346,6 +431,11 @@ class OrderType:
     shopkeeper_id: strawberry.ID
     status: str
     net_amount: Decimal
+    shop_name: str | None = None
+    area: str | None = None
+    placed_at: str | None = None
+    confirmed_at: str | None = None
+    item_count: int | None = None
 
 
 @strawberry.type
@@ -355,6 +445,10 @@ class DeliveryChallanType:
     order_id: strawberry.ID
     total_cartons: int
     status: str
+    warehouse_id: strawberry.ID | None = None
+    transporter_name: str | None = None
+    vehicle_number: str | None = None
+    challan_date: date | None = None
 
 
 @strawberry.type
@@ -364,6 +458,107 @@ class InvoiceReturnType:
     credit_note_number: str | None
     restock_status: str
     grand_refund: Decimal
+    invoice_id: strawberry.ID | None = None
+    reason: str | None = None
+
+
+@strawberry.type
+class CategoryType:
+    id: strawberry.ID
+    name: str
+    description: str | None
+    display_order: int
+    is_active: bool
+
+
+@strawberry.type
+class SchemeTypeGql:
+    id: strawberry.ID
+    code: str
+    name: str
+    product_id: strawberry.ID
+    scheme_type: str
+    min_qty: int
+    free_qty: int
+    extra_discount_pct: Decimal
+    valid_from: date
+    valid_to: date
+    is_active: bool
+
+
+@strawberry.type
+class ManufacturerType:
+    id: strawberry.ID
+    name: str
+    short_code: str | None
+    country: str | None
+    is_active: bool
+
+
+@strawberry.type
+class StockMovementType:
+    id: strawberry.ID
+    stock_batch_id: strawberry.ID
+    warehouse_id: strawberry.ID | None
+    movement_type: str
+    quantity_delta: int
+    before_qty: int | None
+    after_qty: int | None
+    reason: str | None
+    created_at: str
+
+
+@strawberry.type
+class CreditNoteListType:
+    id: strawberry.ID
+    credit_note_number: str
+    invoice_id: strawberry.ID
+    shopkeeper_id: strawberry.ID
+    grand_total: Decimal
+    reason: str
+    issue_date: date
+
+
+@strawberry.type
+class ChallanReturnType:
+    id: strawberry.ID
+    return_number: str
+    challan_id: strawberry.ID
+    reason: str
+    disposition_status: str
+    return_date: date
+
+
+@strawberry.type
+class AdvancePaymentType:
+    id: strawberry.ID
+    receipt_number: str
+    shopkeeper_profile_id: strawberry.ID
+    amount: Decimal
+    unapplied_amount: Decimal
+    payment_method: str
+    reference_no: str | None
+    paid_at: str
+
+
+@strawberry.type
+class BillDocumentType:
+    id: strawberry.ID
+    original_filename: str
+    content_type: str
+    storage_path: str
+    doc_class: str
+    parse_status: str
+    parsed_json: JSON | None
+    committed_ref_type: str | None
+    committed_ref_id: strawberry.ID | None
+    error_message: str | None
+
+
+@strawberry.input
+class ConfirmBillImportInput:
+    bill_document_id: strawberry.ID
+    reviewed_draft: JSON
 
 
 @strawberry.type
@@ -382,6 +577,23 @@ class DeliveryAssignmentType:
     order_id: strawberry.ID
     delivery_boy_id: strawberry.ID
     status: str
+    run_sequence: int | None = None
+    delivery_notes: str | None = None
+    failure_reason: str | None = None
+    disposition_action: str | None = None
+    assigned_at: str | None = None
+    picked_up_at: str | None = None
+    in_transit_at: str | None = None
+    delivered_at: str | None = None
+    failed_at: str | None = None
+    order_number: str | None = None
+    net_amount: Decimal | None = None
+    shopkeeper_profile_id: strawberry.ID | None = None
+    shop_name: str | None = None
+    shop_address: str | None = None
+    shop_phone: str | None = None
+    area: str | None = None
+    has_validated_pod: bool = False
 
 
 @strawberry.type
@@ -390,7 +602,110 @@ class NotificationType:
     title: str
     message: str
     event_type: str
+    category: str
     is_read: bool
+    created_at: str | None = None
+
+
+@strawberry.type
+class ActivityEventType:
+    id: strawberry.ID
+    action: str
+    entity_type: str
+    entity_id: str | None
+    reason: str | None
+    actor_role: str | None
+    occurred_at: str
+
+
+@strawberry.type
+class OtpVerifyPayload:
+    message: str
+    status: str
+    user_id: strawberry.ID
+
+
+@strawberry.type
+class ShopkeeperType:
+    id: strawberry.ID
+    user_id: strawberry.ID
+    shop_name: str
+    owner_name: str
+    phone: str | None
+    email: str | None
+    shop_address: str
+    area: str | None
+    gstin: str | None
+    drug_license_no: str | None
+    verification_status: str
+    credit_limit: Decimal
+    outstanding_balance: Decimal
+    is_active: bool
+
+
+@strawberry.type
+class StaffUserType:
+    id: strawberry.ID
+    full_name: str
+    role: str
+    email: str | None
+    phone: str | None
+    is_active: bool
+
+
+@strawberry.type
+class PaymentType:
+    id: strawberry.ID
+    payment_number: str
+    shopkeeper_profile_id: strawberry.ID
+    amount: Decimal
+    payment_method: str
+    status: str
+    reference_no: str | None
+    paid_at: str
+
+
+@strawberry.type
+class OperationsDashboardType:
+    pending_orders: int
+    pending_chemists: int
+    open_deliveries: int
+    credit_exceptions: int
+
+
+@strawberry.type
+class WarehouseType:
+    id: strawberry.ID
+    code: str
+    name: str
+    city: str | None
+    state: str | None
+    gstin: str | None
+    is_default: bool
+    is_active: bool
+
+
+@strawberry.type
+class TaxConfigurationType:
+    id: strawberry.ID
+    name: str
+    hsn_code: str | None
+    cgst_rate: Decimal
+    sgst_rate: Decimal
+    igst_rate: Decimal
+    cess_rate: Decimal
+    effective_from: date
+    effective_to: date | None
+    is_active: bool
+
+
+@strawberry.type
+class SystemConfigType:
+    id: strawberry.ID
+    config_key: str
+    config_value: JSON
+    description: str | None
+    is_sensitive: bool
 
 
 @strawberry.type
@@ -445,6 +760,7 @@ class GoodsReceiptLineInput:
 AuthResult = Annotated[AuthPayload | AuthErrorType, strawberry.union("AuthResult")]
 UserResult = Annotated[UserType | AuthErrorType, strawberry.union("UserResult")]
 MessageResult = Annotated[MessagePayload | AuthErrorType, strawberry.union("MessageResult")]
+OtpVerifyResult = Annotated[OtpVerifyPayload | AuthErrorType, strawberry.union("OtpVerifyResult")]
 SupplierResult = Annotated[SupplierType | AuthErrorType, strawberry.union("SupplierResult")]
 SupplierOfferResult = Annotated[SupplierOfferType | AuthErrorType, strawberry.union("SupplierOfferResult")]
 PurchaseOrderResult = Annotated[PurchaseOrderType | AuthErrorType, strawberry.union("PurchaseOrderResult")]
@@ -456,6 +772,65 @@ DeliveryChallanResult = Annotated[DeliveryChallanType | AuthErrorType, strawberr
 InvoiceReturnResult = Annotated[InvoiceReturnType | AuthErrorType, strawberry.union("InvoiceReturnResult")]
 InvoiceResult = Annotated[InvoiceType | AuthErrorType, strawberry.union("InvoiceResult")]
 DeliveryResult = Annotated[DeliveryAssignmentType | AuthErrorType, strawberry.union("DeliveryResult")]
+BillDocumentResult = Annotated[BillDocumentType | AuthErrorType, strawberry.union("BillDocumentResult")]
+AdvancePaymentResult = Annotated[AdvancePaymentType | AuthErrorType, strawberry.union("AdvancePaymentResult")]
+
+
+def _to_bill_document_type(bill: BillDocument) -> BillDocumentType:
+    return BillDocumentType(
+        id=strawberry.ID(str(bill.id)),
+        original_filename=bill.original_filename,
+        content_type=bill.content_type,
+        storage_path=bill.storage_path,
+        doc_class=bill.doc_class.value,
+        parse_status=bill.parse_status.value,
+        parsed_json=bill.parsed_json,
+        committed_ref_type=bill.committed_ref_type,
+        committed_ref_id=strawberry.ID(str(bill.committed_ref_id)) if bill.committed_ref_id else None,
+        error_message=bill.error_message,
+    )
+
+
+def _to_shopkeeper_type(profile) -> ShopkeeperType:
+    user = profile.user
+    return ShopkeeperType(
+        id=strawberry.ID(str(profile.id)),
+        user_id=strawberry.ID(str(profile.user_id)),
+        shop_name=profile.shop_name,
+        owner_name=user.full_name if user else "",
+        phone=user.phone if user else None,
+        email=user.email if user else None,
+        shop_address=profile.shop_address,
+        area=profile.area,
+        gstin=profile.gstin,
+        drug_license_no=profile.drug_license_no,
+        verification_status=profile.verification_status.value
+        if hasattr(profile.verification_status, "value")
+        else str(profile.verification_status),
+        credit_limit=profile.credit_limit,
+        outstanding_balance=profile.outstanding_balance,
+        is_active=bool(user.is_active) if user else False,
+    )
+
+
+def _to_order_type(order, shop_name: str | None = None, area: str | None = None) -> OrderType:
+    return OrderType(
+        id=strawberry.ID(str(order.id)),
+        order_number=order.order_number,
+        shopkeeper_id=strawberry.ID(str(order.shopkeeper_id)),
+        status=order.status.value if hasattr(order.status, "value") else str(order.status),
+        net_amount=order.net_amount,
+        shop_name=shop_name,
+        area=area,
+        placed_at=order.placed_at.isoformat() if getattr(order, "placed_at", None) else None,
+        confirmed_at=order.confirmed_at.isoformat() if getattr(order, "confirmed_at", None) else None,
+        item_count=None,
+    )
+
+
+def _actor_role_value(actor) -> str:
+    role = getattr(actor, "role", None)
+    return role.value if hasattr(role, "value") else str(role)
 
 
 def _to_user_type(user) -> UserType:
@@ -707,16 +1082,7 @@ class Query:
             orders = await svc_warehouse_queue(info.context["db"], actor=actor)
         except PermissionDeniedError as exc:
             raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
-        return [
-            OrderType(
-                id=strawberry.ID(str(o.id)),
-                order_number=o.order_number,
-                shopkeeper_id=strawberry.ID(str(o.shopkeeper_id)),
-                status=o.status.value,
-                net_amount=o.net_amount,
-            )
-            for o in orders
-        ]
+        return [_to_order_type(o) for o in orders]
 
     @strawberry.field
     async def orders(self, info: strawberry.Info) -> list[OrderType]:
@@ -727,30 +1093,67 @@ class Query:
             items = await svc_list_orders(info.context["db"], actor=actor)
         except PermissionDeniedError as exc:
             raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
-        return [
-            OrderType(
-                id=strawberry.ID(str(o.id)),
-                order_number=o.order_number,
-                shopkeeper_id=strawberry.ID(str(o.shopkeeper_id)),
-                status=o.status.value,
-                net_amount=o.net_amount,
+        # Enrich staff views with chemist shop name when profiles are available.
+        shop_names: dict[str, tuple[str | None, str | None]] = {}
+        try:
+            profiles = await svc_list_shopkeepers(info.context["db"], actor=actor, limit=100)
+            for p in profiles:
+                shop_names[str(p.user_id)] = (p.shop_name, p.area)
+                shop_names[str(p.id)] = (p.shop_name, p.area)
+        except (PermissionDeniedError, Exception):
+            shop_names = {}
+        output = []
+        for o in items:
+            shop_name, area = shop_names.get(str(o.shopkeeper_id), (None, None))
+            output.append(_to_order_type(o, shop_name=shop_name, area=area))
+        return output
+
+    @strawberry.field
+    async def order(self, info: strawberry.Info, id: strawberry.ID) -> OrderType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            o = await svc_get_order(
+                info.context["db"], actor=actor, order_id=_parse_uuid(id, "id")
             )
-            for o in items
-        ]
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except OrderError as exc:
+            raise GraphQLError(exc.message, extensions={"code": exc.code})
+        shop_name = None
+        area = None
+        try:
+            profiles = await svc_list_shopkeepers(info.context["db"], actor=actor, limit=100)
+            for p in profiles:
+                if str(p.user_id) == str(o.shopkeeper_id) or str(p.id) == str(
+                    getattr(o, "shopkeeper_profile_id", "")
+                ):
+                    shop_name, area = p.shop_name, p.area
+                    break
+        except (PermissionDeniedError, Exception):
+            pass
+        return _to_order_type(o, shop_name=shop_name, area=area)
 
     @strawberry.field
     async def invoices(self, info: strawberry.Info) -> list[InvoiceType]:
         actor = info.context.get("user")
         if not actor:
             raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
-        try:
-            invs = await svc_list_invoices(
-                info.context["db"],
-                actor_role=actor.role.value if hasattr(actor.role, "value") else str(actor.role),
-                actor_user_id=actor.id,
-            )
-        except InvoiceError as exc:
-            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+        if role_val not in {
+            Role.SUPER_ADMIN.value,
+            Role.ADMIN.value,
+            Role.WAREHOUSE.value,
+            Role.SHOPKEEPER.value,
+        }:
+            raise GraphQLError("Insufficient permissions", extensions={"code": "FORBIDDEN"})
+        shopkeeper_id = actor.id if role_val == Role.SHOPKEEPER.value else None
+        invs = await svc_list_invoices(
+            info.context["db"],
+            shopkeeper_id=shopkeeper_id,
+            limit=100,
+        )
         return [
             InvoiceType(
                 id=strawberry.ID(str(i.id)),
@@ -772,15 +1175,28 @@ class Query:
             items = await svc_list_my_deliveries(info.context["db"], actor=actor)
         except PermissionDeniedError as exc:
             raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
-        return [
-            DeliveryAssignmentType(
-                id=strawberry.ID(str(d.id)),
-                order_id=strawberry.ID(str(d.order_id)),
-                delivery_boy_id=strawberry.ID(str(d.delivery_boy_id)),
-                status=d.status.value,
+        db = info.context["db"]
+        return [await _to_delivery_type(db, d) for d in items]
+
+    @strawberry.field
+    async def delivery(self, info: strawberry.Info, id: strawberry.ID) -> DeliveryAssignmentType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        from app.core.permissions import require_delivery_access
+
+        assignment = (
+            await info.context["db"].execute(
+                select(DeliveryAssignment).where(DeliveryAssignment.id == _parse_uuid(id, "id"))
             )
-            for d in items
-        ]
+        ).scalar_one_or_none()
+        if assignment is None:
+            raise GraphQLError("Delivery assignment not found", extensions={"code": "NOT_FOUND"})
+        try:
+            require_delivery_access(actor, assignment.delivery_boy_id)
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        return await _to_delivery_type(info.context["db"], assignment)
 
     @strawberry.field
     async def my_notifications(self, info: strawberry.Info) -> list[NotificationType]:
@@ -793,10 +1209,64 @@ class Query:
                 id=strawberry.ID(str(n.id)),
                 title=n.title,
                 message=getattr(n, "body", None) or getattr(n, "message", ""),
-                event_type=getattr(n, "notification_type", None) or getattr(n, "event_type", ""),
+                event_type=getattr(n, "category", None)
+                or getattr(n, "notification_type", None)
+                or getattr(n, "event_type", "")
+                or "",
+                category=getattr(n, "category", None) or "",
                 is_read=n.is_read,
+                created_at=n.created_at.isoformat() if getattr(n, "created_at", None) else None,
             )
             for n in notifs
+        ]
+
+    @strawberry.field
+    async def notification(self, info: strawberry.Info, id: strawberry.ID) -> NotificationType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            n = await svc_get_notification(
+                info.context["db"],
+                actor=actor,
+                notification_id=_parse_uuid(id, "id"),
+            )
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "NOT_FOUND"})
+        except PermissionDeniedError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "FORBIDDEN"})
+        return NotificationType(
+            id=strawberry.ID(str(n.id)),
+            title=n.title,
+            message=n.body,
+            event_type=n.category,
+            category=n.category,
+            is_read=n.is_read,
+            created_at=n.created_at.isoformat() if n.created_at else None,
+        )
+
+    @strawberry.field
+    async def activity_timeline(
+        self, info: strawberry.Info, limit: int = 50
+    ) -> list[ActivityEventType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            events = await svc_list_activity(info.context["db"], actor=actor, limit=limit)
+        except PermissionDeniedError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "FORBIDDEN"})
+        return [
+            ActivityEventType(
+                id=strawberry.ID(str(e.id)),
+                action=e.action,
+                entity_type=e.entity_type,
+                entity_id=e.entity_id,
+                reason=e.reason,
+                actor_role=e.actor_role,
+                occurred_at=e.occurred_at.isoformat() if e.occurred_at else "",
+            )
+            for e in events
         ]
 
     @strawberry.field
@@ -805,7 +1275,9 @@ class Query:
         if not actor:
             raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
         try:
-            return await svc_sales_summary_report(info.context["db"], actor=actor)
+            return await svc_sales_summary_report(
+                info.context["db"], actor_role=_actor_role_value(actor)
+            )
         except (PermissionDeniedError, ReportingError) as exc:
             raise GraphQLError(str(exc), extensions={"code": "FORBIDDEN"})
 
@@ -815,7 +1287,9 @@ class Query:
         if not actor:
             raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
         try:
-            return await svc_inventory_health_report(info.context["db"], actor=actor)
+            return await svc_inventory_health_report(
+                info.context["db"], actor_role=_actor_role_value(actor)
+            )
         except (PermissionDeniedError, ReportingError) as exc:
             raise GraphQLError(str(exc), extensions={"code": "FORBIDDEN"})
 
@@ -829,7 +1303,8 @@ class Query:
         try:
             return await svc_chemist_statement_report(
                 info.context["db"],
-                actor=actor,
+                actor_role=_actor_role_value(actor),
+                actor_user_id=actor.id,
                 shopkeeper_profile_id=_parse_uuid(shopkeeper_profile_id, "shopkeeper_profile_id"),
             )
         except ValueError as exc:
@@ -843,12 +1318,11 @@ class Query:
         if not actor:
             raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
         try:
-            supplier_ids = await _resolve_supplier_ids(info.context["db"], actor)
             return await svc_supplier_settlement_report(
                 info.context["db"],
-                actor=actor,
+                actor_role=_actor_role_value(actor),
+                actor_user_id=actor.id,
                 supplier_id=_parse_uuid(supplier_id, "supplier_id"),
-                user_supplier_ids=supplier_ids,
             )
         except ValueError as exc:
             raise GraphQLError(str(exc), extensions={"code": "BAD_USER_INPUT"})
@@ -861,11 +1335,12 @@ class Query:
         if not actor:
             raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
         try:
+            role = _actor_role_value(actor)
             if report_type == "sales":
-                data = await svc_sales_summary_report(info.context["db"], actor=actor)
+                data = await svc_sales_summary_report(info.context["db"], actor_role=role)
                 rows = [data]
             elif report_type == "inventory":
-                data = await svc_inventory_health_report(info.context["db"], actor=actor)
+                data = await svc_inventory_health_report(info.context["db"], actor_role=role)
                 rows = [data]
             else:
                 raise GraphQLError("Unsupported report_type", extensions={"code": "BAD_USER_INPUT"})
@@ -885,6 +1360,725 @@ class Query:
         except InventoryError as exc:
             raise GraphQLError(exc.message, extensions={"code": "BAD_USER_INPUT"})
         return [_to_batch_type(b) for b in batches]
+
+    @strawberry.field
+    async def shopkeepers(
+        self,
+        info: strawberry.Info,
+        status: str | None = None,
+        search: str | None = None,
+        limit: int = 50,
+    ) -> list[ShopkeeperType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_shopkeepers(
+                info.context["db"], actor=actor, status=status, search=search, limit=limit
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "BAD_USER_INPUT"})
+        return [_to_shopkeeper_type(r) for r in rows]
+
+    @strawberry.field
+    async def shopkeeper(self, info: strawberry.Info, id: strawberry.ID) -> ShopkeeperType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            profile = await svc_get_shopkeeper(
+                info.context["db"], actor=actor, shopkeeper_id=_parse_uuid(id, "id")
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "NOT_FOUND"})
+        return _to_shopkeeper_type(profile)
+
+    @strawberry.field
+    async def my_shopkeeper_profile(self, info: strawberry.Info) -> ShopkeeperType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+        if role_val != Role.SHOPKEEPER.value:
+            raise GraphQLError("Shopkeeper role required", extensions={"code": "FORBIDDEN"})
+        profile = (
+            await info.context["db"].execute(
+                select(ShopkeeperProfile)
+                .where(
+                    ShopkeeperProfile.user_id == actor.id,
+                    ShopkeeperProfile.deleted_at.is_(None),
+                )
+            )
+        ).scalar_one_or_none()
+        if profile is None:
+            raise GraphQLError("Shop profile not found", extensions={"code": "NOT_FOUND"})
+        from app.db.models import User as UserModel
+
+        user = (
+            await info.context["db"].execute(select(UserModel).where(UserModel.id == profile.user_id))
+        ).scalar_one_or_none()
+        return ShopkeeperType(
+            id=strawberry.ID(str(profile.id)),
+            user_id=strawberry.ID(str(profile.user_id)),
+            shop_name=profile.shop_name,
+            owner_name=user.full_name if user else "",
+            phone=user.phone if user else None,
+            email=user.email if user else None,
+            shop_address=profile.shop_address,
+            area=profile.area,
+            gstin=profile.gstin,
+            drug_license_no=profile.drug_license_no,
+            verification_status=profile.verification_status.value
+            if hasattr(profile.verification_status, "value")
+            else str(profile.verification_status),
+            credit_limit=profile.credit_limit,
+            outstanding_balance=profile.outstanding_balance,
+            is_active=bool(user.is_active) if user else False,
+        )
+
+    @strawberry.field
+    async def schemes(self, info: strawberry.Info, limit: int = 50) -> list[SchemeTypeGql]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_catalog_read(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(Scheme)
+                .where(Scheme.is_active.is_(True))
+                .order_by(Scheme.valid_from.desc())
+                .limit(min(limit, 100))
+            )
+        ).scalars().all()
+        return [
+            SchemeTypeGql(
+                id=strawberry.ID(str(s.id)),
+                code=s.code,
+                name=s.name,
+                product_id=strawberry.ID(str(s.product_id)),
+                scheme_type=s.scheme_type.value if hasattr(s.scheme_type, "value") else str(s.scheme_type),
+                min_qty=s.min_qty,
+                free_qty=s.free_qty,
+                extra_discount_pct=s.extra_discount_pct,
+                valid_from=s.valid_from,
+                valid_to=s.valid_to,
+                is_active=s.is_active,
+            )
+            for s in rows
+        ]
+
+    @strawberry.field
+    async def users(
+        self,
+        info: strawberry.Info,
+        role: str | None = None,
+        search: str | None = None,
+        limit: int = 50,
+    ) -> list[StaffUserType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_users(
+                info.context["db"], actor=actor, role=role, search=search, limit=limit
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "BAD_USER_INPUT"})
+        return [
+            StaffUserType(
+                id=strawberry.ID(str(u.id)),
+                full_name=u.full_name,
+                role=u.role.value if hasattr(u.role, "value") else str(u.role),
+                email=u.email,
+                phone=u.phone,
+                is_active=u.is_active,
+            )
+            for u in rows
+        ]
+
+    @strawberry.field
+    async def user(self, info: strawberry.Info, id: strawberry.ID) -> StaffUserType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            u = await svc_get_user(info.context["db"], actor=actor, user_id=_parse_uuid(id, "id"))
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "NOT_FOUND"})
+        return StaffUserType(
+            id=strawberry.ID(str(u.id)),
+            full_name=u.full_name,
+            role=u.role.value if hasattr(u.role, "value") else str(u.role),
+            email=u.email,
+            phone=u.phone,
+            is_active=u.is_active,
+        )
+
+    @strawberry.field
+    async def suppliers(
+        self,
+        info: strawberry.Info,
+        status: str | None = None,
+        search: str | None = None,
+        limit: int = 50,
+    ) -> list[SupplierType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_suppliers(
+                info.context["db"], actor=actor, status=status, search=search, limit=limit
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "BAD_USER_INPUT"})
+        return [
+            SupplierType(
+                id=strawberry.ID(str(s.id)),
+                code=s.code,
+                business_name=s.business_name,
+                verification_status=s.verification_status.value
+                if hasattr(s.verification_status, "value")
+                else str(s.verification_status),
+                is_active=s.is_active,
+            )
+            for s in rows
+        ]
+
+    @strawberry.field
+    async def stock_batches(
+        self,
+        info: strawberry.Info,
+        product_id: strawberry.ID | None = None,
+        include_unallocatable: bool = True,
+        limit: int = 100,
+    ) -> list[StockBatchType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            pid = _parse_uuid(product_id, "product_id") if product_id else None
+            rows = await svc_list_stock_batches(
+                info.context["db"],
+                actor=actor,
+                product_id=pid,
+                include_unallocatable=include_unallocatable,
+                limit=limit,
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "BAD_USER_INPUT"})
+        return [_to_batch_type(b) for b in rows]
+
+    @strawberry.field
+    async def payments(
+        self,
+        info: strawberry.Info,
+        shopkeeper_profile_id: strawberry.ID | None = None,
+        limit: int = 50,
+    ) -> list[PaymentType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            spid = (
+                _parse_uuid(shopkeeper_profile_id, "shopkeeper_profile_id")
+                if shopkeeper_profile_id
+                else None
+            )
+            rows = await svc_list_payments(
+                info.context["db"], actor=actor, shopkeeper_profile_id=spid, limit=limit
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "BAD_USER_INPUT"})
+        return [
+            PaymentType(
+                id=strawberry.ID(str(p.id)),
+                payment_number=p.payment_number,
+                shopkeeper_profile_id=strawberry.ID(str(p.shopkeeper_profile_id)),
+                amount=p.amount,
+                payment_method=p.payment_method.value
+                if hasattr(p.payment_method, "value")
+                else str(p.payment_method),
+                status=p.status.value if hasattr(p.status, "value") else str(p.status),
+                reference_no=p.reference_no,
+                paid_at=p.paid_at.isoformat() if p.paid_at else "",
+            )
+            for p in rows
+        ]
+
+    @strawberry.field
+    async def customer_outstanding(self, info: strawberry.Info, limit: int = 50) -> list[ShopkeeperType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_outstanding(info.context["db"], actor=actor, limit=limit)
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        return [_to_shopkeeper_type(r) for r in rows]
+
+    @strawberry.field
+    async def deliveries(
+        self,
+        info: strawberry.Info,
+        status: str | None = None,
+        limit: int = 50,
+    ) -> list[DeliveryAssignmentType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_deliveries(
+                info.context["db"], actor=actor, status=status, limit=limit
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "BAD_USER_INPUT"})
+        db = info.context["db"]
+        return [await _to_delivery_type(db, d) for d in rows]
+
+    @strawberry.field
+    async def product(self, info: strawberry.Info, id: strawberry.ID) -> ProductType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            p = await svc_get_product(
+                info.context["db"], actor=actor, product_id=_parse_uuid(id, "id")
+            )
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        except ValueError as exc:
+            raise GraphQLError(str(exc), extensions={"code": "NOT_FOUND"})
+        in_stock = (
+            await info.context["db"].execute(
+                select(StockBatch.id)
+                .where(
+                    StockBatch.product_id == p.id,
+                    StockBatch.quantity_available > 0,
+                    StockBatch.expiry_date > date.today(),
+                    StockBatch.is_quarantined.is_(False),
+                )
+                .limit(1)
+            )
+        ).scalar_one_or_none()
+        return ProductType(
+            id=strawberry.ID(str(p.id)),
+            name=p.name,
+            composition=p.composition,
+            manufacturer=p.manufacturer,
+            pack_size=p.pack_size,
+            hsn_code=p.hsn_code,
+            category=p.category,
+            mrp=p.default_mrp,
+            availability="IN_STOCK" if in_stock else "OUT_OF_STOCK",
+        )
+
+    @strawberry.field
+    async def operations_dashboard(self, info: strawberry.Info) -> OperationsDashboardType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            counts = await svc_ops_dashboard(info.context["db"], actor=actor)
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        return OperationsDashboardType(
+            pending_orders=counts["pendingOrders"],
+            pending_chemists=counts["pendingChemists"],
+            open_deliveries=counts["openDeliveries"],
+            credit_exceptions=counts["creditExceptions"],
+        )
+
+    @strawberry.field
+    async def warehouses(self, info: strawberry.Info, limit: int = 50) -> list[WarehouseType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_warehouses(info.context["db"], actor=actor, limit=limit)
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        return [
+            WarehouseType(
+                id=strawberry.ID(str(w.id)),
+                code=w.code,
+                name=w.name,
+                city=w.city,
+                state=w.state,
+                gstin=w.gstin,
+                is_default=w.is_default,
+                is_active=w.is_active,
+            )
+            for w in rows
+        ]
+
+    @strawberry.field
+    async def tax_configurations(
+        self, info: strawberry.Info, limit: int = 50
+    ) -> list[TaxConfigurationType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_tax_configs(info.context["db"], actor=actor, limit=limit)
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        return [
+            TaxConfigurationType(
+                id=strawberry.ID(str(t.id)),
+                name=t.name,
+                hsn_code=t.hsn_code,
+                cgst_rate=t.cgst_rate,
+                sgst_rate=t.sgst_rate,
+                igst_rate=t.igst_rate,
+                cess_rate=t.cess_rate,
+                effective_from=t.effective_from,
+                effective_to=t.effective_to,
+                is_active=t.is_active,
+            )
+            for t in rows
+        ]
+
+    @strawberry.field
+    async def system_configs(self, info: strawberry.Info, limit: int = 50) -> list[SystemConfigType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        try:
+            rows = await svc_list_system_configs(info.context["db"], actor=actor, limit=limit)
+        except PermissionDeniedError as exc:
+            raise GraphQLError(exc.message, extensions={"code": "FORBIDDEN"})
+        return [
+            SystemConfigType(
+                id=strawberry.ID(str(c.id)),
+                config_key=c.config_key,
+                config_value={k: v for k, v in (c.config_value or {}).items()}
+                if not c.is_sensitive
+                else {"redacted": True},
+                description=c.description,
+                is_sensitive=c.is_sensitive,
+            )
+            for c in rows
+        ]
+
+    @strawberry.field
+    async def categories(self, info: strawberry.Info, limit: int = 100) -> list[CategoryType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_catalog_read(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(Category)
+                .where(Category.deleted_at.is_(None))
+                .order_by(Category.display_order.asc(), Category.name.asc())
+                .limit(min(limit, 200))
+            )
+        ).scalars().all()
+        return [
+            CategoryType(
+                id=strawberry.ID(str(c.id)),
+                name=c.name,
+                description=c.description,
+                display_order=c.display_order,
+                is_active=c.is_active,
+            )
+            for c in rows
+        ]
+
+    @strawberry.field
+    async def manufacturers(self, info: strawberry.Info, limit: int = 100) -> list[ManufacturerType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(Manufacturer)
+                .where(Manufacturer.deleted_at.is_(None))
+                .order_by(Manufacturer.name.asc())
+                .limit(min(limit, 200))
+            )
+        ).scalars().all()
+        return [
+            ManufacturerType(
+                id=strawberry.ID(str(m.id)),
+                name=m.name,
+                short_code=m.short_code,
+                country=m.country,
+                is_active=m.is_active,
+            )
+            for m in rows
+        ]
+
+    @strawberry.field
+    async def stock_movements(self, info: strawberry.Info, limit: int = 100) -> list[StockMovementType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(StockMovement).order_by(StockMovement.created_at.desc()).limit(min(limit, 200))
+            )
+        ).scalars().all()
+        return [
+            StockMovementType(
+                id=strawberry.ID(str(m.id)),
+                stock_batch_id=strawberry.ID(str(m.stock_batch_id)),
+                warehouse_id=strawberry.ID(str(m.warehouse_id)) if m.warehouse_id else None,
+                movement_type=m.movement_type,
+                quantity_delta=m.quantity_delta,
+                before_qty=m.before_qty,
+                after_qty=m.after_qty,
+                reason=m.reason,
+                created_at=m.created_at.isoformat() if m.created_at else "",
+            )
+            for m in rows
+        ]
+
+    @strawberry.field
+    async def stock_batch(self, info: strawberry.Info, id: strawberry.ID) -> StockBatchType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        batch = (
+            await info.context["db"].execute(
+                select(StockBatch).where(StockBatch.id == _parse_uuid(id, "id"))
+            )
+        ).scalar_one_or_none()
+        if batch is None:
+            raise GraphQLError("Stock batch not found", extensions={"code": "NOT_FOUND"})
+        return _to_batch_type(batch)
+
+    @strawberry.field
+    async def delivery_challans(self, info: strawberry.Info, limit: int = 50) -> list[DeliveryChallanType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(DeliveryChallan).order_by(DeliveryChallan.created_at.desc()).limit(min(limit, 100))
+            )
+        ).scalars().all()
+        return [
+            DeliveryChallanType(
+                id=strawberry.ID(str(c.id)),
+                challan_number=c.challan_number,
+                order_id=strawberry.ID(str(c.order_id)),
+                total_cartons=c.total_cartons,
+                status=c.status.value,
+                warehouse_id=strawberry.ID(str(c.warehouse_id)) if c.warehouse_id else None,
+                transporter_name=c.transporter_name,
+                vehicle_number=c.vehicle_number,
+                challan_date=c.challan_date,
+            )
+            for c in rows
+        ]
+
+    @strawberry.field
+    async def delivery_challan(self, info: strawberry.Info, id: strawberry.ID) -> DeliveryChallanType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        c = (
+            await info.context["db"].execute(
+                select(DeliveryChallan).where(DeliveryChallan.id == _parse_uuid(id, "id"))
+            )
+        ).scalar_one_or_none()
+        if c is None:
+            raise GraphQLError("Challan not found", extensions={"code": "NOT_FOUND"})
+        return DeliveryChallanType(
+            id=strawberry.ID(str(c.id)),
+            challan_number=c.challan_number,
+            order_id=strawberry.ID(str(c.order_id)),
+            total_cartons=c.total_cartons,
+            status=c.status.value,
+            warehouse_id=strawberry.ID(str(c.warehouse_id)) if c.warehouse_id else None,
+            transporter_name=c.transporter_name,
+            vehicle_number=c.vehicle_number,
+            challan_date=c.challan_date,
+        )
+
+    @strawberry.field
+    async def challan_returns(self, info: strawberry.Info, limit: int = 50) -> list[ChallanReturnType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(ChallanReturn).order_by(ChallanReturn.created_at.desc()).limit(min(limit, 100))
+            )
+        ).scalars().all()
+        return [
+            ChallanReturnType(
+                id=strawberry.ID(str(r.id)),
+                return_number=r.return_number,
+                challan_id=strawberry.ID(str(r.challan_id)),
+                reason=r.reason,
+                disposition_status=r.disposition_status.value,
+                return_date=r.return_date,
+            )
+            for r in rows
+        ]
+
+    @strawberry.field
+    async def invoice_returns(self, info: strawberry.Info, limit: int = 50) -> list[InvoiceReturnType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(InvoiceReturn).order_by(InvoiceReturn.created_at.desc()).limit(min(limit, 100))
+            )
+        ).scalars().all()
+        return [
+            InvoiceReturnType(
+                id=strawberry.ID(str(r.id)),
+                return_number=r.return_number,
+                credit_note_number=None,
+                restock_status=r.restock_status.value,
+                grand_refund=r.grand_refund,
+                invoice_id=strawberry.ID(str(r.invoice_id)),
+                reason=r.reason,
+            )
+            for r in rows
+        ]
+
+    @strawberry.field
+    async def credit_notes(self, info: strawberry.Info, limit: int = 50) -> list[CreditNoteListType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(CreditNote).order_by(CreditNote.created_at.desc()).limit(min(limit, 100))
+            )
+        ).scalars().all()
+        return [
+            CreditNoteListType(
+                id=strawberry.ID(str(c.id)),
+                credit_note_number=c.credit_note_number,
+                invoice_id=strawberry.ID(str(c.invoice_id)),
+                shopkeeper_id=strawberry.ID(str(c.shopkeeper_id)),
+                grand_total=c.grand_total,
+                reason=c.reason,
+                issue_date=c.issue_date,
+            )
+            for c in rows
+        ]
+
+    @strawberry.field
+    async def advance_payments(self, info: strawberry.Info, limit: int = 50) -> list[AdvancePaymentType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(AdvancePayment).order_by(AdvancePayment.created_at.desc()).limit(min(limit, 100))
+            )
+        ).scalars().all()
+        return [
+            AdvancePaymentType(
+                id=strawberry.ID(str(a.id)),
+                receipt_number=a.receipt_number,
+                shopkeeper_profile_id=strawberry.ID(str(a.shopkeeper_profile_id)),
+                amount=a.amount,
+                unapplied_amount=a.unapplied_amount,
+                payment_method=a.payment_method.value,
+                reference_no=a.reference_no,
+                paid_at=a.paid_at.isoformat() if a.paid_at else "",
+            )
+            for a in rows
+        ]
+
+    @strawberry.field
+    async def bill_documents(self, info: strawberry.Info, limit: int = 30) -> list[BillDocumentType]:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        rows = (
+            await info.context["db"].execute(
+                select(BillDocument).order_by(BillDocument.created_at.desc()).limit(min(limit, 100))
+            )
+        ).scalars().all()
+        return [_to_bill_document_type(b) for b in rows]
+
+    @strawberry.field
+    async def invoice(self, info: strawberry.Info, id: strawberry.ID) -> InvoiceType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+        if role_val not in {
+            Role.SUPER_ADMIN.value,
+            Role.ADMIN.value,
+            Role.WAREHOUSE.value,
+            Role.SHOPKEEPER.value,
+        }:
+            raise GraphQLError("Insufficient permissions", extensions={"code": "FORBIDDEN"})
+        from app.db.models import Invoice as InvoiceModel
+
+        inv = (
+            await info.context["db"].execute(
+                select(InvoiceModel).where(InvoiceModel.id == _parse_uuid(id, "id"))
+            )
+        ).scalar_one_or_none()
+        if inv is None:
+            raise GraphQLError("Invoice not found", extensions={"code": "NOT_FOUND"})
+        return InvoiceType(
+            id=strawberry.ID(str(inv.id)),
+            invoice_number=inv.invoice_number,
+            order_id=strawberry.ID(str(inv.order_id)),
+            shopkeeper_id=strawberry.ID(str(inv.shopkeeper_id)),
+            grand_total=inv.grand_total,
+            status=inv.status.value,
+        )
+
+    @strawberry.field
+    async def purchase_order(self, info: strawberry.Info, id: strawberry.ID) -> PurchaseOrderType:
+        actor = info.context.get("user")
+        if not actor:
+            raise GraphQLError("Authentication required", extensions={"code": "UNAUTHENTICATED"})
+        _require_wh_staff(actor)
+        po = (
+            await info.context["db"].execute(
+                select(PurchaseOrder).where(PurchaseOrder.id == _parse_uuid(id, "id"))
+            )
+        ).scalar_one_or_none()
+        if po is None:
+            raise GraphQLError("Purchase order not found", extensions={"code": "NOT_FOUND"})
+        return PurchaseOrderType(
+            id=strawberry.ID(str(po.id)),
+            po_number=po.po_number,
+            supplier_id=strawberry.ID(str(po.supplier_id)),
+            warehouse_id=strawberry.ID(str(po.warehouse_id)),
+            status=po.status.value,
+            total_amount=po.total_amount,
+        )
 
 
 @strawberry.type
@@ -959,6 +2153,60 @@ class Mutation:
                 ip_address=_client_ip(info),
             )
             return MessagePayload(message="Password updated successfully")
+        except AuthError as exc:
+            return AuthErrorType(code=exc.code, message=exc.message)
+
+    @strawberry.mutation
+    async def change_password(
+        self, info: strawberry.Info, current_password: str, new_password: str
+    ) -> MessageResult:
+        actor = info.context.get("user")
+        if not actor:
+            return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
+        try:
+            await svc_change_password(
+                info.context["db"],
+                actor=actor,
+                current_password=current_password,
+                new_password=new_password,
+                ip_address=_client_ip(info),
+            )
+            return MessagePayload(message="Password changed successfully")
+        except AuthError as exc:
+            return AuthErrorType(code=exc.code, message=exc.message)
+
+    @strawberry.mutation
+    async def update_my_profile(self, info: strawberry.Info, full_name: str) -> UserResult:
+        actor = info.context.get("user")
+        if not actor:
+            return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
+        try:
+            user = await svc_update_my_profile(
+                info.context["db"],
+                actor=actor,
+                full_name=full_name,
+                ip_address=_client_ip(info),
+            )
+            return _to_user_type(user)
+        except AuthError as exc:
+            return AuthErrorType(code=exc.code, message=exc.message)
+
+    @strawberry.mutation
+    async def verify_contact_otp(
+        self, info: strawberry.Info, phone: str, code: str
+    ) -> OtpVerifyResult:
+        try:
+            result = await svc_verify_contact_otp(
+                info.context["db"],
+                phone=phone,
+                code=code,
+                ip_address=_client_ip(info),
+            )
+            return OtpVerifyPayload(
+                message=result["message"],
+                status=result["status"],
+                user_id=strawberry.ID(result["userId"]),
+            )
         except AuthError as exc:
             return AuthErrorType(code=exc.code, message=exc.message)
 
@@ -1527,6 +2775,54 @@ class Mutation:
             return AuthErrorType(code=exc.code, message=exc.message)
 
     @strawberry.mutation
+    async def update_product(
+        self,
+        info: strawberry.Info,
+        product_id: strawberry.ID,
+        name: str | None = None,
+        pack_size: str | None = None,
+        hsn_code: str | None = None,
+        default_mrp: Decimal | None = None,
+        manufacturer: str | None = None,
+        category: str | None = None,
+        composition: str | None = None,
+        is_active: bool | None = None,
+    ) -> ProductResult:
+        actor = info.context.get("user")
+        if not actor:
+            return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
+        try:
+            p = await svc_update_product(
+                info.context["db"],
+                actor=actor,
+                product_id=_parse_uuid(product_id, "product_id"),
+                name=name,
+                pack_size=pack_size,
+                hsn_code=hsn_code,
+                default_mrp=default_mrp,
+                manufacturer=manufacturer,
+                category=category,
+                composition=composition,
+                is_active=is_active,
+                ip_address=_client_ip(info),
+            )
+            return ProductType(
+                id=strawberry.ID(str(p.id)),
+                name=p.name,
+                composition=p.composition,
+                manufacturer=p.manufacturer,
+                pack_size=p.pack_size,
+                hsn_code=p.hsn_code,
+                category=p.category,
+                mrp=p.default_mrp,
+                availability="UNKNOWN",
+            )
+        except PermissionDeniedError as exc:
+            return AuthErrorType(code="FORBIDDEN", message=exc.message)
+        except CatalogError as exc:
+            return AuthErrorType(code=exc.code, message=exc.message)
+
+    @strawberry.mutation
     async def confirm_order(
         self, info: strawberry.Info, order_id: strawberry.ID, warehouse_id: strawberry.ID | None = None
     ) -> OrderResult:
@@ -1831,21 +3127,125 @@ class Mutation:
         if not actor:
             return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
         try:
+            from app.db.models import PaymentMethod as PaymentMethodEnum
+
             pay = await svc_record_payment(
                 info.context["db"],
                 shopkeeper_profile_id=_parse_uuid(shopkeeper_profile_id, "shopkeeper_profile_id"),
                 amount=amount,
-                payment_method=payment_method,
-                reference_number=reference_number,
+                payment_method=PaymentMethodEnum(payment_method),
+                reference_no=reference_number,
                 idempotency_key=idempotency_key,
                 recorded_by=actor.id,
-                actor_role=actor.role.value if hasattr(actor.role, "value") else str(actor.role),
             )
             return MessagePayload(message=f"Payment {pay.payment_number} recorded")
         except ValueError as exc:
             return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
         except LedgerError as exc:
             return AuthErrorType(code=exc.code, message=exc.message)
+
+    @strawberry.mutation
+    async def record_advance_payment(
+        self,
+        info: strawberry.Info,
+        shopkeeper_profile_id: strawberry.ID,
+        amount: Decimal,
+        payment_method: str,
+        reference_number: str | None = None,
+        notes: str | None = None,
+        idempotency_key: str | None = None,
+    ) -> AdvancePaymentResult:
+        actor = info.context.get("user")
+        if not actor:
+            return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
+        role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+        if role_val not in {Role.SUPER_ADMIN.value, Role.ADMIN.value, Role.WAREHOUSE.value}:
+            return AuthErrorType(code="FORBIDDEN", message="Insufficient permissions")
+        try:
+            from app.db.models import PaymentMethod as PaymentMethodEnum
+
+            adv = await svc_record_advance_payment(
+                info.context["db"],
+                shopkeeper_profile_id=_parse_uuid(shopkeeper_profile_id, "shopkeeper_profile_id"),
+                amount=amount,
+                payment_method=PaymentMethodEnum(payment_method),
+                recorded_by=actor.id,
+                reference_no=reference_number,
+                notes=notes,
+                idempotency_key=idempotency_key,
+            )
+            return AdvancePaymentType(
+                id=strawberry.ID(str(adv.id)),
+                receipt_number=adv.receipt_number,
+                shopkeeper_profile_id=strawberry.ID(str(adv.shopkeeper_profile_id)),
+                amount=adv.amount,
+                unapplied_amount=adv.unapplied_amount,
+                payment_method=adv.payment_method.value,
+                reference_no=adv.reference_no,
+                paid_at=adv.paid_at.isoformat() if adv.paid_at else "",
+            )
+        except ValueError as exc:
+            return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
+        except LedgerError as exc:
+            return AuthErrorType(code=exc.code, message=exc.message)
+
+    @strawberry.mutation
+    async def confirm_bill_import(
+        self,
+        info: strawberry.Info,
+        input: ConfirmBillImportInput,
+    ) -> BillDocumentResult:
+        actor = info.context.get("user")
+        if not actor:
+            return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
+        try:
+            _require_wh_staff(actor)
+            bill = (
+                await info.context["db"].execute(
+                    select(BillDocument).where(
+                        BillDocument.id == _parse_uuid(input.bill_document_id, "bill_document_id")
+                    )
+                )
+            ).scalar_one_or_none()
+            if bill is None:
+                return AuthErrorType(code="NOT_FOUND", message="Bill document not found")
+            draft = input.reviewed_draft if isinstance(input.reviewed_draft, dict) else {}
+            updated = await svc_confirm_bill_import(
+                info.context["db"],
+                actor=actor,
+                bill=bill,
+                reviewed_draft=draft,
+            )
+            await info.context["db"].commit()
+            return _to_bill_document_type(updated)
+        except PermissionDeniedError as exc:
+            return AuthErrorType(code="FORBIDDEN", message=exc.message)
+        except BillImportError as exc:
+            return AuthErrorType(code=exc.code, message=exc.message)
+        except ValueError as exc:
+            return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
+
+    @strawberry.mutation
+    async def trigger_user_password_reset(
+        self,
+        info: strawberry.Info,
+        identifier: str,
+    ) -> MessageResult:
+        """Staff-initiated password reset for a user (same token issuance as self-serve)."""
+        actor = info.context.get("user")
+        if not actor:
+            return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
+        role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+        if role_val not in {Role.SUPER_ADMIN.value, Role.ADMIN.value}:
+            return AuthErrorType(code="FORBIDDEN", message="Only admins may trigger password resets")
+        await svc_request_password_reset(
+            info.context["db"],
+            identifier=identifier,
+            ip_address=_client_ip(info),
+        )
+        return MessagePayload(
+            message="If an active account exists, a password reset instruction has been issued."
+        )
 
     @strawberry.mutation
     async def assign_delivery(
@@ -1865,12 +3265,7 @@ class Mutation:
                 delivery_boy_id=_parse_uuid(delivery_boy_id, "delivery_boy_id"),
                 ip_address=_client_ip(info),
             )
-            return DeliveryAssignmentType(
-                id=strawberry.ID(str(d.id)),
-                order_id=strawberry.ID(str(d.order_id)),
-                delivery_boy_id=strawberry.ID(str(d.delivery_boy_id)),
-                status=d.status.value,
-            )
+            return await _to_delivery_type(info.context["db"], d)
         except ValueError as exc:
             return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
         except PermissionDeniedError as exc:
@@ -1891,12 +3286,7 @@ class Mutation:
                 assignment_id=_parse_uuid(assignment_id, "assignment_id"),
                 ip_address=_client_ip(info),
             )
-            return DeliveryAssignmentType(
-                id=strawberry.ID(str(d.id)),
-                order_id=strawberry.ID(str(d.order_id)),
-                delivery_boy_id=strawberry.ID(str(d.delivery_boy_id)),
-                status=d.status.value,
-            )
+            return await _to_delivery_type(info.context["db"], d)
         except ValueError as exc:
             return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
         except PermissionDeniedError as exc:
@@ -1920,12 +3310,7 @@ class Mutation:
                 status=DeliveryStatus(status),
                 ip_address=_client_ip(info),
             )
-            return DeliveryAssignmentType(
-                id=strawberry.ID(str(d.id)),
-                order_id=strawberry.ID(str(d.order_id)),
-                delivery_boy_id=strawberry.ID(str(d.delivery_boy_id)),
-                status=d.status.value,
-            )
+            return await _to_delivery_type(info.context["db"], d)
         except ValueError as exc:
             return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
         except PermissionDeniedError as exc:
@@ -1940,19 +3325,37 @@ class Mutation:
         info: strawberry.Info,
         assignment_id: strawberry.ID,
         evidence_type: str,
-        document_id: strawberry.ID,
         recipient_name: str,
+        document_id: strawberry.ID | None = None,
     ) -> MessageResult:
         actor = info.context.get("user")
         if not actor:
             return AuthErrorType(code="UNAUTHENTICATED", message="Authentication required")
         try:
+            aid = _parse_uuid(assignment_id, "assignment_id")
+            if document_id:
+                doc_uuid = _parse_uuid(document_id, "document_id")
+            else:
+                doc = DocumentMetadata(
+                    owner_type="delivery_assignment",
+                    owner_id=aid,
+                    storage_bucket="local-pod",
+                    object_key=f"pod/{aid}/{evidence_type.lower()}-{int(datetime.now(UTC).timestamp())}",
+                    original_filename=f"{evidence_type.lower()}.png",
+                    mime_type="image/png",
+                    byte_size=0,
+                    scan_status="SKIPPED",
+                    uploaded_by_user_id=actor.id,
+                )
+                info.context["db"].add(doc)
+                await info.context["db"].flush()
+                doc_uuid = doc.id
             pod = await svc_submit_pod(
                 info.context["db"],
                 actor=actor,
-                assignment_id=_parse_uuid(assignment_id, "assignment_id"),
+                assignment_id=aid,
                 evidence_type=PodEvidenceType(evidence_type),
-                document_id=_parse_uuid(document_id, "document_id"),
+                document_id=doc_uuid,
                 recipient_name=recipient_name,
                 ip_address=_client_ip(info),
             )
@@ -1985,12 +3388,7 @@ class Mutation:
                 disposition_action=disposition_action,
                 ip_address=_client_ip(info),
             )
-            return DeliveryAssignmentType(
-                id=strawberry.ID(str(d.id)),
-                order_id=strawberry.ID(str(d.order_id)),
-                delivery_boy_id=strawberry.ID(str(d.delivery_boy_id)),
-                status=d.status.value,
-            )
+            return await _to_delivery_type(info.context["db"], d)
         except ValueError as exc:
             return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
         except PermissionDeniedError as exc:
@@ -2014,6 +3412,81 @@ class Mutation:
             return AuthErrorType(code="VALIDATION_ERROR", message=str(exc))
         except NotificationError as exc:
             return AuthErrorType(code=exc.code, message=exc.message)
+
+
+def _require_wh_staff(actor) -> None:
+    role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+    if role_val not in {Role.SUPER_ADMIN.value, Role.ADMIN.value, Role.WAREHOUSE.value}:
+        raise GraphQLError("Insufficient permissions", extensions={"code": "FORBIDDEN"})
+
+
+def _require_catalog_read(actor) -> None:
+    role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+    if role_val not in {
+        Role.SUPER_ADMIN.value,
+        Role.ADMIN.value,
+        Role.WAREHOUSE.value,
+        Role.SHOPKEEPER.value,
+    }:
+        raise GraphQLError("Insufficient permissions", extensions={"code": "FORBIDDEN"})
+
+
+def _iso(dt) -> str | None:
+    return dt.isoformat() if dt is not None else None
+
+
+async def _to_delivery_type(db, d: DeliveryAssignment) -> DeliveryAssignmentType:
+    from app.db.models import User as UserModel
+
+    order = (
+        await db.execute(select(Order).where(Order.id == d.order_id))
+    ).scalar_one_or_none()
+    profile = None
+    phone = None
+    if order and order.shopkeeper_profile_id:
+        profile = (
+            await db.execute(
+                select(ShopkeeperProfile).where(ShopkeeperProfile.id == order.shopkeeper_profile_id)
+            )
+        ).scalar_one_or_none()
+        if profile is not None:
+            user = (
+                await db.execute(select(UserModel).where(UserModel.id == profile.user_id))
+            ).scalar_one_or_none()
+            phone = user.phone if user else None
+    pod = (
+        await db.execute(
+            select(ProofOfDelivery).where(
+                ProofOfDelivery.delivery_assignment_id == d.id,
+                ProofOfDelivery.is_validated.is_(True),
+            )
+        )
+    ).scalar_one_or_none()
+    return DeliveryAssignmentType(
+        id=strawberry.ID(str(d.id)),
+        order_id=strawberry.ID(str(d.order_id)),
+        delivery_boy_id=strawberry.ID(str(d.delivery_boy_id)),
+        status=d.status.value if hasattr(d.status, "value") else str(d.status),
+        run_sequence=d.run_sequence,
+        delivery_notes=d.delivery_notes,
+        failure_reason=d.failure_reason,
+        disposition_action=d.disposition_action,
+        assigned_at=_iso(d.assigned_at),
+        picked_up_at=_iso(d.picked_up_at),
+        in_transit_at=_iso(d.in_transit_at),
+        delivered_at=_iso(d.delivered_at),
+        failed_at=_iso(d.failed_at),
+        order_number=order.order_number if order else None,
+        net_amount=order.net_amount if order else None,
+        shopkeeper_profile_id=strawberry.ID(str(order.shopkeeper_profile_id))
+        if order and order.shopkeeper_profile_id
+        else None,
+        shop_name=profile.shop_name if profile else None,
+        shop_address=profile.shop_address if profile else None,
+        shop_phone=phone,
+        area=profile.area if profile else None,
+        has_validated_pod=pod is not None,
+    )
 
 
 def _to_batch_type(b: StockBatch) -> StockBatchType:

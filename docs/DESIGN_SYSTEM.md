@@ -24,6 +24,16 @@ The project baseline uses semantic CSS and design tokens in the frontend. Do not
 - Pagination/filter/search controls.
 - Signature capture and protected upload controls.
 
+## Hybrid dashboard shell
+
+Authenticated `/dashboard/*` routes use a three-slot shell in `frontend/src/components/layout/AppShell.tsx`:
+
+- **Left:** role-filtered, sectioned navigation (`LeftNav`) with desktop collapse and a mobile drawer.
+- **Center:** page title, actions, and workbench content.
+- **Right:** optional Quick Actions rail for `ADMIN`, `SUPER_ADMIN`, and `WAREHOUSE`. Chemist and delivery homes keep the two-column layout.
+
+Row detail and create/edit forms continue to use the overlay `SideDrawer`, not a permanent third column. Below the `lg` breakpoint the rail opens as a bottom sheet; left navigation remains a drawer on mobile.
+
 ## Interaction standards
 
 - Every form field has a visible label.

@@ -49,11 +49,11 @@ Suppliers/stockists are external business actors and are not one of these five i
 1. Install Docker Engine and Docker Compose.
 2. Copy `.env.example` to `.env`.
 3. Replace every development placeholder and generate unique secrets.
-4. Start the local stack:
+4. Start the local stack. On Windows, double-click `start.bat` and choose an option (default is hybrid: Postgres/Redis in Docker, API and frontend in CMD windows). Or run:
    ```bash
    docker compose up --build -d
    ```
-5. Apply database migrations:
+5. Apply database migrations (`start.bat` options 1, 2, 7, 8, 9, 10, 11, 12 and 13 do this automatically):
    ```bash
    docker compose exec backend alembic upgrade head
    ```
@@ -65,6 +65,8 @@ Suppliers/stockists are external business actors and are not one of these five i
    - Web: `http://localhost:3000`
    - API health: `http://localhost:8000/health`
    - GraphQL: `http://localhost:8000/graphql`
+
+Host ports used by Compose: Postgres `15432`, Redis `6379`, API `8000`, web `3000`.
 
 Check [Local Development](docs/runbooks/LOCAL_DEVELOPMENT.md) for prerequisites and troubleshooting. Confirm actual command availability against the current `backend/pyproject.toml` and `frontend/package.json` before running commands after dependency changes.
 
@@ -119,10 +121,6 @@ Do not mark a feature complete until its implementation, automated tests, author
 
 Keep documentation close to the code it describes. Update the relevant docs and `CHANGELOG.md` in the same pull request as a material behavior, schema, permission or operational change. Use an ADR for decisions that affect architecture or business invariants.
 
+## Local demo users
 
-git init
-git remote add origin https://github.com/thekoushikdurgas/medicalapp.git
-git branch -M main
-git add .
-git commit -m "documentationapis deployment v1"
-git push -u origin main
+Seed accounts for local development are created by `python -m app.scripts.seed_demo_data` (see [Local Development](docs/runbooks/LOCAL_DEVELOPMENT.md)). Do not commit real credentials.

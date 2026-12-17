@@ -1,28 +1,54 @@
 # Implementation Status
 
-> **Last Updated:** Phase 14 / Final QA (`docs/FINAL_QA_REPORT.md`).
+> **Last Updated:** AWS staging deploy docs and artifacts (2026-12-17). **Staging AWS artifacts are implemented in-repo; live AWS cut is unverified** until operator credentials and DNS exist.
 
 ---
 
 ## Status Vocabulary
 
 - **Implemented & Unit-Tested:** Code exists and passes isolated unit/service tests (`pytest`).
-- **Implemented (Unverified Runtime):** Code exists, but runtime build/test requires missing local dependencies (`node_modules`, `gradlew`) or live services (PostgreSQL/Redis/S3).
-- **Blocked:** Cannot be finalized for commercial launch until business/compliance sign-off (`docs/DECISION_REGISTER.md`, `docs/COMPLIANCE_CHECKLIST.md`).
+- **Implemented (Unverified Runtime):** Code exists; full Docker/e2e Browser QA may still be environment-dependent.
+- **Blocked:** Needs business/compliance/API readiness (`docs/DECISION_REGISTER.md`).
 
 ---
 
 ## Component Status
 
 | Area | Status | Notes |
-|---|---|---|
-| Backend Core, Auth, RBAC & Middleware | Implemented & Unit-Tested | `security.py`, `permissions.py`, `config.py`, `RequestIDMiddleware`, `SecurityHeadersMiddleware` |
-| Backend Domain Services & FEFO | Implemented & Unit-Tested | `inventory_service.py` (`allocate_fefo`), `order_service.py`, `warehouse_service.py`, `delivery_service.py` |
-| Backend Finance, Ledger & Returns | Implemented & Unit-Tested | `invoice_service.py`, `ledger_service.py`, `returns_service.py`, `gst.py` |
-| Backend Suppliers, Procurement & Reporting | Implemented & Unit-Tested | `supplier_service.py`, `procurement_service.py`, `reporting_service.py` |
-| Backend GraphQL API & Subscriptions | Implemented & Unit-Tested | `schema.py` (queries, mutations, `warehouse_alerts`/`order_events` subscriptions) |
-| Live PostgreSQL / Redis Integration | Implemented (Unverified Runtime) | Offline `alembic upgrade head --sql` verified; live DB concurrency & Redis tests require Docker |
-| Next.js Staff/Chemist/Supplier Web (`frontend/`) | Implemented (Unverified Runtime) | `node_modules` absent in this environment; `lint`/`typecheck`/`build` not run |
-| Chemist Android App (`apps/chemist-android/`) | Implemented (Unverified Runtime) | `TokenStore.kt` & Compose scaffolds present; `gradlew` absent, not built in Android Studio |
-| Infra, Nginx, Prometheus, Backups & CI | Implemented (Unverified Runtime) | `docker-compose.yml`, `pharmacy-fantasy.conf`, `prometheus.yml`, `scripts/db/*`, `ci.yml` |
-| Business Policies & Indian Compliance | Blocked | Pending sign-off in `docs/DECISION_REGISTER.md` & `docs/COMPLIANCE_CHECKLIST.md` |
+| --- | --- | --- |
+| Stitch matrix (173 IDs) | Implemented | `docs/STITCH_SCREEN_MATRIX.md`, `DR-TEC-02` DECIDED full stitch |
+| Backend Core, Auth, RBAC | Implemented & Unit-Tested | Existing + directory list permissions tests |
+| Backend list/read GraphQL | Implemented & Unit-Tested | Prior lists + WH: `categories`, `manufacturers`, `stockMovements`, `deliveryChallans`, `challanReturns`, `invoiceReturns`, `creditNotes`, `advancePayments`, `invoice`, `purchaseOrder`, `stockBatch` |
+| FEFO / orders / invoices / deliveries mutations | Implemented & Unit-Tested | Prior domain services + `updateProduct`; invoices list kwargs fixed |
+| Next.js App Router screens | Implemented (Browser QA waves) | Shared 29 / SA 27 / OA 25 / WH 40 / **DB 21** Playwright results under `docs/*_BROWSER_RESULTS.json` |
+| Shared UI kit | Implemented | EmptyState, ErrorPanel, LoadingSkeleton, DataTable, SideDrawer, StatusBadge, SignaturePad, StatCard, BillImportPanel, PasswordStrength |
+| Hybrid dashboard shell | Implemented | Left nav + center workbench + optional staff Quick Actions rail; SideDrawer remains for row detail. Browser QA: ops admin, warehouse, chemist, delivery; mobile 375px |
+| DEMO-overlap screens (13) | Implemented (Unverified Runtime) | Landing/auth/dashboard/products/inventory/orders/deliveries POD/invoices/retailers/users/reports hub — live GraphQL only; no client DEMO_* fallbacks |
+| Bill import | Implemented & Unit-Tested | `bill_documents` + `/api/bills/upload` + `confirmBillImport` → goods receipt; `tests/test_bill_import.py` |
+| Advances / staff reset | Implemented (Unverified Runtime) | `recordAdvancePayment`, `triggerUserPasswordReset` GraphQL mutations |
+| Supplier portal | Implemented (Unverified Runtime) | `/supplier`, `/supplier/offers` |
+| Phase 9–10 advanced | Blocked UI | Honest EmptyState (`BLOCKED`) for scanner/fleet/backups/integrations — deferred outside DEMO-overlap pass |
+| Chemist Android App | Implemented (Unverified Runtime) | Unchanged this wave |
+| Infra / Docker | Implemented (Unverified Runtime) | Compose present; Windows `start.bat` rewrites local host URLs (`15432`/`6379`/GraphQL `:8000`); seed script `backend/app/scripts/seed_demo_data.py` |
+| AWS staging (EC2 + Amplify) | Implemented (Unverified Runtime) | `docker-compose.staging.yml`, staging Nginx, Amplify build spec, `.env.staging.example`, SHA-based deploy script + `deploy-staging-backend` workflow, runbook `docs/runbooks/STAGING_AWS.md`; **live AWS cut unverified** until operator credentials/DNS |
+
+---
+
+## Local verification commands
+
+```bash
+# Backend
+cd backend
+python -B -m pytest -p no:cacheprovider tests/test_directory_service_permissions.py -q
+python -c "from app.graphql.schema import schema; print('ok')"
+
+# Seed (requires live DATABASE_URL)
+python -m app.scripts.seed_demo_data
+
+# Frontend
+cd frontend
+npm install
+npm run dev
+```
+
+Open `/screens` for stitch gallery and role dashboards after login with seeded users.

@@ -2,6 +2,8 @@
 
 > **Scope:** Production deployment procedure for the modular monolith (`backend/`, `frontend/`, PostgreSQL, Redis, Nginx).
 > **Prerequisites:** All `P0` items in `docs/DECISION_REGISTER.md` and `docs/COMPLIANCE_CHECKLIST.md` signed off.
+>
+> **Staging (separate topology):** AWS staging uses **Amplify** for the Next.js UI and **EC2 + Docker** for Postgres, Redis, API, and Nginx — not this all-in-one production procedure. See [AWS staging runbook](runbooks/STAGING_AWS.md). Production cutover remains **gated** on compliance, secrets, and sign-off; staging does not replace production readiness.
 
 ---
 

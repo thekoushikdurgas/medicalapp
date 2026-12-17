@@ -146,6 +146,7 @@ async def login_user(
             expires_at=now + timedelta(days=settings.refresh_token_expire_days),
         )
         db.add(session)
+        await db.flush()
         if refresh_token_cls is not None:
             db.add(
                 refresh_token_cls(
@@ -350,6 +351,152 @@ async def reset_password(
     )
     await db.commit()
     return True
+
+
+async def change_password(
+    db: AsyncSession,
+    *,
+    actor: User,
+    current_password: str,
+    new_password: str,
+    ip_address: str | None = None,
+) -> bool:
+    """Authenticated password change; revokes other active sessions after success."""
+    if actor is None or not actor.is_active:
+        raise AuthError("UNAUTHENTICATED", "Authentication required")
+    if not await verify_password_async(current_password, actor.password_hash):
+        raise AuthError("INVALID_CREDENTIALS", "Current password is incorrect")
+    try:
+        pw_hash = await hash_password_async(new_password)
+    except ValueError as exc:
+        raise AuthError("WEAK_PASSWORD", str(exc)) from exc
+    if current_password == new_password:
+        raise AuthError("SAME_PASSWORD", "New password must differ from the current password")
+
+    actor.password_hash = pw_hash
+    actor.password_changed_at = datetime.now(UTC)
+    user_session_cls = getattr(models, "UserSession", None)
+    if user_session_cls is not None:
+        now = datetime.now(UTC)
+        await db.execute(
+            update(user_session_cls)
+            .where(user_session_cls.user_id == actor.id, user_session_cls.revoked_at.is_(None))
+            .values(revoked_at=now)
+        )
+    role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+    await record_audit_event(
+        db,
+        action="auth.password_changed",
+        actor_id=actor.id,
+        actor_role=role_val,
+        entity_id=str(actor.id),
+        ip_address=ip_address,
+    )
+    await db.commit()
+    return True
+
+
+async def update_my_profile(
+    db: AsyncSession,
+    *,
+    actor: User,
+    full_name: str,
+    ip_address: str | None = None,
+) -> User:
+    if actor is None or not actor.is_active:
+        raise AuthError("UNAUTHENTICATED", "Authentication required")
+    cleaned = (full_name or "").strip()
+    if len(cleaned) < 2:
+        raise AuthError("INVALID_NAME", "Full name must be at least 2 characters")
+    before = {"full_name": actor.full_name}
+    actor.full_name = cleaned
+    role_val = actor.role.value if hasattr(actor.role, "value") else str(actor.role)
+    await record_audit_event(
+        db,
+        action="auth.profile_updated",
+        actor_id=actor.id,
+        actor_role=role_val,
+        entity_id=str(actor.id),
+        metadata={"before": before, "after": {"full_name": cleaned}},
+        ip_address=ip_address,
+    )
+    await db.commit()
+    await db.refresh(actor)
+    return actor
+
+
+async def verify_contact_otp(
+    db: AsyncSession,
+    *,
+    phone: str,
+    code: str,
+    ip_address: str | None = None,
+) -> dict:
+    """Validate a seeded/issued contact OTP and return registration status."""
+    cleaned_phone = (phone or "").strip()
+    cleaned_code = (code or "").strip()
+    if not cleaned_phone or not cleaned_code:
+        raise AuthError("BAD_USER_INPUT", "Phone and verification code are required")
+
+    user = (
+        await db.execute(select(User).where(User.phone == cleaned_phone, User.deleted_at.is_(None)))
+    ).scalar_one_or_none()
+    if user is None:
+        raise AuthError("NOT_FOUND", "No registration found for that phone number")
+
+    audit_cls = getattr(models, "AuditEvent", None)
+    if audit_cls is None:
+        raise AuthError("OTP_UNAVAILABLE", "OTP verification is unavailable")
+
+    events = (
+        await db.execute(
+            select(audit_cls)
+            .where(
+                audit_cls.action == "auth.contact_otp_issued",
+                audit_cls.actor_id == user.id,
+            )
+            .order_by(audit_cls.occurred_at.desc())
+            .limit(5)
+        )
+    ).scalars().all()
+    matched = None
+    for event in events:
+        state = event.after_state or {}
+        if str(state.get("code", "")) == cleaned_code:
+            matched = event
+            break
+    if matched is None:
+        raise AuthError("INVALID_OTP", "Verification code is invalid or expired")
+
+    role_val = user.role.value if hasattr(user.role, "value") else str(user.role)
+    await record_audit_event(
+        db,
+        action="auth.contact_otp_verified",
+        actor_id=user.id,
+        actor_role=role_val,
+        entity_id=str(user.id),
+        metadata={"phone": cleaned_phone},
+        ip_address=ip_address,
+    )
+
+    status = "ACTIVE"
+    profile = (
+        await db.execute(
+            select(ShopkeeperProfile).where(
+                ShopkeeperProfile.user_id == user.id,
+                ShopkeeperProfile.deleted_at.is_(None),
+            )
+        )
+    ).scalar_one_or_none()
+    if profile is not None:
+        status = profile.verification_status.value if hasattr(profile.verification_status, "value") else str(profile.verification_status)
+
+    await db.commit()
+    return {
+        "message": "Contact verified",
+        "status": status,
+        "userId": str(user.id),
+    }
 
 
 async def register_shopkeeper_account(

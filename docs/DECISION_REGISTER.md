@@ -48,7 +48,7 @@
 | `DR-CMP-04` | Legal & Compliance | Supplier verification & periodic re-verification policy | `P1` | Phase 2, 10 | `OPEN` | `SUPER_ADMIN` + Compliance Lead |
 | `DR-CMP-05` | Legal & Compliance | Chemist & courier self-registration vs. admin-invited onboarding | `P0` | Phase 1 | `OPEN` | `SUPER_ADMIN` + Security Lead |
 | `DR-TEC-01` | Technical, Security & Ops | Frontend CSS baseline (Semantic CSS vs. Stitch Tailwind) & tokens | `P0` | Phase 7 | `ADR_REQUIRED` | Tech Lead + `SUPER_ADMIN` |
-| `DR-TEC-02` | Technical, Security & Ops | V1 web screen scope (`13` vs `116` vs `173`) & Supplier Portal UI | `P0` | Phase 2, 7 | `OPEN` | Product Owner + Tech Lead |
+| `DR-TEC-02` | Technical, Security & Ops | V1 web screen scope (`13` vs `116` vs `173`) & Supplier Portal UI | `P0` | Phase 2, 7 | `DECIDED` (full 173 stitch) | Product Owner + Tech Lead |
 | `DR-TEC-03` | Technical, Security & Ops | Chemist Android app V1 launch scope vs. deferred status | `P1` | Phase 8 | `ADR_REQUIRED` | Product Owner + Tech Lead |
 | `DR-TEC-04` | Technical, Security & Ops | Auth transport, token TTL, refresh rotation & revocation | `P0` | Phase 1, 7, 8 | `OPEN` | Security Lead + Tech Lead |
 | `DR-TEC-05` | Technical, Security & Ops | Admin MFA, lockout policy & demo quick-login removal | `P0` | Phase 1, 7, 10 | `OPEN` | Security Lead + `SUPER_ADMIN` |
@@ -298,11 +298,10 @@
 - **Authorized Approver:** Tech Lead + `SUPER_ADMIN` (via ADR in `docs/adr/`).
 
 #### `DR-TEC-02` — V1 Web Screen Scope (`13` vs `116` vs `173`) & Missing External Supplier Portal UI
+- **Status:** `DECIDED` (2026-12-16) — **full stitch delivery**: all **173** logical screen IDs → App Router routes + drawers; see `docs/STITCH_SCREEN_MATRIX.md`.
 - **Priority / Phases Blocked:** `P0` · Phase 2 (Supplier Portal), Phase 7 (Next.js Frontend)
 - **Question:** Which route set defines V1 web delivery—`docs/reference/pages.md` (`13` routes), the `20` broken 0-byte `(workspace)/(auth)/(public)` scaffold dirs in `frontend/src/app/`, or `docs/pages_stich/pharmacy_fantasy_complete_pages_specification_pages.md` (`116` routes / `24` drawers)—and what routes/UI compose the external `SUPPLIER` Portal?
-- **Source & Conflicting Docs:** `docs/reference/pages.md` (13 routes; `frontend.md` calls it 16; `ui_ux_audit.md` counts 14), `frontend/src/app/` (9 stub pages + 20 0-byte files inside literal-quoted dirs `'(auth)'`, `'(public)'`, `'(workspace)'`, `'[deliveryId]'`, `'[invoiceId]'`, `'[orderId]'`), `docs/pages_stich/pharmacy_fantasy_complete_pages_specification_pages.md` (116 routes), `docs/pages_stich/qa_01_complete_screen_coverage_checklist/code.html` (173 logical screens). **Neither** `pages.md` **nor** `pages_stich/` defines external `SUPPLIER` Portal screens (`PRODUCT_REQUIREMENTS.md` §4, `SUPPLIER_PORTAL_GUIDE.md`, `IMPLEMENTATION_STATUS.md`).
-- **Business & Architectural Impact:** Prevents wasted effort building 116+ routes before V1 core order-to-cash works, while ensuring the required Supplier Portal is not omitted.
-- **Safe Configurable V1 Default:** Remove broken literal-quoted directories; implement core V1 Phase 1–7 operational routes (Auth, Role Dashboards, Catalogue, Inventory/Batches/Inward/FEFO/Expiry, Orders, Deliveries/POD, Invoices/Challans/Returns/Advances/Ledger, Shopkeepers/KYC, Users/RBAC, Audit/Reports) plus a dedicated scoped Supplier Portal slice (`/supplier/*` or `/dashboard/supplier/*`), deferring Phase 9–10 compliance/multi-branch routes (`#52–#53`, `#103`, `#111–#116`) unless prioritized.
+- **Decision:** Implement the full `pages_stich` logical inventory (**173 IDs**, **116 routes**, **24 drawers**). Keep `mobile_*` / `dark_mode_*` / `direction_*` as responsive/theme references, not separate product routes. Add an explicit external Supplier Portal (`/supplier/*`) from product docs because stitch omits it. Phase 9–10 advanced screens may render honest `BLOCKED` EmptyStates until compliance/API readiness.
 - **Authorized Approver:** Product Owner (`SUPER_ADMIN`) + Tech Lead.
 
 #### `DR-TEC-03` — Chemist Native Android App V1 Launch Scope

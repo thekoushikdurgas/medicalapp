@@ -1,185 +1,101 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import { useQuery } from "@apollo/client";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { AppShell } from "@/components/layout/AppShell";
-import { EXPIRY_ALERTS_QUERY, LOW_STOCK_ALERTS_QUERY } from "@/lib/graphql-queries";
+import { BillImportPanel } from "@/components/BillImportPanel";
+import { DataTable } from "@/components/ui/DataTable";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorPanel } from "@/components/ui/ErrorPanel";
+import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { STOCK_BATCHES_QUERY } from "@/lib/graphql-queries";
 
-interface ExpiryBatchRow {
-  id: string;
-  productId: string;
-  batchNumber: string;
-  expiryDate: string;
-  quantityAvailable: number;
-  quantityReserved: number;
-  isQuarantined: boolean;
-  isRecalled: boolean;
-  isDamaged: boolean;
-}
-
-interface LowStockRow {
-  id: string;
-  productId: string;
-  batchNumber: string;
-  expiryDate: string;
-  quantityAvailable: number;
-  quantityReserved: number;
+function expiryTone(expiryDate: string): { label: string; tone: "danger" | "warning" | "info" | "success" } {
+  const days = Math.ceil((new Date(expiryDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  if (days < 30) return { label: `Critical (${days}d)`, tone: "danger" };
+  if (days < 60) return { label: `Warning (${days}d)`, tone: "warning" };
+  if (days < 90) return { label: `Advisory (${days}d)`, tone: "info" };
+  return { label: "Healthy", tone: "success" };
 }
 
 export default function InventoryPage() {
-  const [daysAhead, setDaysAhead] = useState(90);
-  const [threshold, setThreshold] = useState(20);
-
-  const expiryQuery = useQuery<{ expiryAlerts: ExpiryBatchRow[] }>(EXPIRY_ALERTS_QUERY, {
-    variables: { daysAhead },
-    fetchPolicy: "network-only",
+  const { data, loading, error, refetch } = useQuery(STOCK_BATCHES_QUERY, {
+    variables: { includeUnallocatable: true, limit: 100 },
+    fetchPolicy: "cache-and-network",
   });
-
-  const lowStockQuery = useQuery<{ lowStockAlerts: LowStockRow[] }>(LOW_STOCK_ALERTS_QUERY, {
-    variables: { threshold },
-    fetchPolicy: "network-only",
-  });
-
-  const expiryBatches = expiryQuery.data?.expiryAlerts ?? [];
-  const lowStockBatches = lowStockQuery.data?.lowStockAlerts ?? [];
+  const rows = data?.stockBatches ?? [];
 
   return (
-    <AuthGuard allowedRoles={["SUPER_ADMIN", "ADMIN", "WAREHOUSE"]}>
+    <AuthGuard>
       {(user) => (
         <AppShell
           user={user}
-          title="Warehouse Inventory & FEFO Alerts"
-          subtitle="Batch-level expiry monitoring, quarantine flags, and low-stock thresholds."
-        >
-          <section className="panel" style={{ marginBottom: "1rem" }}>
-            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "flex-end" }}>
-              <label className="field" style={{ flex: "0 1 180px" }}>
-                <span>Expiry Window (days)</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={365}
-                  value={daysAhead}
-                  onChange={(e) => setDaysAhead(Number(e.target.value) || 90)}
-                />
-              </label>
-              <label className="field" style={{ flex: "0 1 180px" }}>
-                <span>Low-Stock Threshold</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={1000}
-                  value={threshold}
-                  onChange={(e) => setThreshold(Number(e.target.value) || 20)}
-                />
-              </label>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => {
-                  expiryQuery.refetch();
-                  lowStockQuery.refetch();
-                }}
-              >
-                Refresh
-              </button>
+          title="Inventory overview"
+          subtitle="Batch-level stock from live GraphQL — FEFO health badges."
+          rightRail="inventory"
+          actions={
+            <div className="flex gap-space-2">
+              <Link href="/dashboard/inventory/inward" className="h-10 px-space-3 inline-flex items-center rounded border border-light-border-strong no-underline hover:no-underline font-label text-label-md">
+                Inward
+              </Link>
+              <Link href="/dashboard/inventory/adjustments" className="h-10 px-space-3 inline-flex items-center rounded border border-light-border-strong no-underline hover:no-underline font-label text-label-md">
+                Adjustments
+              </Link>
             </div>
-          </section>
+          }
+        >
+          {["SUPER_ADMIN", "ADMIN", "WAREHOUSE"].includes(String(user.role)) ? <BillImportPanel /> : null}
 
-          <section className="panel" style={{ marginBottom: "1rem" }}>
-            <h2 style={{ marginTop: 0 }}>Expiry Alerts ({daysAhead} days)</h2>
-            {expiryQuery.loading ? (
-              <p className="muted" aria-busy="true">Loading expiry alerts...</p>
-            ) : expiryQuery.error ? (
-              <div>
-                <p className="alert alert-error">{expiryQuery.error.message}</p>
-                <button type="button" className="btn btn-primary" onClick={() => expiryQuery.refetch()}>
-                  Retry
-                </button>
+          {loading ? <LoadingSkeleton /> : null}
+          {error ? <ErrorPanel message={error.message} onRetry={() => refetch()} /> : null}
+          {!loading && !error && !rows.length ? (
+            <EmptyState title="No stock batches" description="Accepted goods receipts create sellable batches." />
+          ) : null}
+          {!loading && !error && rows.length ? (
+            <section aria-label="Batch inventory" className="space-y-space-3">
+              <div className="flex items-center justify-between gap-space-3">
+                <h2 className="font-headline text-headline-sm">Batches</h2>
+                <p className="font-caption text-caption text-light-on-surface-muted tabular-nums">
+                  {rows.length} shown
+                </p>
               </div>
-            ) : expiryBatches.length === 0 ? (
-              <p className="muted">No batches expiring within {daysAhead} days.</p>
-            ) : (
-              <div className="table-scroll-container">
-                <table className="table-header-sticky">
-                  <thead>
-                    <tr>
-                      <th scope="col">Batch</th>
-                      <th scope="col">Product ID</th>
-                      <th scope="col">Expiry</th>
-                      <th scope="col">Available</th>
-                      <th scope="col">Reserved</th>
-                      <th scope="col">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {expiryBatches.map((b) => (
-                      <tr key={b.id}>
-                        <td><strong>{b.batchNumber}</strong></td>
-                        <td className="tabular-nums">{b.productId}</td>
-                        <td className="tabular-nums">{b.expiryDate}</td>
-                        <td className="tabular-nums">{b.quantityAvailable}</td>
-                        <td className="tabular-nums">{b.quantityReserved}</td>
-                        <td>
-                          {b.isRecalled ? (
-                            <span className="badge badge-error">RECALLED</span>
-                          ) : b.isQuarantined ? (
-                            <span className="badge badge-warning">QUARANTINED</span>
-                          ) : b.isDamaged ? (
-                            <span className="badge badge-error">DAMAGED</span>
-                          ) : (
-                            <span className="badge badge-info">ACTIVE</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-
-          <section className="panel">
-            <h2 style={{ marginTop: 0 }}>Low-Stock Batches (&le; {threshold})</h2>
-            {lowStockQuery.loading ? (
-              <p className="muted" aria-busy="true">Loading low-stock alerts...</p>
-            ) : lowStockQuery.error ? (
-              <div>
-                <p className="alert alert-error">{lowStockQuery.error.message}</p>
-                <button type="button" className="btn btn-primary" onClick={() => lowStockQuery.refetch()}>
-                  Retry
-                </button>
-              </div>
-            ) : lowStockBatches.length === 0 ? (
-              <p className="muted">No batches below threshold {threshold}.</p>
-            ) : (
-              <div className="table-scroll-container">
-                <table className="table-header-sticky">
-                  <thead>
-                    <tr>
-                      <th scope="col">Batch</th>
-                      <th scope="col">Product ID</th>
-                      <th scope="col">Expiry</th>
-                      <th scope="col">Available</th>
-                      <th scope="col">Reserved</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {lowStockBatches.map((b) => (
-                      <tr key={b.id}>
-                        <td><strong>{b.batchNumber}</strong></td>
-                        <td className="tabular-nums">{b.productId}</td>
-                        <td className="tabular-nums">{b.expiryDate}</td>
-                        <td className="tabular-nums">{b.quantityAvailable}</td>
-                        <td className="tabular-nums">{b.quantityReserved}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
+            <DataTable
+              columns={[
+                { key: "batch", label: "Batch" },
+                { key: "product", label: "Product ID" },
+                { key: "expiry", label: "Expiry" },
+                { key: "health", label: "Expiry health" },
+                { key: "available", label: "Available", align: "right" },
+                { key: "reserved", label: "Reserved", align: "right" },
+                { key: "quality", label: "Quality" },
+              ]}
+              rows={rows.map(
+                (b: {
+                  id: string;
+                  batchNumber: string;
+                  productId: string;
+                  expiryDate: string;
+                  quantityAvailable: number;
+                  quantityReserved: number;
+                  qualityStatus: string;
+                }) => {
+                  const health = expiryTone(b.expiryDate);
+                  return {
+                    batch: b.batchNumber,
+                    product: b.productId.slice(0, 8),
+                    expiry: b.expiryDate,
+                    health: <StatusBadge label={health.label} tone={health.tone} />,
+                    available: b.quantityAvailable,
+                    reserved: b.quantityReserved,
+                    quality: b.qualityStatus,
+                  };
+                },
+              )}
+            />
+            </section>
+          ) : null}
         </AppShell>
       )}
     </AuthGuard>

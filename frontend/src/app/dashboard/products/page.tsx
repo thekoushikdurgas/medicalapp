@@ -1,157 +1,211 @@
 "use client";
 
-import { useState } from "react";
-import { useQuery } from "@apollo/client";
+import { FormEvent, useState } from "react";
+import Link from "next/link";
+import { useMutation, useQuery } from "@apollo/client";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { AppShell } from "@/components/layout/AppShell";
-import { PRODUCTS_QUERY } from "@/lib/graphql-queries";
+import { DataTable } from "@/components/ui/DataTable";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorPanel } from "@/components/ui/ErrorPanel";
+import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
+import { SideDrawer } from "@/components/ui/SideDrawer";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { CREATE_PRODUCT_MUTATION, PRODUCTS_QUERY } from "@/lib/graphql-queries";
 
-interface ProductRow {
+type ProductRow = {
   id: string;
   name: string;
-  composition: string | null;
-  manufacturer: string | null;
+  composition?: string;
+  manufacturer?: string;
   packSize: string;
-  hsnCode: string | null;
-  category: string | null;
-  mrp: string | null;
+  hsnCode?: string;
+  mrp?: string;
   availability: string;
-}
+};
 
 export default function ProductsPage() {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
-  const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState<ProductRow | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [packSize, setPackSize] = useState("10S");
+  const [hsnCode, setHsnCode] = useState("");
+  const [defaultMrp, setDefaultMrp] = useState("");
+  const [formMsg, setFormMsg] = useState<string | null>(null);
 
-  const { data, loading, error, refetch } = useQuery<{ products: ProductRow[] }>(
-    PRODUCTS_QUERY,
-    {
+  const { data, loading, error, refetch } = useQuery(PRODUCTS_QUERY, {
+    variables: { search: search.trim() || null, page: 1, perPage: 50 },
+    fetchPolicy: "cache-and-network",
+  });
+  const [createProduct, createState] = useMutation(CREATE_PRODUCT_MUTATION);
+  const rows: ProductRow[] = data?.products ?? [];
+  const canManage = (role: string) => ["SUPER_ADMIN", "ADMIN", "WAREHOUSE"].includes(role);
+
+  async function onCreate(e: FormEvent) {
+    e.preventDefault();
+    setFormMsg(null);
+    const res = await createProduct({
       variables: {
-        search: search.trim() || null,
-        category: category.trim() || null,
-        page,
-        perPage: 20,
+        name: name.trim(),
+        packSize: packSize.trim(),
+        hsnCode: hsnCode.trim() || null,
+        defaultMrp: defaultMrp ? defaultMrp : null,
       },
-      fetchPolicy: "network-only",
+    });
+    const payload = res.data?.createProduct;
+    if (payload?.code) {
+      setFormMsg(payload.message);
+      return;
     }
-  );
-
-  const products = data?.products ?? [];
+    setAddOpen(false);
+    setName("");
+    setPackSize("10S");
+    setHsnCode("");
+    setDefaultMrp("");
+    refetch();
+  }
 
   return (
-    <AuthGuard allowedRoles={["SUPER_ADMIN", "ADMIN", "WAREHOUSE", "SHOPKEEPER"]}>
+    <AuthGuard>
       {(user) => (
         <AppShell
           user={user}
-          title="Product Catalogue"
-          subtitle="Approved SKU master with customer-safe availability indicators."
-        >
-          <section className="panel" style={{ marginBottom: "1rem" }}>
-            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}>
-              <label className="field" style={{ flex: "1 1 240px" }}>
-                <span>Search SKU / Composition / Manufacturer</span>
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="e.g. Azithromycin, Paracetamol..."
-                />
-              </label>
-              <label className="field" style={{ flex: "0 1 200px" }}>
-                <span>Category</span>
-                <input
-                  type="text"
-                  value={category}
-                  onChange={(e) => {
-                    setCategory(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Optional category"
-                />
-              </label>
-              <button type="button" className="btn btn-secondary" onClick={() => refetch()}>
-                Refresh
-              </button>
+          title="Product catalogue"
+          subtitle="Medicine SKUs from the live catalogue API."
+          rightRail={canManage(String(user.role)) ? "products" : false}
+          actions={
+            <div className="flex gap-space-2">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Filter by brand, salt, or manufacturer..."
+                aria-label="Search products"
+                className="h-10 px-space-3 rounded border border-light-border-strong bg-light-surface-card text-body-md focus:border-brand-emerald focus:outline-none"
+              />
+              {canManage(String(user.role)) ? (
+                <button
+                  type="button"
+                  onClick={() => setAddOpen(true)}
+                  className="h-10 px-space-4 inline-flex items-center rounded bg-light-primary text-light-on-primary font-label text-label-md"
+                >
+                  Add product SKU
+                </button>
+              ) : null}
             </div>
-          </section>
+          }
+        >
+          {loading ? <LoadingSkeleton /> : null}
+          {error ? <ErrorPanel message={error.message} onRetry={() => refetch()} /> : null}
+          {!loading && !error && !rows.length ? (
+            <EmptyState
+              title="No products"
+              description="Catalogue is empty. Warehouse staff can create SKUs."
+              actionLabel="Add product"
+              actionHref="/dashboard/products/create"
+            />
+          ) : null}
+          {!loading && !error && rows.length ? (
+            <section aria-label="Product catalogue" className="space-y-space-3">
+              <div className="flex items-center justify-between gap-space-3">
+                <h2 className="font-headline text-headline-sm">SKUs</h2>
+                <p className="font-caption text-caption text-light-on-surface-muted tabular-nums">
+                  {rows.length} shown
+                </p>
+              </div>
+            <DataTable
+              columns={[
+                { key: "name", label: "Product" },
+                { key: "manufacturer", label: "Manufacturer" },
+                { key: "pack", label: "Pack" },
+                { key: "mrp", label: "MRP", align: "right" },
+                { key: "availability", label: "Availability" },
+                { key: "actions", label: "" },
+              ]}
+              rows={rows.map((p) => ({
+                name: (
+                  <Link href={`/dashboard/products/${p.id}`} className="text-light-primary">
+                    {p.name}
+                    <span className="block font-caption text-caption text-light-on-surface-muted">
+                      {p.composition || ""}
+                    </span>
+                  </Link>
+                ),
+                manufacturer: p.manufacturer || "—",
+                pack: p.packSize,
+                mrp: p.mrp != null ? `₹${Number(p.mrp).toLocaleString("en-IN")}` : "—",
+                availability: (
+                  <StatusBadge
+                    label={p.availability}
+                    tone={p.availability === "IN_STOCK" ? "success" : "danger"}
+                  />
+                ),
+                actions: (
+                  <button
+                    type="button"
+                    className="font-label text-label-md text-light-primary"
+                    onClick={() => setSelected(p)}
+                  >
+                    Inspect
+                  </button>
+                ),
+              }))}
+            />
+            </section>
+          ) : null}
 
-          {loading ? (
-            <section className="panel" aria-busy="true">
-              <p className="muted">Loading product catalogue...</p>
-            </section>
-          ) : error ? (
-            <section className="panel">
-              <p className="alert alert-error">{error.message}</p>
-              <button type="button" className="btn btn-primary" onClick={() => refetch()}>
-                Retry
+          <SideDrawer open={!!selected} onClose={() => setSelected(null)} title={selected?.name || "Product"}>
+            {selected ? (
+              <div className="space-y-space-3 font-body text-body-md">
+                <p>
+                  <strong>Pack:</strong> {selected.packSize}
+                </p>
+                <p>
+                  <strong>HSN:</strong> {selected.hsnCode || "—"}
+                </p>
+                <p>
+                  <strong>Manufacturer:</strong> {selected.manufacturer || "—"}
+                </p>
+                <p>
+                  <strong>MRP:</strong>{" "}
+                  {selected.mrp != null ? `₹${Number(selected.mrp).toLocaleString("en-IN")}` : "—"}
+                </p>
+                <p>
+                  <strong>Availability:</strong> {selected.availability}
+                </p>
+                <Link href={`/dashboard/products/${selected.id}`} className="text-light-primary">
+                  Open full detail
+                </Link>
+              </div>
+            ) : null}
+          </SideDrawer>
+
+          <SideDrawer open={addOpen} onClose={() => setAddOpen(false)} title="Add product SKU">
+            <form onSubmit={onCreate} className="space-y-space-3">
+              <label className="block space-y-space-1 font-label text-label-md">
+                Brand name
+                <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full h-10 px-space-3 rounded border border-light-border-strong" />
+              </label>
+              <label className="block space-y-space-1 font-label text-label-md">
+                Pack form
+                <input required value={packSize} onChange={(e) => setPackSize(e.target.value)} placeholder="10S / 15S / 60ML" className="w-full h-10 px-space-3 rounded border border-light-border-strong" />
+              </label>
+              <label className="block space-y-space-1 font-label text-label-md">
+                HSN
+                <input value={hsnCode} onChange={(e) => setHsnCode(e.target.value)} className="w-full h-10 px-space-3 rounded border border-light-border-strong" />
+              </label>
+              <label className="block space-y-space-1 font-label text-label-md">
+                Default MRP
+                <input type="number" step="0.01" value={defaultMrp} onChange={(e) => setDefaultMrp(e.target.value)} className="w-full h-10 px-space-3 rounded border border-light-border-strong" />
+              </label>
+              {formMsg ? <p className="text-danger">{formMsg}</p> : null}
+              {createState.error ? <ErrorPanel message={createState.error.message} /> : null}
+              <button type="submit" disabled={createState.loading} className="h-10 px-space-4 rounded bg-light-primary text-light-on-primary">
+                {createState.loading ? "Saving…" : "Create SKU"}
               </button>
-            </section>
-          ) : products.length === 0 ? (
-            <section className="panel">
-              <p className="muted">No matching products found.</p>
-            </section>
-          ) : (
-            <section className="panel">
-              <div className="table-scroll-container">
-                <table className="table-header-sticky">
-                  <thead>
-                    <tr>
-                      <th scope="col">Product</th>
-                      <th scope="col">Composition</th>
-                      <th scope="col">Manufacturer</th>
-                      <th scope="col">Pack</th>
-                      <th scope="col">HSN</th>
-                      <th scope="col">MRP</th>
-                      <th scope="col">Availability</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {products.map((p) => (
-                      <tr key={p.id}>
-                        <td><strong>{p.name}</strong></td>
-                        <td>{p.composition ?? "—"}</td>
-                        <td>{p.manufacturer ?? "—"}</td>
-                        <td>{p.packSize}</td>
-                        <td className="tabular-nums">{p.hsnCode ?? "—"}</td>
-                        <td className="tabular-nums">{p.mrp ? `₹${p.mrp}` : "—"}</td>
-                        <td>
-                          <span
-                            className={`badge ${
-                              p.availability === "IN_STOCK" ? "badge-success" : "badge-warning"
-                            }`}
-                          >
-                            {p.availability}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div style={{ display: "flex", gap: "0.75rem", marginTop: "1rem", alignItems: "center" }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  disabled={page <= 1}
-                  onClick={() => setPage((prev) => Math.max(1, prev - 1))}
-                >
-                  Previous
-                </button>
-                <span className="muted tabular-nums">Page {page}</span>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  disabled={products.length < 20}
-                  onClick={() => setPage((prev) => prev + 1)}
-                >
-                  Next
-                </button>
-              </div>
-            </section>
-          )}
+            </form>
+          </SideDrawer>
         </AppShell>
       )}
     </AuthGuard>
