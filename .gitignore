@@ -23,3 +23,13 @@ pgdata/
 redisdata/
 uploads/
 .DS_Store
+# Local reference dump, QA artifacts, and probe scripts
+docs/1/
+docs/*_BROWSER_RESULTS.json
+error.txt
+backend/scripts/
+scripts/probe_gql.py
+scripts/*browser_check.mjs
+scripts/wh_recheck_11.mjs
+scripts/generate_*.py
+scripts/package.json
