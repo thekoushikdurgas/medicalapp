@@ -14,7 +14,9 @@ dependencies = [
   "alembic>=1.14,<2.0", "pydantic-settings>=2.6,<3.0",
   "PyJWT>=2.10,<3.0",
   "redis>=5.2,<6.0", "structlog>=24.4,<26.0",
-  "email-validator>=2.2,<3.0"
+  "email-validator>=2.2,<3.0",
+  "python-multipart>=0.0.18",
+  "pypdf>=5.1,<6.0"
 ]
 
 [project.optional-dependencies]
@@ -25,6 +27,7 @@ include = ["app*"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["."]
 

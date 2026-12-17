@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import os
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
 from sqlalchemy import select
@@ -17,6 +17,7 @@ from app.db.models import (
     ChallanReturn,
     ChallanStatus,
     CreditNote,
+    CustomerLedgerEntry,
     DeliveryAssignment,
     DeliveryChallan,
     DeliveryStatus,
@@ -26,6 +27,7 @@ from app.db.models import (
     Invoice,
     InvoiceReturn,
     InvoiceStatus,
+    LedgerDirection,
     Manufacturer,
     Notification,
     Order,
@@ -34,8 +36,6 @@ from app.db.models import (
     Payment,
     PaymentMethod,
     PaymentStatus,
-    CustomerLedgerEntry,
-    LedgerDirection,
     PodEvidenceType,
     Product,
     ProofOfDelivery,
@@ -59,7 +59,6 @@ from app.db.models import (
 from app.db.session import AsyncSessionLocal
 
 PASSWORD = os.environ.get("SEED_PASSWORD", "ChangeMe-Local-Only-12")
-UTC = timezone.utc
 
 
 async def upsert_user(db, *, email: str, phone: str, full_name: str, role: UserRole) -> User:

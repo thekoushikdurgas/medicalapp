@@ -1,6 +1,5 @@
 """Bill parser + import service smoke tests."""
 
-from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch

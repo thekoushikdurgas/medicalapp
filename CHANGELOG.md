@@ -21,6 +21,7 @@ The project is in an initial scaffold/documentation phase. This file will follow
 
 - Documented AWS staging (EC2 + Amplify) separately from production deployment; live AWS staging cut remains unverified until operator credentials and DNS exist.
 - Staging backend CD now waits for both backend and frontend CI checks before SSH deploy.
+- CI lint, report tests, GitHub Action runtimes, and Next.js 14.2 patch level were updated so push workflows can pass.
 - Clarified that chemist approval is required before order placement.
 - Clarified that supplier offers do not constitute sellable inventory.
 

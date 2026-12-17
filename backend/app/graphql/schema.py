@@ -65,6 +65,10 @@ from app.services.auth_service import (
 from app.services.auth_service import (
     verify_contact_otp as svc_verify_contact_otp,
 )
+from app.services.bill_import_service import BillImportError
+from app.services.bill_import_service import (
+    confirm_bill_import as svc_confirm_bill_import,
+)
 from app.services.catalog_service import (
     CatalogError,
 )
@@ -82,54 +86,6 @@ from app.services.chemist_service import (
 )
 from app.services.chemist_service import (
     update_credit_limit as svc_update_credit_limit,
-)
-from app.services.directory_service import (
-    get_notification as svc_get_notification,
-)
-from app.services.directory_service import (
-    get_product as svc_get_product,
-)
-from app.services.directory_service import (
-    get_shopkeeper as svc_get_shopkeeper,
-)
-from app.services.directory_service import (
-    get_user as svc_get_user,
-)
-from app.services.directory_service import (
-    list_activity_events as svc_list_activity,
-)
-from app.services.directory_service import (
-    list_system_configs as svc_list_system_configs,
-)
-from app.services.directory_service import (
-    list_tax_configurations as svc_list_tax_configs,
-)
-from app.services.directory_service import (
-    list_warehouses as svc_list_warehouses,
-)
-from app.services.directory_service import (
-    list_customer_outstanding as svc_list_outstanding,
-)
-from app.services.directory_service import (
-    list_deliveries_for_staff as svc_list_deliveries,
-)
-from app.services.directory_service import (
-    list_payments as svc_list_payments,
-)
-from app.services.directory_service import (
-    list_shopkeepers as svc_list_shopkeepers,
-)
-from app.services.directory_service import (
-    list_stock_batches as svc_list_stock_batches,
-)
-from app.services.directory_service import (
-    list_suppliers as svc_list_suppliers,
-)
-from app.services.directory_service import (
-    list_users as svc_list_users,
-)
-from app.services.directory_service import (
-    operations_dashboard_counts as svc_ops_dashboard,
 )
 from app.services.delivery_service import (
     DeliveryError,
@@ -151,6 +107,54 @@ from app.services.delivery_service import (
 )
 from app.services.delivery_service import (
     update_delivery_status as svc_update_delivery_status,
+)
+from app.services.directory_service import (
+    get_notification as svc_get_notification,
+)
+from app.services.directory_service import (
+    get_product as svc_get_product,
+)
+from app.services.directory_service import (
+    get_shopkeeper as svc_get_shopkeeper,
+)
+from app.services.directory_service import (
+    get_user as svc_get_user,
+)
+from app.services.directory_service import (
+    list_activity_events as svc_list_activity,
+)
+from app.services.directory_service import (
+    list_customer_outstanding as svc_list_outstanding,
+)
+from app.services.directory_service import (
+    list_deliveries_for_staff as svc_list_deliveries,
+)
+from app.services.directory_service import (
+    list_payments as svc_list_payments,
+)
+from app.services.directory_service import (
+    list_shopkeepers as svc_list_shopkeepers,
+)
+from app.services.directory_service import (
+    list_stock_batches as svc_list_stock_batches,
+)
+from app.services.directory_service import (
+    list_suppliers as svc_list_suppliers,
+)
+from app.services.directory_service import (
+    list_system_configs as svc_list_system_configs,
+)
+from app.services.directory_service import (
+    list_tax_configurations as svc_list_tax_configs,
+)
+from app.services.directory_service import (
+    list_users as svc_list_users,
+)
+from app.services.directory_service import (
+    list_warehouses as svc_list_warehouses,
+)
+from app.services.directory_service import (
+    operations_dashboard_counts as svc_ops_dashboard,
 )
 from app.services.inventory_service import (
     InventoryError,
@@ -184,10 +188,6 @@ from app.services.invoice_service import (
 )
 from app.services.invoice_service import (
     list_invoices as svc_list_invoices,
-)
-from app.services.bill_import_service import BillImportError
-from app.services.bill_import_service import (
-    confirm_bill_import as svc_confirm_bill_import,
 )
 from app.services.ledger_service import (
     LedgerError,
@@ -1100,7 +1100,7 @@ class Query:
             for p in profiles:
                 shop_names[str(p.user_id)] = (p.shop_name, p.area)
                 shop_names[str(p.id)] = (p.shop_name, p.area)
-        except (PermissionDeniedError, Exception):
+        except PermissionDeniedError:
             shop_names = {}
         output = []
         for o in items:
@@ -1131,8 +1131,9 @@ class Query:
                 ):
                     shop_name, area = p.shop_name, p.area
                     break
-        except (PermissionDeniedError, Exception):
-            pass
+        except PermissionDeniedError:
+            shop_name = None
+            area = None
         return _to_order_type(o, shop_name=shop_name, area=area)
 
     @strawberry.field

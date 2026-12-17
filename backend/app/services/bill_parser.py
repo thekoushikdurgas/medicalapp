@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -122,14 +123,13 @@ def match_golden_draft(filename: str, text: str = "") -> dict[str, Any] | None:
 def _extract_pdf_text(file_bytes: bytes) -> str:
     try:
         from pypdf import PdfReader  # type: ignore
-        from io import BytesIO
 
         reader = PdfReader(BytesIO(file_bytes))
         parts = []
         for page in reader.pages:
             parts.append(page.extract_text() or "")
         return "\n".join(parts)
-    except Exception:
+    except (ImportError, OSError, ValueError, TypeError):
         return ""
 
 
@@ -174,11 +174,11 @@ def _find_date(text: str) -> str | None:
 def _extract_parties(text: str) -> dict[str, str | None]:
     supplier = None
     buyer = None
-    if re.search(r"KUNDU\s+AND\s+CO", text, re.I):
+    if re.search(r"KUNDU\s+AND\s+CO", text, re.IGNORECASE):
         supplier = "KUNDU AND CO."
-    if re.search(r"MAA\s+MEDICAL\s+AGENCY", text, re.I):
+    if re.search(r"MAA\s+MEDICAL\s+AGENCY", text, re.IGNORECASE):
         supplier = "MAA MEDICAL AGENCY"
-    if re.search(r"MAA\s+ESWARI\s+PHARMACEUTICALS", text, re.I):
+    if re.search(r"MAA\s+ESWARI\s+PHARMACEUTICALS", text, re.IGNORECASE):
         buyer = "MAA ESWARI PHARMACEUTICALS"
     gstins = re.findall(r"\b\d{2}[A-Z]{5}\d{4}[A-Z]\d[A-Z\d]{3}\b", text.upper())
     return {
@@ -196,7 +196,7 @@ def _extract_closing_stock_names(text: str) -> list[dict[str, Any]]:
         if len(line) < 4:
             continue
         # rough: lines that look like product names with pack
-        if re.search(r"\b(TAB|CAP|SYP|INJ|INH)\b", line, re.I):
+        if re.search(r"\b(TAB|CAP|SYP|INJ|INH)\b", line, re.IGNORECASE):
             products.append(
                 {
                     "name": line[:120],

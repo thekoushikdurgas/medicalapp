@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import uuid
-from typing import Any
+from typing import Annotated, Any
 
+import jwt
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
@@ -47,13 +48,13 @@ class BillDocumentOut(BaseModel):
 
 
 async def _require_staff(
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
 ) -> User:
     if not credentials or not credentials.credentials:
         raise HTTPException(status_code=401, detail="Authentication required")
     try:
         payload = decode_access_token(credentials.credentials)
-    except Exception as exc:
+    except (jwt.InvalidTokenError, ValueError, TypeError) as exc:
         raise HTTPException(status_code=401, detail="Invalid or expired token") from exc
     role = payload.get("role")
     user_id = payload.get("sub")
@@ -87,8 +88,8 @@ def _to_out(bill: BillDocument) -> BillDocumentOut:
 
 @router.post("/upload", response_model=BillDocumentOut)
 async def upload_bill(
-    file: UploadFile = File(...),
-    caller: User = Depends(_require_staff),
+    file: Annotated[UploadFile, File()],
+    caller: Annotated[User, Depends(_require_staff)],
     auto_parse: bool = True,
 ):
     content_type = (file.content_type or "application/octet-stream").lower()
@@ -143,7 +144,7 @@ async def upload_bill(
 
 
 @router.get("", response_model=list[BillDocumentOut])
-async def list_bills(caller: User = Depends(_require_staff), limit: int = 30):
+async def list_bills(caller: Annotated[User, Depends(_require_staff)], limit: int = 30):
     del caller  # auth gate only
     async with AsyncSessionLocal() as db:
         rows = (
@@ -155,7 +156,7 @@ async def list_bills(caller: User = Depends(_require_staff), limit: int = 30):
 
 
 @router.get("/{bill_id}", response_model=BillDocumentOut)
-async def get_bill(bill_id: uuid.UUID, caller: User = Depends(_require_staff)):
+async def get_bill(bill_id: uuid.UUID, caller: Annotated[User, Depends(_require_staff)]):
     del caller
     async with AsyncSessionLocal() as db:
         bill = (

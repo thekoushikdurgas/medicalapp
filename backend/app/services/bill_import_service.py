@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import date, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from sqlalchemy import and_, func, select
@@ -52,7 +52,7 @@ def _parse_date(value: Any) -> date:
 
 def _as_int(value: Any, default: int = 0) -> int:
     try:
-        return int(round(float(value)))
+        return round(float(value))
     except (TypeError, ValueError):
         return default
 
@@ -60,7 +60,7 @@ def _as_int(value: Any, default: int = 0) -> int:
 def _as_decimal(value: Any, default: str = "0") -> Decimal:
     try:
         return Decimal(str(value if value is not None else default))
-    except Exception:
+    except (InvalidOperation, TypeError, ValueError):
         return Decimal(default)
 
 

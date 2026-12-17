@@ -117,7 +117,7 @@ async def test_sales_and_inventory_reports_and_csv_export():
 
     sales = await get_sales_summary_report(db, actor_role="ADMIN")
     assert sales["invoice_count"] == 1
-    assert sales["total_grand_total"] == Decimal("112.00")
+    assert sales["total_grand_total"] == "112.00"
 
     csv_text = export_report_csv(sales["rows"])
     assert "invoice_number,invoice_date" in csv_text
@@ -169,7 +169,7 @@ async def test_chemist_and_supplier_reports_and_isolation():
     chem = await get_chemist_statement_report(
         db, actor_role="SHOPKEEPER", actor_user_id=uid, shopkeeper_profile_id=pid
     )
-    assert chem["current_balance"] == Decimal("500.00")
+    assert chem["current_balance"] == "500.00"
 
     with pytest.raises(ReportingError) as chem_denied:
         await get_chemist_statement_report(
@@ -180,4 +180,4 @@ async def test_chemist_and_supplier_reports_and_isolation():
     sup = await get_supplier_settlement_report(
         db, actor_role="SUPPLIER", actor_user_id=uuid4(), supplier_id=sid
     )
-    assert sup["current_balance"] == Decimal("1200.00")
+    assert sup["current_balance"] == "1200.00"

@@ -6,11 +6,11 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.bills import router as bills_router
 from app.core.config import settings
 from app.core.middleware import RequestIDMiddleware, SecurityHeadersMiddleware
 from app.db import models  # noqa: F401 - register ORM metadata
 from app.db.session import AsyncSessionLocal, engine
-from app.api.bills import router as bills_router
 from app.graphql.schema import graphql_router
 
 

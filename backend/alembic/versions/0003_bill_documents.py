@@ -8,7 +8,7 @@ Create Date: 2026-12-16
 from typing import Sequence, Union
 
 import sqlalchemy as sa
-from alembic import op
+from alembic import context, op
 from sqlalchemy.dialects import postgresql
 
 revision: str = "0003_bill_documents"
@@ -19,9 +19,10 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     bind = op.get_bind()
-    inspector = sa.inspect(bind)
-    if "bill_documents" in inspector.get_table_names():
-        return
+    if not context.is_offline_mode():
+        inspector = sa.inspect(bind)
+        if "bill_documents" in inspector.get_table_names():
+            return
 
     bill_doc_class = postgresql.ENUM(
         "PURCHASE",
@@ -70,8 +71,11 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     bind = op.get_bind()
-    inspector = sa.inspect(bind)
-    if "bill_documents" in inspector.get_table_names():
+    table_exists = True
+    if not context.is_offline_mode():
+        inspector = sa.inspect(bind)
+        table_exists = "bill_documents" in inspector.get_table_names()
+    if table_exists:
         op.drop_index("idx_bill_documents_status", table_name="bill_documents")
         op.drop_table("bill_documents")
     op.execute("DROP TYPE IF EXISTS bill_parse_status")
