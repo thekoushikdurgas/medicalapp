@@ -37,7 +37,7 @@ jobs:
             cd "$EC2_REPO_DIR"
             git fetch origin main
             git reset --hard origin/main
-            docker compose -f deploy/ec2/docker-compose.ec2.yml up -d --build
-            docker compose -f deploy/ec2/docker-compose.ec2.yml exec -T backend alembic upgrade head
-            docker compose -f deploy/ec2/docker-compose.ec2.yml exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
+            docker compose --env-file .env -f deploy/ec2/docker-compose.ec2.yml up -d --build
+            docker compose --env-file .env -f deploy/ec2/docker-compose.ec2.yml exec -T backend alembic upgrade head
+            docker compose --env-file .env -f deploy/ec2/docker-compose.ec2.yml exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
           EOF

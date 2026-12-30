@@ -29,11 +29,11 @@ if [ ! -f .env ]; then
 fi
 
 echo "==> 3. Building and starting PostgreSQL + FastAPI + Caddy"
-docker compose -f "$COMPOSE_FILE" up -d --build
+docker compose --env-file .env -f "$COMPOSE_FILE" up -d --build
 
 echo "==> 4. Running Alembic database migrations"
-docker compose -f "$COMPOSE_FILE" exec -T backend alembic upgrade head
+docker compose --env-file .env -f "$COMPOSE_FILE" exec -T backend alembic upgrade head
 
 echo "==> 5. Checking /health"
-curl -fsS http://127.0.0.1:8000/health || docker compose -f "$COMPOSE_FILE" exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
+curl -fsS http://127.0.0.1:8000/health || docker compose --env-file .env -f "$COMPOSE_FILE" exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
 echo "==> Done."
