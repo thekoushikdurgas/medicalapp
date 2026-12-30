@@ -1,0 +1,1 @@
+from app.graphql.handlers import comms, credit, delivery, finance, governance, identity, masterdata, onboarding, orders, picking, purchasing, returns, stockops, stocktake  # noqa: F401

@@ -1,0 +1,57 @@
+capability_id,capability,requirements,SUPER_ADMIN,ADMIN,WAREHOUSE,DELIVERY,SHOPKEEPER,PUBLIC,api00_operations
+CAP-01,"Sign in, OTP, session self-service","FR-IAM-01,02,03,04,10",X(self),X(self),X(self),X(self),X(self),X,loginWithCredentials;verifyOtp;refreshAccessToken;activeSessions;revokeSession
+CAP-02,Staff user administration,FR-IAM-05,CRUD(all),CRU(scope; WAREHOUSE/DELIVERY only),-,-,-,-,users;createUser
+CAP-03,Role and permission management,FR-IAM-06,RUA(all),-,-,-,-,-,rolesWithPermissions;updateRolePermissions
+CAP-04,Warehouse/branch scope assignment,FR-IAM-07,CRUD(all),CRU(scope),-,-,-,-,
+CAP-05,"Own profile, password, preferences",FR-IAM-08,RU(self),RU(self),RU(self),RU(self),RU(self),-,
+CAP-06,Shop team members,FR-IAM-09,-,R(scope),-,-,CRD(own shop; owner only),-,shopTeamMembers
+CAP-07,Chemist registration,FR-ONB-01,-,-,-,-,-,C,
+CAP-08,"Onboarding data, documents, shop profile","FR-ONB-02,03,07",R(all),R(scope),-,-,CRU(own),-,
+CAP-09,KYC review and decision,FR-ONB-04,RA(all),RA(scope),-,-,R(own status),-,retailers;reviewRetailerKyc
+CAP-10,Rider onboarding and verification,FR-ONB-06,A(all),A(scope),-,CRU(self),-,-,
+CAP-11,Credit application,FR-CRD-01,R(all),R(scope),-,-,C(own; VERIFIED),-,
+CAP-12,Credit decision and limit,FR-CRD-02,A(all; above threshold),A(scope; within threshold),-,-,-,-,updateRetailerCreditLimit
+CAP-13,Credit status view,"FR-CRD-03,04",R(all),R(scope),-,-,R(own),-,
+CAP-14,Supplier records,FR-PRC-01,CRUD(all),CRUD(scope),R(scope),-,-,-,suppliers
+CAP-15,Purchase orders,FR-PRC-02,R(all),CRUA(scope; approver differs from creator),R(scope),-,-,-,purchaseOrders
+CAP-16,"Goods receipt, batch capture, import","FR-PRC-03,04,05",R(all),R(scope); A(override),CX(scope),-,-,-,createSupplierPurchase;importSupplierPurchases;addStockBatch
+CAP-17,Purchase reports,FR-PRC-06,R(all),R(scope),-,-,-,-,
+CAP-18,Warehouse and branch master and policy,FR-INV-01,CRUD(all),RU(scope; staff assignment),R(scope),-,-,-,warehouses;createWarehouse;warehousePolicies
+CAP-19,"Stock, batches, expiry and low-stock views","FR-INV-02,06,09,11",R(all),R(scope),R(scope),-,-,-,warehouseInventorySummary;batchesFefo
+CAP-20,"FEFO allocation, picking, packing","FR-INV-03,04,10",R(all),R(scope),X(scope),-,-,-,allocateFefoAndPackOrder
+CAP-21,Stock adjustment and physical audit,"FR-INV-05,08",A(all),A(scope),CX(scope),-,-,-,
+CAP-22,Expiry quarantine actions,FR-INV-06,R(all),R(scope),X(scope),-,-,-,
+CAP-23,Inter-warehouse transfers,FR-INV-07; FR-RET-05,R(all),CR(scope),CX(scope: source and destination),-,-,-,stockTransfers;createStockTransfer;receiveTransferReceipt
+CAP-24,"Product, category and manufacturer master",FR-ORD-01,CRUD(all),CRU(all products; no hard delete),CRU(product data; no price),-,-,-,upsertProduct
+CAP-25,Catalogue browse with trade price,"FR-ORD-02,09; FR-ONB-05",R(all),R(all),R(no trade price),-,R(own; VERIFIED),R(public subset; no price),products;categoriesAndManufacturers;favouriteMedicines
+CAP-26,Cart and checkout quote,"FR-ORD-03,04",-,-,-,-,CRUD(own; VERIFIED),-,
+CAP-27,Place order,FR-ORD-05,-,C(on behalf; reason),-,-,C(own; VERIFIED),-,createOrder
+CAP-28,View orders and status,FR-ORD-06,R(all),R(scope),R(scope),R(assigned stops only),R(own shop),-,orders;deliveryStatusUpdated
+CAP-29,Cancel or amend order,FR-ORD-07,U(all),U(scope; reason),U(shortage lines; reason),-,U(own; before picking),-,
+CAP-30,Order exception queue,FR-ORD-08,R(all),RA(scope),RX(scope; stock causes),-,-,-,
+CAP-31,Schemes and offers,FR-ORD-10,CRUD(all),CRUD(scope),R(scope),-,R(eligible),-,
+CAP-32,Trip planning and rider assignment,FR-DLV-01,R(all),CU(scope),CU(scope),R(own),-,-,assignDeliveryBoy
+CAP-33,"Trip execution: offers, milestones, verification, POD","FR-DLV-02..07,10,11",R(all),R(scope),X(handover; scope),X(assigned only),-,-,riderTripsAndEarnings;submitDeliveryPod
+CAP-34,Collections at delivery and cash handover,FR-DLV-08,R(all),R(scope),A(handover confirm; scope),C(own trip),-,-,
+CAP-35,Delivery monitoring and SLA,FR-DLV-09,R(all),R(scope),R(scope),-,R(own orders),-,
+CAP-36,"Sales return request, inspection, approval",FR-RET-02,A(all),A(scope),X(inspect; scope),-,C(own invoices),-,returnRequests;createReturnRequest
+CAP-37,Challan (pre-invoice) return,FR-RET-01,R(all),R(scope),CX(scope),C(on own trip),-,-,
+CAP-38,Return disposition,FR-RET-03,R(all),R(scope),X(scope),-,-,-,
+CAP-39,Credit note issue and view,FR-RET-04,A(all),A(scope),R(scope),-,R(own),-,issueCreditNote
+CAP-40,Invoice and challan generation,"FR-FIN-01,02",R(all),CR(scope),CR(scope),-,R(own),-,generateGstInvoice;generateDeliveryChallan
+CAP-41,Payment recording and advances,"FR-FIN-03,07",R(all),C(scope),C(scope; offline payments),C(own trip),C(own; initiate and record),-,recordPayment
+CAP-42,Bank/UTR reconciliation,FR-FIN-04,A(all),A(scope),X(scope),-,-,-,reconcilePaymentUtr
+CAP-43,"Ledger, statements, outstanding and collections reports","FR-FIN-05,06,08",R(all),R(scope),R(scope),-,R(own),-,retailerLedger;paymentCollectionReports
+CAP-44,GST reports,FR-FIN-09,R(all),R(scope),-,-,-,-,gstSummaryReport
+CAP-45,Tax and numbering settings,FR-FIN-10,U(all),R(all),-,-,-,-,updateTaxAndSystemSettings
+CAP-46,Public pages and partner enquiry,FR-PUB-01..05,R,R,R,R,R,RC(enquiry),submitPartnerEnquiry
+CAP-47,Notifications inbox and preferences,"FR-COM-01,02,05",RU(self),RU(self),RU(self),RU(self),RU(self),-,notificationsInbox
+CAP-48,Support tickets and help,FR-COM-03,R(all),RU(scope),C(own); R(own),C(own); R(own),C(own); R(own),C(contact form),helpAndSupportTickets
+CAP-49,Announcements,FR-COM-04,CRUD(all),CRUD(scope),R(audience),R(audience),R(audience),-,
+CAP-50,Audit log,FR-GOV-01,R(all),R(scope),-,-,-,-,auditLogs
+CAP-51,Dashboards,FR-GOV-02,R(all),R(scope),R(scope),R(own),R(own),-,
+CAP-52,Reports and exports,FR-GOV-03,CR(all),CR(scope),CR(scope; stock/ops),-,-,-,
+CAP-53,"System, credit-policy and SLA settings",FR-GOV-04,RU(all),R(limited),-,-,-,-,
+CAP-54,"Organisation, branch and company profile",FR-GOV-05,CRUD(all),R(scope),R(own warehouse),-,-,R(public fields),organizationProfile
+CAP-55,"Health, integrations, backup status, security view",FR-GOV-06,R(all),-,-,-,-,-,
+CAP-56,Bulk seed import (non-production only),FR-GOV-07,X(non-prod only),-,-,-,-,-,bulkSeedImport

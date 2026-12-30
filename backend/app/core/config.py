@@ -1,94 +1,67 @@
+"""Runtime settings, read from the environment only (NFR-SEC-03). No credential has a default value."""
+from __future__ import annotations
+
+import hashlib
+import hmac
 import os
-from functools import lru_cache
-from pathlib import Path
-from urllib.parse import urlsplit
-
-from pydantic import model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
-
-_PLACEHOLDER_SECRET_MARKERS = (
-    "dev-only",
-    "replace-with",
-    "change-me",
-    "changeme",
-    "placeholder",
-    "insecure",
-    "openssl-rand",
-)
-_WEAK_DB_PASSWORDS = {"", "password", "postgres", "pharmacy"}
-_BACKEND_DIR = Path(__file__).resolve().parents[2]
-_REPO_ROOT = _BACKEND_DIR.parent
-_ONLINE_ENV_NAMES = {"online", "production", "prod", "staging"}
+from dataclasses import dataclass
 
 
-def resolve_env_files() -> tuple[str, ...]:
-    """Load repo/backend env files. PF_ENV=online selects .env.online; otherwise .env.local."""
-    if os.getenv("PF_LOAD_ENV_FILES", "1").strip() == "0":
-        return ()
-    selected = os.getenv("PF_ENV", "").strip().lower()
-    profile = ".env.online" if selected in _ONLINE_ENV_NAMES else ".env.local"
-    candidates = (
-        _REPO_ROOT / ".env",
-        _BACKEND_DIR / ".env",
-        _REPO_ROOT / profile,
-        _BACKEND_DIR / profile,
+class ConfigError(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class Settings:
+    app_env: str
+    database_url: str
+    jwt_secret: str
+    access_token_ttl_seconds: int
+    refresh_token_ttl_seconds: int
+    graphql_max_depth: int = 12
+    max_page_size: int = 100
+    # Private object storage (ADR-0111). The filesystem driver is for development and tests; an S3-compatible driver is a later slice.
+    storage_dir: str = ".data/storage"
+    public_base_url: str = "http://localhost:8000"
+    upload_url_ttl_seconds: int = 900
+    max_upload_bytes: int = 10 * 1024 * 1024
+    # OTP delivery (OQ-03 is open): "capture" keeps codes in memory for tests and local work and is refused in production;
+    # "none" means no provider is configured, so operations that must send a code fail with DEPENDENCY_UNAVAILABLE.
+    otp_delivery: str = "none"
+    cors_origins: tuple[str, ...] = ("http://localhost:3000",)
+
+    def derived_key(self, purpose: str) -> bytes:
+        """Purpose-separated key material derived from JWT_SECRET, so file URLs and OTP hashes never share a key with token signing."""
+        return hmac.new(self.jwt_secret.encode("utf-8"), f"pf:{purpose}:v1".encode(), hashlib.sha256).digest()
+
+
+def _required(name: str) -> str:
+    value = os.environ.get(name, "").strip()
+    if not value:
+        raise ConfigError(f"environment variable {name} is required (see .env.example)")
+    return value
+
+
+def load_settings() -> Settings:
+    secret = _required("JWT_SECRET")
+    if len(secret) < 32:
+        raise ConfigError("JWT_SECRET must be at least 32 characters")
+    env = os.environ.get("APP_ENV", "local")
+    otp = os.environ.get("OTP_DELIVERY", "capture" if env in ("local", "test") else "none")
+    if otp == "capture" and env == "production":
+        raise ConfigError("OTP_DELIVERY=capture is not allowed in production")
+    return Settings(
+        app_env=env,
+        database_url=_required("DATABASE_URL"),
+        jwt_secret=secret,
+        access_token_ttl_seconds=int(os.environ.get("ACCESS_TOKEN_TTL_SECONDS", "900")),
+        refresh_token_ttl_seconds=int(os.environ.get("REFRESH_TOKEN_TTL_SECONDS", str(30 * 24 * 3600))),
+        storage_dir=os.environ.get("STORAGE_DIR", ".data/storage"),
+        public_base_url=os.environ.get("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/"),
+        otp_delivery=otp,
+        cors_origins=tuple(
+            origin.strip().rstrip("/")
+            for origin in os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
+            if origin.strip()
+        ),
     )
-    seen: set[Path] = set()
-    files: list[str] = []
-    for path in candidates:
-        resolved = path.resolve()
-        if resolved.is_file() and resolved not in seen:
-            seen.add(resolved)
-            files.append(str(resolved))
-    return tuple(files)
-
-
-class Settings(BaseSettings):
-    app_name: str = "Pharmacy Fantasy"
-    environment: str = "development"
-    debug: bool = False
-    secret_key: str = "dev-only-insecure-key-change-before-production-000000"
-    access_token_expire_minutes: int = 30
-    refresh_token_expire_days: int = 7
-    database_url: str = "postgresql+asyncpg://pharmacy:change-me@localhost:5432/pharmacy_fantasy"
-    redis_url: str = "redis://localhost:6379/0"
-    allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
-    upload_dir: str = "uploads"
-    model_config = SettingsConfigDict(
-        env_file=resolve_env_files(),
-        extra="ignore",
-        case_sensitive=False,
-    )
-
-    @model_validator(mode="after")
-    def validate_production_secrets(self):
-        if self.environment.strip().lower() in {"prod", "production"}:
-            secret = self.secret_key.strip()
-            lower_secret = secret.lower()
-            if len(secret) < 32 or any(
-                marker in lower_secret for marker in _PLACEHOLDER_SECRET_MARKERS
-            ):
-                raise ValueError("A strong SECRET_KEY must be configured in production")
-
-            db_password = urlsplit(self.database_url).password
-            if db_password is not None:
-                lower_pw = db_password.strip().lower()
-                if lower_pw in _WEAK_DB_PASSWORDS or any(
-                    marker in lower_pw for marker in _PLACEHOLDER_SECRET_MARKERS
-                ):
-                    raise ValueError(
-                        "A non-placeholder DATABASE_URL password must be configured in production"
-                    )
-        return self
-
-    @property
-    def cors_origins(self) -> list[str]:
-        return [origin.strip() for origin in self.allowed_origins.split(",") if origin.strip()]
-
-
-@lru_cache
-def get_settings() -> Settings:
-    return Settings()
-
-
-settings = get_settings()

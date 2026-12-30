@@ -1,0 +1,136 @@
+entity_id,screen_code,entity_class,title,catalogue_section,cat_ids_desktop,implementation_status
+CMP-0075,,COMPOSITE_ROUTE_BOARD,OA — Business Management (17 Routes),"03 · Architecture, API & QA Boards",CAT-0075,DOCUMENTED_ONLY
+CMP-0076,,COMPOSITE_ROUTE_BOARD,OA — Finance & Reporting (17 Routes),"03 · Architecture, API & QA Boards",CAT-0076,DOCUMENTED_ONLY
+CMP-0077,,COMPOSITE_ROUTE_BOARD,OA — Operations Dashboard & People (15 Routes),"03 · Architecture, API & QA Boards",CAT-0077,DOCUMENTED_ONLY
+CMP-0558,OA-APP,COMPOSITE_ROUTE_BOARD,Operations Admin Complete Application (13 Modules),08 · Operations Admin,CAT-0558,DOCUMENTED_ONLY
+CMP-0942,DEL-APP,COMPOSITE_ROUTE_BOARD,Delivery Android Complete Application (15 Screens),11 · Delivery Rider,,DOCUMENTED_ONLY
+CMP-0943,,COMPOSITE_ROUTE_BOARD,Delivery Android (27 Views),11 · Delivery Rider,,DOCUMENTED_ONLY
+NRT-0106,,THEME_VARIANT_BOARD,Dark Mode — Delivery Boy Mobile Family,"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0113,,APP_SHELL_BOARD,Shell — Delivery Android,"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+CMP-0062,,COMPOSITE_ROUTE_BOARD,Auth & Chemist Onboarding (19 Routes — Desktop),"03 · Architecture, API & QA Boards",CAT-0062,DOCUMENTED_ONLY
+CMP-0088,,COMPOSITE_ROUTE_BOARD,Auth & Chemist Onboarding (19 Routes — Mobile),"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0108,MOB-03,APP_SHELL_BOARD,Mobile App Shell & 5 Role Navs,"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0109,MOB-04,APP_SHELL_BOARD,"Mobile Forms, Sheets & Dialogs","App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0001,,NON_ROUTE_SECTION_HEADER,01 · Design UI/UX Kit (50 items),01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0002,,NON_ROUTE_DESIGN_SYSTEM_MD,Pharmacy Fantasy — Design System,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0003,,DESIGN_KIT_BOARD,Aside Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0004,,DESIGN_KIT_BOARD,Canvas Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0005,,DESIGN_KIT_BOARD,Color Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0006,,DESIGN_KIT_BOARD,Control & Item Groups Design Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0007,,DESIGN_KIT_BOARD,Dark Mode — Design System & Component Tokens,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0008,,DESIGN_KIT_BOARD,Dialog Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0009,,DESIGN_KIT_BOARD,Direction A — Clinical Enterprise,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0010,,DESIGN_KIT_BOARD,Direction B — Modern Operations SaaS,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0011,,DESIGN_KIT_BOARD,Direction C — Premium Pharmacy Network,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0012,,DESIGN_KIT_BOARD,Header Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0013,,DESIGN_KIT_BOARD,html/ProjectChecklistsAndGapsBoard.html,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0014,,DESIGN_KIT_BOARD,Navigation (nav) Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0015,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Border Radius & Concentricity Design Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0016,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Button Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0017,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Cards & Dashboard Components,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0018,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Charts & Analytics Components,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0019,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Complete Color Token System (Emerald & Slate),01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0020,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Complete Design System Board,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0021,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Complete Reusable Sidebar & Token Showcase,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0022,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Complete Typography System,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0023,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Component Library Board,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0024,,DESIGN_KIT_BOARD,"Pharmacy Fantasy — Drawer, Modal & Popup Library",01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0025,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Enterprise Data Table Library,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0026,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Form Component Library,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0027,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Form Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0028,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Foundation Components,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0029,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Iconography & Visual Assets,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0030,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Input Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0031,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Light & Dark Theme System,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0032,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Master Design Kit Overview,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0033,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Navigation Architecture,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0034,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Navigation Components,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0035,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Page Template & State Library,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0036,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Pharmaceutical Domain Components,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0037,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Responsive Design System,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0038,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Role-Based Collapsible & Expandable Footers,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0039,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Role-Based Collapsible & Expandable Topbars,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0040,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Select Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0041,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Shared Interaction Component Library,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0042,,DESIGN_KIT_BOARD,"Pharmacy Fantasy — Spacing, Grid & Layout Tokens",01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0043,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Table Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0044,,DESIGN_KIT_BOARD,Pharmacy Fantasy — Textarea Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0045,,DESIGN_KIT_BOARD,Project Catalog & Complete Item Index (All 981 Items),01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0046,,DESIGN_KIT_BOARD,Section Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0047,,DESIGN_KIT_BOARD,Semantic CSS Token & Component Foundation (No Tailwind),01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0048,,DESIGN_KIT_BOARD,SVG Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0049,,DESIGN_KIT_BOARD,Tab & Tab-Content Design Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0050,,DESIGN_KIT_BOARD,Table Row (tr) Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0051,,DESIGN_KIT_BOARD,Typography Design UI/UX Kit,01 · Design UI/UX Kit,,DOCUMENTED_ONLY
+NRT-0052,,NON_ROUTE_SECTION_HEADER,"03 · Architecture, API & QA Boards (37 items)","03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0053,,ARCH_QA_BOARD,Complete Overlay & Modal Registry,"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0054,,ARCH_QA_BOARD,E2E Workflow & Cross-Role QA Test Suite Board,"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0055,,ARCH_QA_BOARD,Final Acceptance Scorecard & 285-Icon SVG Index Board,"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0056,,ARCH_QA_BOARD,Pharmacy Fantasy — Global Navigation & Information Architecture Map,"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0057,,ARCH_QA_BOARD,Pharmacy Fantasy — Master System Architecture,"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0058,,ARCH_QA_BOARD,Pharmacy Fantasy — Table Detail & Data Explorer,"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+NRT-0059,,ARCH_QA_BOARD,API and Database Test Screens,"03 · Architecture, API & QA Boards",CAT-0059,DOCUMENTED_ONLY
+NRT-0060,,ARCH_QA_BOARD,API Error and State Library,"03 · Architecture, API & QA Boards",CAT-0060,DOCUMENTED_ONLY
+NRT-0061,API-00,ARCH_QA_BOARD,API & GraphQL Architecture Hub,"03 · Architecture, API & QA Boards",CAT-0061,DOCUMENTED_ONLY
+NRT-0063,,DOMAIN_SUITE_BOARD,..09 Invoices & Challans Domain Suite (5 Tables),"03 · Architecture, API & QA Boards",CAT-0063,DOCUMENTED_ONLY
+NRT-0064,,DATA_PROTOTYPE_BOARD,Bulk Data Table Preview,"03 · Architecture, API & QA Boards",CAT-0064,DOCUMENTED_ONLY
+NRT-0065,,DOMAIN_SUITE_BOARD,..10 Product Catalogue Domain Suite (6 Tables),"03 · Architecture, API & QA Boards",CAT-0065,DOCUMENTED_ONLY
+NRT-0066,,ARCH_QA_BOARD,Complete Database API Screen Graph,"03 · Architecture, API & QA Boards",CAT-0066,DOCUMENTED_ONLY
+NRT-0067,DATA-01,DATA_PROTOTYPE_BOARD,"Deterministic Sample Data Explorer (All Tables · 50–1,000 Rows)","03 · Architecture, API & QA Boards",CAT-0067,DOCUMENTED_ONLY
+NRT-0068,DOM-00,DOMAIN_SUITE_BOARD,Domain Suites Explorer,"03 · Architecture, API & QA Boards",CAT-0068,DOCUMENTED_ONLY
+NRT-0069,,DATA_PROTOTYPE_BOARD,Example — Bulk Seed Data Manager,"03 · Architecture, API & QA Boards",CAT-0069,DOCUMENTED_ONLY
+NRT-0070,FIN-00,ARCH_QA_BOARD,"Invoices, Returns & Financial Ledger","03 · Architecture, API & QA Boards",CAT-0070,DOCUMENTED_ONLY
+NRT-0071,,ARCH_QA_BOARD,Final Stitch Handoff,"03 · Architecture, API & QA Boards",CAT-0071,DOCUMENTED_ONLY
+NRT-0072,FLOW-00,ARCH_QA_BOARD,Business & API Flows Hub,"03 · Architecture, API & QA Boards",CAT-0072,DOCUMENTED_ONLY
+NRT-0073,,DOMAIN_SUITE_BOARD,..14 Identity & Access Domain Suite (12 Tables),"03 · Architecture, API & QA Boards",CAT-0073,DOCUMENTED_ONLY
+NRT-0074,,DOMAIN_SUITE_BOARD,..13 Inventory Domain Suite (8 Tables),"03 · Architecture, API & QA Boards",CAT-0074,DOCUMENTED_ONLY
+NRT-0078,,DOMAIN_SUITE_BOARD,..13 Orders & Fulfillment Domain Suite (5 Tables),"03 · Architecture, API & QA Boards",CAT-0078,DOCUMENTED_ONLY
+NRT-0079,,DOMAIN_SUITE_BOARD,..09 Organization & Warehouse Domain Suite (5 Tables),"03 · Architecture, API & QA Boards",CAT-0079,DOCUMENTED_ONLY
+NRT-0080,,DOMAIN_SUITE_BOARD,..10 Supplier & Procurement Domain Suite (7 Tables),"03 · Architecture, API & QA Boards",CAT-0080,DOCUMENTED_ONLY
+NRT-0081,QA-00,ARCH_QA_BOARD,"QA, Coverage & Governance Hub","03 · Architecture, API & QA Boards",CAT-0081,DOCUMENTED_ONLY
+NRT-0082,REP-00,ARCH_QA_BOARD,Role-Specific Reports & Analytics,"03 · Architecture, API & QA Boards",CAT-0082,DOCUMENTED_ONLY
+NRT-0083,,DOMAIN_SUITE_BOARD,..09 Returns & Credit Notes Domain Suite (5 Tables),"03 · Architecture, API & QA Boards",CAT-0083,DOCUMENTED_ONLY
+NRT-0090,,NON_ROUTE_SECTION_HEADER,"App Shells, Responsive & Dark Variants (24 items)","App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0091,,THEME_VARIANT_BOARD,Dark Mode — Operations Admin Family,"App Shells, Responsive & Dark Variants",CAT-0091,DOCUMENTED_ONLY
+NRT-0093,,THEME_VARIANT_BOARD,Dark Mode — Super Admin Family,"App Shells, Responsive & Dark Variants",CAT-0093,DOCUMENTED_ONLY
+NRT-0094,,THEME_VARIANT_BOARD,Dark Mode — Warehouse & GST Invoice Family,"App Shells, Responsive & Dark Variants",CAT-0094,DOCUMENTED_ONLY
+NRT-0095,,APP_SHELL_BOARD,Pharmacy Fantasy — Desktop Application Shell (1440px),"App Shells, Responsive & Dark Variants",CAT-0095,DOCUMENTED_ONLY
+NRT-0096,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 768px (Tablet),"App Shells, Responsive & Dark Variants",CAT-0096,DOCUMENTED_ONLY
+NRT-0097,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 1024px (Small Laptop),"App Shells, Responsive & Dark Variants",CAT-0097,DOCUMENTED_ONLY
+NRT-0098,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 1280px (Laptop),"App Shells, Responsive & Dark Variants",CAT-0098,DOCUMENTED_ONLY
+NRT-0099,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 1440px (Desktop),"App Shells, Responsive & Dark Variants",CAT-0099,DOCUMENTED_ONLY
+NRT-0100,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 1920px (Large Desktop Centered),"App Shells, Responsive & Dark Variants",CAT-0100,DOCUMENTED_ONLY
+NRT-0101,,APP_SHELL_BOARD,Shell — Operations Admin,"App Shells, Responsive & Dark Variants",CAT-0101,DOCUMENTED_ONLY
+NRT-0103,,APP_SHELL_BOARD,Shell — Super Admin,"App Shells, Responsive & Dark Variants",CAT-0103,DOCUMENTED_ONLY
+NRT-0104,,APP_SHELL_BOARD,Shell — Warehouse Operations,"App Shells, Responsive & Dark Variants",CAT-0104,DOCUMENTED_ONLY
+NRT-0110,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 320px (Compact Mobile),"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0111,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 375px (Standard Mobile),"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0112,,RESPONSIVE_VARIANT_BOARD,Responsive Variant — 390px (Target Mobile),"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0115,,NON_ROUTE_SECTION_HEADER,04 · Public / Guest (54 items),04 · Public / Guest,,DOCUMENTED_ONLY
+NRT-0170,,NON_ROUTE_SECTION_HEADER,05 · Guest / Chemist (28 items),05 · Guest / Chemist,,DOCUMENTED_ONLY
+NRT-0199,,NON_ROUTE_SECTION_HEADER,"06 · Shared Account, Support & System (48 items)","06 · Shared Account, Support & System",,DOCUMENTED_ONLY
+NRT-0248,,NON_ROUTE_SECTION_HEADER,07 · Super Admin (176 items),07 · Super Admin,,DOCUMENTED_ONLY
+NRT-0382,SA-82,DATA_PROTOTYPE_BOARD,Bulk Seed Data Manager,07 · Super Admin,CAT-0382,DOCUMENTED_ONLY
+NRT-0395,SA-28,DATA_PROTOTYPE_BOARD,Bulk Seed Data Manager,07 · Super Admin,,DOCUMENTED_ONLY
+NRT-0425,,NON_ROUTE_SECTION_HEADER,08 · Operations Admin (134 items),08 · Operations Admin,,DOCUMENTED_ONLY
+NRT-0560,,NON_ROUTE_SECTION_HEADER,09 · Warehouse Operator (151 items),09 · Warehouse Operator,,DOCUMENTED_ONLY
+NRT-0712,,NON_ROUTE_SECTION_HEADER,10 · Shopkeeper (168 items),10 · Shopkeeper,,DOCUMENTED_ONLY
+NRT-0881,,NON_ROUTE_SECTION_HEADER,11 · Delivery Rider (100 items),11 · Delivery Rider,,DOCUMENTED_ONLY
+NRT-0882,DB-00,ARCH_QA_BOARD,"Database, ERD & Traceability Hub",11 · Delivery Rider,CAT-0882,DOCUMENTED_ONLY
+NRT-0883,,DOMAIN_SUITE_BOARD,..12 Delivery Domain Suite (7 Tables),11 · Delivery Rider,CAT-0883,DOCUMENTED_ONLY
+CMP-0161,,COMPOSITE_ROUTE_BOARD,Public Website (22 Routes — Desktop),04 · Public / Guest,CAT-0161,DOCUMENTED_ONLY
+CMP-0162,,COMPOSITE_ROUTE_BOARD,Public Website (22 Routes — Tablet),04 · Public / Guest,CAT-0162,DOCUMENTED_ONLY
+CMP-0169,,COMPOSITE_ROUTE_BOARD,Public Website (22 Routes — Mobile),04 · Public / Guest,,DOCUMENTED_ONLY
+NRT-0092,,THEME_VARIANT_BOARD,Dark Mode — Public & Auth Family,"App Shells, Responsive & Dark Variants",CAT-0092,DOCUMENTED_ONLY
+NRT-0102,,APP_SHELL_BOARD,Shell — Public Website,"App Shells, Responsive & Dark Variants",CAT-0102,DOCUMENTED_ONLY
+NRT-0105,,THEME_VARIANT_BOARD,"Dark Mode — Account, Comms & Support Family","App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+CMP-0089,,COMPOSITE_ROUTE_BOARD,Shopkeeper PWA (33 Views),"03 · Architecture, API & QA Boards",,DOCUMENTED_ONLY
+CMP-0846,RET-PWA,COMPOSITE_ROUTE_BOARD,Chemist Shopkeeper Complete PWA (21 Modules),10 · Shopkeeper,,DOCUMENTED_ONLY
+NRT-0107,,THEME_VARIANT_BOARD,Dark Mode — Retail Shopkeeper Mobile Family,"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+NRT-0114,,APP_SHELL_BOARD,Shell — Shopkeeper PWA,"App Shells, Responsive & Dark Variants",,DOCUMENTED_ONLY
+CMP-0084,,COMPOSITE_ROUTE_BOARD,"SA — Orders, Delivery & Finance (19 Routes)","03 · Architecture, API & QA Boards",CAT-0084,DOCUMENTED_ONLY
+CMP-0085,,COMPOSITE_ROUTE_BOARD,SA — Super Admin Business Operations (23 Routes),"03 · Architecture, API & QA Boards",CAT-0085,DOCUMENTED_ONLY
+CMP-0086,,COMPOSITE_ROUTE_BOARD,SA — Super Admin Dashboard & Governance (18 Routes),"03 · Architecture, API & QA Boards",CAT-0086,DOCUMENTED_ONLY
+CMP-0392,SA-APP,COMPOSITE_ROUTE_BOARD,Super Admin Complete Application (13 Modules),07 · Super Admin,CAT-0392,DOCUMENTED_ONLY
+CMP-0087,,COMPOSITE_ROUTE_BOARD,WH — Warehouse Application (32 Routes),"03 · Architecture, API & QA Boards",CAT-0087,DOCUMENTED_ONLY
+CMP-0688,WH-APP,COMPOSITE_ROUTE_BOARD,Warehouse Complete Workspace (14 Modules),09 · Warehouse Operator,CAT-0688,DOCUMENTED_ONLY

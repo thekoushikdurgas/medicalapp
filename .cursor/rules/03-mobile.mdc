@@ -1,0 +1,9 @@
+---
+description: React Native mobile standards
+globs: apps/mobile/**
+---
+- Use Expo React Native and TypeScript.
+- Never import Next.js components, DOM APIs or CSS.
+- Design delivery flows for unreliable connectivity and small screens.
+- Request camera/location/notification permissions contextually and handle denial.
+- POD must capture the required evidence and server-side validation before delivery completion.

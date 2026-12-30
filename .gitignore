@@ -1,41 +1,30 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-# Node
 node_modules/
 .next/
-.next/
-out/
+.expo/
 dist/
-# Secrets / local data
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
 .env
 .env.*
 !.env.example
-!.env.staging.example
-!.env.local.example
-!.env.online.example
-!**/.env.local.example
-!**/.env.online.example
-!frontend/.env.online
-*.sqlite3
-pgdata/
-redisdata/
-uploads/
-.DS_Store
-# Local reference dump, QA artifacts, and probe scripts
-docs/1/
-docs/*_BROWSER_RESULTS.json
-error.txt
-backend/scripts/
-scripts/probe_gql.py
-scripts/*browser_check.mjs
-scripts/wh_recheck_11.mjs
-scripts/generate_*.py
-scripts/package.json
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+coverage/
+*.pyc
+# large local archive & reference mirrors
+docs/Pharmacy_Fantasy.zip
+docs/Pharmacy Fantasy/
+pharmacy-fantasy/
+read-this-pharmacy-fantasy/
+graphify-out/
+
+# local tooling downloads (PostgreSQL binaries, data dirs)
+.tools/
+
+# local private object storage (development driver)
+.data/

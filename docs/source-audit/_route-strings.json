@@ -1,0 +1,3459 @@
+{
+ "folders_with_routes": 912,
+ "first_segment_counts_by_folder": {
+  "graphql": 909,
+  "api": 100,
+  "retail": 80,
+  "warehouse": 63,
+  "super-admin": 62,
+  "delivery": 56,
+  "admin": 50,
+  "chemist": 33,
+  "support": 7,
+  "account": 7,
+  "ops": 2,
+  "shopkeeper": 2,
+  "rider": 1
+ },
+ "distinct_routes": 328,
+ "top_routes": [
+  [
+   "/graphql",
+   909
+  ],
+  [
+   "/delivery",
+   8
+  ],
+  [
+   "/warehouse",
+   7
+  ],
+  [
+   "/support",
+   5
+  ],
+  [
+   "/warehouse/orders",
+   4
+  ],
+  [
+   "/admin/orders",
+   4
+  ],
+  [
+   "/delivery/trips",
+   4
+  ],
+  [
+   "/admin/finance/reconciliation",
+   3
+  ],
+  [
+   "/delivery/verification",
+   3
+  ],
+  [
+   "/delivery/pod",
+   3
+  ],
+  [
+   "/warehouse/transfers/create",
+   3
+  ],
+  [
+   "/chemist/orders",
+   3
+  ],
+  [
+   "/retail/favourites",
+   3
+  ],
+  [
+   "/warehouse/batches",
+   3
+  ],
+  [
+   "/super-admin/roles",
+   3
+  ],
+  [
+   "/warehouse/inward",
+   3
+  ],
+  [
+   "/retail/verification/rejected",
+   3
+  ],
+  [
+   "/chemist/checkout",
+   3
+  ],
+  [
+   "/super-admin/suppliers",
+   3
+  ],
+  [
+   "/super-admin/audit-logs",
+   3
+  ],
+  [
+   "/super-admin/warehouses",
+   3
+  ],
+  [
+   "/retail/onboarding/submitted",
+   3
+  ],
+  [
+   "/api/v1/auth/register-chemist",
+   3
+  ],
+  [
+   "/account",
+   3
+  ],
+  [
+   "/super-admin",
+   3
+  ],
+  [
+   "/admin/purchases",
+   2
+  ],
+  [
+   "/admin/payments",
+   2
+  ],
+  [
+   "/warehouse/products/add",
+   2
+  ],
+  [
+   "/warehouse/reports/transfers",
+   2
+  ],
+  [
+   "/admin/invoices",
+   2
+  ],
+  [
+   "/admin/warehouses/[id]",
+   2
+  ],
+  [
+   "/admin/verifications/[id]",
+   2
+  ],
+  [
+   "/support/tickets",
+   2
+  ],
+  [
+   "/warehouse/suppliers",
+   2
+  ],
+  [
+   "/retail/reorder",
+   2
+  ],
+  [
+   "/super-admin/returns",
+   2
+  ],
+  [
+   "/admin/deliveries/assign",
+   2
+  ],
+  [
+   "/super-admin/permissions",
+   2
+  ],
+  [
+   "/super-admin/purchases/suppliers",
+   2
+  ],
+  [
+   "/admin/reports/gst",
+   2
+  ],
+  [
+   "/warehouse/inventory/transfers/new",
+   2
+  ],
+  [
+   "/super-admin/settings/warehouses",
+   2
+  ],
+  [
+   "/super-admin/distributors",
+   2
+  ],
+  [
+   "/super-admin/reports/collections",
+   2
+  ],
+  [
+   "/super-admin/notifications",
+   2
+  ],
+  [
+   "/delivery/earnings",
+   2
+  ],
+  [
+   "/account/theme",
+   2
+  ],
+  [
+   "/admin/outstanding-payments",
+   2
+  ],
+  [
+   "/chemist/returns",
+   2
+  ],
+  [
+   "/super-admin/staff",
+   2
+  ],
+  [
+   "/chemist/catalog",
+   2
+  ],
+  [
+   "/admin/activity",
+   2
+  ],
+  [
+   "/warehouse/products",
+   2
+  ],
+  [
+   "/warehouse/transfers",
+   2
+  ],
+  [
+   "/admin/suppliers/[id]",
+   2
+  ],
+  [
+   "/delivery/vehicle",
+   2
+  ],
+  [
+   "/account/sessions",
+   2
+  ],
+  [
+   "/warehouse/inventory/transfers",
+   2
+  ],
+  [
+   "/admin/finance/credit-notes",
+   2
+  ],
+  [
+   "/super-admin/manufacturers",
+   2
+  ]
+ ],
+ "per_folder": {
+  "acc_01_profile": [
+   "/graphql"
+  ],
+  "acc_02_edit_profile": [
+   "/graphql"
+  ],
+  "acc_03_change_password": [
+   "/graphql"
+  ],
+  "acc_04_app_settings": [
+   "/graphql"
+  ],
+  "acc_05_language_selection": [
+   "/graphql"
+  ],
+  "acc_06_device_permissions": [
+   "/graphql"
+  ],
+  "acc_07_theme_preference": [
+   "/graphql"
+  ],
+  "acc_08_shared_account_workspace": [
+   "/graphql"
+  ],
+  "api_00_api_graphql_architecture_hub": [
+   "/account/sessions",
+   "/account/theme",
+   "/admin/activity",
+   "/admin/credit-limits",
+   "/admin/deliveries/assign",
+   "/admin/deliveries/tracking",
+   "/admin/finance/credit-notes",
+   "/admin/finance/reconciliation",
+   "/admin/inventory",
+   "/admin/invoices",
+   "/admin/notifications",
+   "/admin/orders",
+   "/admin/outstanding-payments",
+   "/admin/payments",
+   "/admin/products",
+   "/admin/purchases",
+   "/admin/reports/gst",
+   "/admin/retailers",
+   "/admin/retailers/verification",
+   "/admin/returns",
+   "/admin/staff",
+   "/admin/staff/add",
+   "/admin/suppliers/[id]",
+   "/admin/verifications/[id]",
+   "/admin/warehouses/[id]",
+   "/chemist/catalog",
+   "/chemist/checkout",
+   "/chemist/orders",
+   "/chemist/returns",
+   "/delivery/earnings",
+   "/delivery/pod",
+   "/delivery/trips",
+   "/delivery/vehicle",
+   "/delivery/verification",
+   "/graphql",
+   "/retail/favourites",
+   "/retail/onboarding/submitted",
+   "/retail/reorder",
+   "/retail/team",
+   "/retail/verification/rejected",
+   "/super-admin/audit-logs",
+   "/super-admin/bulk-seed",
+   "/super-admin/distributors",
+   "/super-admin/financial-overview",
+   "/super-admin/gst-reports",
+   "/super-admin/inventory/batches",
+   "/super-admin/ledger",
+   "/super-admin/manufacturers",
+   "/super-admin/notifications",
+   "/super-admin/permissions",
+   "/super-admin/purchases/suppliers",
+   "/super-admin/reports/collections",
+   "/super-admin/retailers",
+   "/super-admin/returns",
+   "/super-admin/roles",
+   "/super-admin/settings",
+   "/super-admin/settings/warehouses",
+   "/super-admin/staff",
+   "/super-admin/staff/create",
+   "/super-admin/suppliers",
+   "/super-admin/tax-settings",
+   "/super-admin/warehouses",
+   "/support/tickets",
+   "/warehouse/batches",
+   "/warehouse/batches/add",
+   "/warehouse/batches/detail",
+   "/warehouse/categories",
+   "/warehouse/collections/utr-reconciliation",
+   "/warehouse/inventory",
+   "/warehouse/inventory/transfers",
+   "/warehouse/inventory/transfers/new",
+   "/warehouse/inward",
+   "/warehouse/manufacturers",
+   "/warehouse/orders",
+   "/warehouse/products",
+   "/warehouse/products/add",
+   "/warehouse/products/edit",
+   "/warehouse/purchase/entry",
+   "/warehouse/purchases/import",
+   "/warehouse/reports/transfers",
+   "/warehouse/suppliers",
+   "/warehouse/transfers",
+   "/warehouse/transfers/create"
+  ],
+  "api_and_database_test_screens": [
+   "/api/v1/admin/products/bulk-import",
+   "/api/v1/audit-logs",
+   "/api/v1/auth/register-chemist",
+   "/api/v1/billing/invoices/generate",
+   "/api/v1/catalogue/trade",
+   "/api/v1/credit/RET-879/limit",
+   "/api/v1/delivery/CHL-4420/collect-payment",
+   "/api/v1/delivery/CHL-4420/complete",
+   "/api/v1/delivery/CHL-4420/fail",
+   "/api/v1/delivery/POD-9010/complete",
+   "/api/v1/delivery/POD-9010/sync",
+   "/api/v1/delivery/assign",
+   "/api/v1/delivery/assignments",
+   "/api/v1/delivery/challans/CHL-4499",
+   "/api/v1/dispatch/challans",
+   "/api/v1/finance/ledgers/RET-879",
+   "/api/v1/finance/ledgers/bulk-import",
+   "/api/v1/finance/payments/allocate",
+   "/api/v1/inventory/batches/B-AUG-901",
+   "/api/v1/inventory/batches/bulk-import",
+   "/api/v1/inventory/movements",
+   "/api/v1/onboarding/retailers/RET-879/kyc",
+   "/api/v1/orders",
+   "/api/v1/orders/ORD-9088/allocate-fefo",
+   "/api/v1/orders/ORD-9088/cancel",
+   "/api/v1/orders/{id}/confirm",
+   "/api/v1/procurement/purchase-entries",
+   "/api/v1/returns",
+   "/api/v1/returns/RET-REQ-312/credit-note",
+   "/api/v1/warehouses/WH-KOL-01/inventory",
+   "/api/v1/warehouses/WH-SLG-01/discrepancies/resolve",
+   "/api/v1/warehouses/transfers",
+   "/graphql"
+  ],
+  "api_error_and_state_library": [
+   "/api/v1",
+   "/api/v1/admin/products/bulk-import",
+   "/api/v1/auth/otp/verify",
+   "/api/v1/auth/register-chemist",
+   "/api/v1/billing/invoices/generate",
+   "/api/v1/catalogue/trade",
+   "/api/v1/credit/{id}/limit",
+   "/api/v1/delivery/assignments",
+   "/api/v1/delivery/challans/{challan_id}",
+   "/api/v1/delivery/challans/{id}",
+   "/api/v1/delivery/{challan_id}/collect-payment",
+   "/api/v1/delivery/{challan_id}/complete",
+   "/api/v1/delivery/{challan_id}/fail",
+   "/api/v1/delivery/{pod_id}/sync",
+   "/api/v1/dispatch/challans",
+   "/api/v1/finance/payments/allocate",
+   "/api/v1/inventory/batches/bulk-import",
+   "/api/v1/inventory/batches/{batch_no}",
+   "/api/v1/orders",
+   "/api/v1/orders/{id}/allocate-fefo",
+   "/api/v1/orders/{id}/confirm",
+   "/api/v1/orders/{order_id}",
+   "/api/v1/procurement/purchase-entries",
+   "/api/v1/returns",
+   "/api/v1/warehouse/picking/scan",
+   "/api/v1/warehouses/transfers",
+   "/api/v1/warehouses/transfers/{id}/reserve",
+   "/graphql"
+  ],
+  "auth_01_splash": [
+   "/graphql"
+  ],
+  "auth_02_portal_selector": [
+   "/graphql"
+  ],
+  "auth_03_login": [
+   "/graphql"
+  ],
+  "auth_04_registration": [
+   "/graphql"
+  ],
+  "auth_05_otp_verification": [
+   "/graphql"
+  ],
+  "auth_06_forgot_password": [
+   "/graphql"
+  ],
+  "auth_07_reset_password": [
+   "/graphql"
+  ],
+  "auth_08_account_activation": [
+   "/graphql"
+  ],
+  "auth_09_session_expired": [
+   "/graphql"
+  ],
+  "auth_10_access_denied": [
+   "/graphql"
+  ],
+  "auth_11_verify_email": [
+   "/graphql"
+  ],
+  "auth_12_registration_success": [
+   "/graphql"
+  ],
+  "auth_13_account_verification_status": [
+   "/graphql"
+  ],
+  "auth_chemist_onboarding_19_routes_desktop": [
+   "/account",
+   "/graphql"
+  ],
+  "auth_chemist_onboarding_19_routes_mobile": [
+   "/account",
+   "/graphql"
+  ],
+  "bil_01..09_invoices_challans_domain_suite_5_tables": [
+   "/graphql"
+  ],
+  "bn_db_01_delivery_dashboard_en": [
+   "/graphql"
+  ],
+  "bn_oa_01_operations_dashboard_en": [
+   "/graphql"
+  ],
+  "bn_rs_01_chemist_home_en": [
+   "/graphql"
+  ],
+  "bn_rs_02_medicine_catalogue_en": [
+   "/graphql"
+  ],
+  "bn_rs_09_wholesale_cart_en": [
+   "/graphql"
+  ],
+  "bn_wh_22_warehouse_order_queue_en": [
+   "/graphql"
+  ],
+  "bulk_data_table_preview": [
+   "/graphql"
+  ],
+  "cat_01..10_product_catalogue_domain_suite_6_tables": [
+   "/graphql"
+  ],
+  "com_00_global_search_notifications_activity": [
+   "/graphql"
+  ],
+  "com_01_notifications_inbox": [
+   "/graphql"
+  ],
+  "com_02_notification_detail": [
+   "/graphql"
+  ],
+  "com_03_activity_timeline": [
+   "/graphql"
+  ],
+  "com_04_unified_notifications_inbox": [
+   "/graphql"
+  ],
+  "com_05_unified_notification_detail": [
+   "/graphql"
+  ],
+  "com_06_account_notification_preferences": [
+   "/graphql"
+  ],
+  "complete_database_api_screen_graph": [
+   "/delivery/trips",
+   "/graphql",
+   "/warehouse/inward"
+  ],
+  "dark_mode_account_comms_support_family": [
+   "/graphql"
+  ],
+  "dark_mode_delivery_boy_mobile_family": [
+   "/graphql"
+  ],
+  "dark_mode_operations_admin_family": [
+   "/graphql"
+  ],
+  "dark_mode_public_auth_family": [
+   "/graphql"
+  ],
+  "dark_mode_retail_shopkeeper_mobile_family": [
+   "/graphql"
+  ],
+  "dark_mode_super_admin_family": [
+   "/graphql"
+  ],
+  "dark_mode_warehouse_gst_invoice_family": [
+   "/graphql"
+  ],
+  "data_01_deterministic_sample_data_explorer_all_tables_50_1_000_rows": [
+   "/graphql"
+  ],
+  "db_00_database_erd_traceability_hub": [
+   "/admin/finance/credit-notes",
+   "/admin/finance/reconciliation",
+   "/admin/orders",
+   "/admin/outstanding-payments",
+   "/admin/retailers/verification",
+   "/chemist/catalog",
+   "/chemist/checkout",
+   "/chemist/ledger",
+   "/delivery/collections",
+   "/delivery/pod",
+   "/delivery/trips",
+   "/graphql",
+   "/super-admin",
+   "/super-admin/audit-logs",
+   "/super-admin/ledger",
+   "/super-admin/roles",
+   "/warehouse/batches",
+   "/warehouse/invoices/new",
+   "/warehouse/orders",
+   "/warehouse/products/add",
+   "/warehouse/transfers/create"
+  ],
+  "db_new_01_identity_vehicle_verification_status": [
+   "/graphql"
+  ],
+  "db_new_02_trip_history_active_trip_summary": [
+   "/graphql"
+  ],
+  "db_new_03_earnings_incentives": [
+   "/graphql"
+  ],
+  "db_new_04_vehicle_information_rc_licence_details": [
+   "/graphql"
+  ],
+  "del_01..12_delivery_domain_suite_7_tables": [
+   "/graphql"
+  ],
+  "del_01_rider_onboarding_delivery_onboarding": [
+   "/graphql"
+  ],
+  "del_02_rider_verification_delivery_verification": [
+   "/graphql"
+  ],
+  "del_03_rider_login_delivery_login": [
+   "/graphql"
+  ],
+  "del_04_courier_dashboard_delivery_dashboard": [
+   "/graphql"
+  ],
+  "del_05_duty_availability_delivery_availability": [
+   "/graphql"
+  ],
+  "del_06_trip_assignments_delivery_assignments": [
+   "/graphql"
+  ],
+  "del_07_new_trip_offer_delivery_assignments_new": [
+   "/graphql"
+  ],
+  "del_08_stop_execution_pod_delivery_assignments_id": [
+   "/graphql"
+  ],
+  "del_09_delivery_history_delivery_history": [
+   "/graphql"
+  ],
+  "del_10_rider_notifications_delivery_notifications": [
+   "/graphql"
+  ],
+  "del_11_rider_profile_delivery_profile": [
+   "/graphql"
+  ],
+  "del_12_offline_device_settings_delivery_settings": [
+   "/graphql"
+  ],
+  "del_13_courier_help_hub_desk_delivery_help": [
+   "/graphql"
+  ],
+  "del_14_trip_detail": [
+   "/graphql"
+  ],
+  "del_15_multi_stop_routes": [
+   "/graphql"
+  ],
+  "del_16_turn_by_turn_navigation": [
+   "/graphql"
+  ],
+  "del_17_warehouse_pickup_verification": [
+   "/graphql"
+  ],
+  "del_18_in_transit_trip_progress": [
+   "/graphql"
+  ],
+  "del_19_delivery_stop_arrival": [
+   "/graphql"
+  ],
+  "del_20_recipient_verification": [
+   "/graphql"
+  ],
+  "del_21_signature_shop_stamp": [
+   "/graphql"
+  ],
+  "del_22_proof_of_delivery_summary": [
+   "/graphql"
+  ],
+  "del_23_pod_camera_capture": [
+   "/graphql"
+  ],
+  "del_24_payment_collection_receipt": [
+   "/graphql"
+  ],
+  "del_25_failed_delivery_report": [
+   "/graphql"
+  ],
+  "del_26_return_to_warehouse": [
+   "/graphql"
+  ],
+  "del_27_cash_settlement": [
+   "/graphql"
+  ],
+  "del_28_trips_history": [
+   "/graphql"
+  ],
+  "del_29_delivery_earnings_incentives": [
+   "/graphql"
+  ],
+  "del_30_vehicle_licence_details": [
+   "/graphql"
+  ],
+  "del_31_delivery_verification_status": [
+   "/graphql"
+  ],
+  "del_app_delivery_android_complete_application_15_screens": [
+   "/delivery/assignments",
+   "/delivery/collect",
+   "/delivery/dashboard",
+   "/delivery/failed",
+   "/delivery/history",
+   "/delivery/login",
+   "/delivery/navigation",
+   "/delivery/offline-sync",
+   "/delivery/pickup",
+   "/delivery/pod",
+   "/delivery/returns",
+   "/delivery/signature",
+   "/delivery/stops",
+   "/delivery/trip/TRP-309",
+   "/delivery/verify-recipient",
+   "/graphql"
+  ],
+  "delivery_android_27_views": [
+   "/delivery",
+   "/graphql"
+  ],
+  "dom_00_domain_suites_explorer": [
+   "/graphql"
+  ],
+  "dr_00_delivery_rider_workspace_mobile_field_app": [
+   "/graphql"
+  ],
+  "e2e_workflow_cross_role_qa_test_suite_board": [
+   "/api/wholesale"
+  ],
+  "example_bulk_seed_data_manager": [
+   "/graphql"
+  ],
+  "fin_00_invoices_returns_financial_ledger": [
+   "/graphql"
+  ],
+  "final_stitch_handoff": [
+   "/graphql"
+  ],
+  "flow_00_business_api_flows_hub": [
+   "/api/v1/auth/refresh",
+   "/api/v1/auth/register-chemist",
+   "/api/v1/billing/orders/ORD-9088/invoice",
+   "/api/v1/billing/reference/INV-2026-4491",
+   "/api/v1/cart/items",
+   "/api/v1/catalogue/trade-prices",
+   "/api/v1/delivery/stops/STP-9088/pod",
+   "/api/v1/delivery/trips/assign",
+   "/api/v1/documents/upload",
+   "/api/v1/finance/credit-notes",
+   "/api/v1/finance/credit/validate",
+   "/api/v1/finance/gst/reverse",
+   "/api/v1/finance/ledger/post-credit",
+   "/api/v1/finance/payables/post",
+   "/api/v1/notifications/credit-note",
+   "/api/v1/ops/retailers/RET-879/credit-limit",
+   "/api/v1/ops/retailers/RET-879/hub-bind",
+   "/api/v1/ops/retailers/RET-879/verify",
+   "/api/v1/orders/ORD-9088/confirm",
+   "/api/v1/orders/ORD-9088/deliver",
+   "/api/v1/purchase-orders",
+   "/api/v1/retailers/profile",
+   "/api/v1/returns/INVR-088/inspect",
+   "/api/v1/returns/INVR-088/items",
+   "/api/v1/suppliers",
+   "/api/v1/transfers/TRF-208/close",
+   "/api/v1/transfers/TRF-208/dispatch",
+   "/api/v1/transfers/TRF-208/receive",
+   "/api/v1/transfers/TRF-208/resolve-discrepancy",
+   "/api/v1/transfers/allocate",
+   "/api/v1/warehouse/batches",
+   "/api/v1/warehouse/goods-receipts",
+   "/api/v1/warehouse/inventory/post",
+   "/api/v1/warehouse/orders/ORD-9088/allocate-fefo",
+   "/api/v1/warehouse/packing/complete",
+   "/api/v1/warehouse/picking/confirm",
+   "/api/v1/warehouse/putaway",
+   "/api/v1/warehouses/WH-KOL-01/reservations",
+   "/api/v1/warehouses/authorized",
+   "/api/v1/warehouses/{warehouse_id}/inventory",
+   "/graphql"
+  ],
+  "iam_01..14_identity_access_domain_suite_12_tables": [
+   "/graphql"
+  ],
+  "inv_01..13_inventory_domain_suite_8_tables": [
+   "/graphql"
+  ],
+  "leg_01_privacy_policy": [
+   "/graphql"
+  ],
+  "leg_02_terms_and_conditions": [
+   "/graphql"
+  ],
+  "mob_01_splash_onboarding_android": [
+   "/graphql"
+  ],
+  "mob_02_mobile_login_otp": [
+   "/graphql"
+  ],
+  "mob_03_mobile_app_shell_5_role_navs": [
+   "/graphql"
+  ],
+  "mob_04_mobile_forms_sheets_dialogs": [
+   "/graphql"
+  ],
+  "mob_com_04_unified_notifications_inbox": [
+   "/graphql"
+  ],
+  "mob_com_05_unified_notification_detail": [
+   "/graphql"
+  ],
+  "mob_com_06_account_notification_preferences": [
+   "/graphql"
+  ],
+  "mob_del_01_rider_onboarding": [
+   "/graphql"
+  ],
+  "mob_pub_19_privacy_policy": [
+   "/graphql"
+  ],
+  "mob_pub_20_terms_conditions": [
+   "/graphql"
+  ],
+  "mob_pub_21_refund_return_policy": [
+   "/graphql"
+  ],
+  "mob_pub_22_shipping_cold_chain_policy": [
+   "/graphql"
+  ],
+  "mob_pub_23_404_page_not_found": [
+   "/graphql"
+  ],
+  "mob_pub_24_500_server_error": [
+   "/graphql"
+  ],
+  "mob_sa_28_bulk_seed_data_manager": [
+   "/graphql"
+  ],
+  "mob_sa_29_analytics_hub": [
+   "/graphql"
+  ],
+  "mob_sa_30_organizations_directory": [
+   "/graphql"
+  ],
+  "mob_sa_31_create_organization": [
+   "/graphql"
+  ],
+  "mob_sa_32_organization_details": [
+   "/graphql"
+  ],
+  "mob_sa_33_branches_directory": [
+   "/graphql"
+  ],
+  "mob_sa_34_create_branch": [
+   "/graphql"
+  ],
+  "mob_sa_35_branch_details": [
+   "/graphql"
+  ],
+  "mob_sa_36_register_warehouse": [
+   "/graphql"
+  ],
+  "mob_sa_37_warehouse_details": [
+   "/graphql"
+  ],
+  "mob_sa_38_warehouse_staff": [
+   "/graphql"
+  ],
+  "mob_sa_39_warehouse_inventory": [
+   "/graphql"
+  ],
+  "mob_sa_40_warehouse_orders": [
+   "/graphql"
+  ],
+  "mob_sa_41_user_permissions": [
+   "/graphql"
+  ],
+  "mob_sa_42_teams_staff_groups": [
+   "/graphql"
+  ],
+  "mob_sa_43_staff_activity": [
+   "/graphql"
+  ],
+  "mob_sa_44_active_sessions": [
+   "/graphql"
+  ],
+  "mob_sa_45_products_master": [
+   "/graphql"
+  ],
+  "mob_sa_46_create_product": [
+   "/graphql"
+  ],
+  "mob_sa_47_product_details": [
+   "/graphql"
+  ],
+  "mob_sa_48_categories_master": [
+   "/graphql"
+  ],
+  "mob_sa_49_brands_master": [
+   "/graphql"
+  ],
+  "mob_sa_50_manufacturers_master": [
+   "/graphql"
+  ],
+  "mob_sa_51_suppliers_directory": [
+   "/graphql"
+  ],
+  "mob_sa_52_create_supplier": [
+   "/graphql"
+  ],
+  "mob_sa_53_supplier_details": [
+   "/graphql"
+  ],
+  "mob_sa_54_distributors_directory": [
+   "/graphql"
+  ],
+  "mob_sa_55_batches_fefo_master": [
+   "/graphql"
+  ],
+  "mob_sa_56_low_stock_alerts": [
+   "/graphql"
+  ],
+  "mob_sa_57_stock_adjustments": [
+   "/graphql"
+  ],
+  "mob_wh_41_challan_returns": [
+   "/graphql"
+  ],
+  "mob_wh_42_invoice_returns": [
+   "/graphql"
+  ],
+  "mob_wh_43_credit_notes": [
+   "/graphql"
+  ],
+  "mob_wh_44_warehouse_payments": [
+   "/graphql"
+  ],
+  "mob_wh_45_advance_receipts": [
+   "/graphql"
+  ],
+  "mob_wh_46_customer_ledger": [
+   "/graphql"
+  ],
+  "mob_wh_47_stock_transfers": [
+   "/graphql"
+  ],
+  "mob_wh_48_transfer_detail": [
+   "/graphql"
+  ],
+  "mob_wh_49_transfer_receive": [
+   "/graphql"
+  ],
+  "mob_wh_50_warehouse_deliveries": [
+   "/graphql"
+  ],
+  "mob_wh_51_dispatch_ready_staging": [
+   "/graphql"
+  ],
+  "mob_wh_52_delivery_staff_handover": [
+   "/graphql"
+  ],
+  "mob_wh_53_delivery_handover_detail": [
+   "/graphql"
+  ],
+  "mob_wh_54_warehouse_reports": [
+   "/graphql"
+  ],
+  "mob_wh_55_stock_movement_report": [
+   "/graphql"
+  ],
+  "mob_wh_56_expiry_quarantine_report": [
+   "/graphql"
+  ],
+  "mob_wh_57_picking_productivity": [
+   "/graphql"
+  ],
+  "mob_wh_58_transfer_discrepancy": [
+   "/graphql"
+  ],
+  "mob_wh_59_create_stock_transfer": [
+   "/graphql"
+  ],
+  "mob_wh_select_warehouse_selection": [
+   "/graphql"
+  ],
+  "mobile_acc_01_profile": [
+   "/graphql"
+  ],
+  "mobile_acc_02_edit_profile": [
+   "/graphql"
+  ],
+  "mobile_acc_03_change_password": [
+   "/graphql"
+  ],
+  "mobile_acc_04_app_settings": [
+   "/graphql"
+  ],
+  "mobile_acc_05_language_selection": [
+   "/graphql"
+  ],
+  "mobile_acc_06_device_permissions": [
+   "/graphql"
+  ],
+  "mobile_auth_01_splash": [
+   "/graphql"
+  ],
+  "mobile_auth_02_onboarding": [
+   "/graphql"
+  ],
+  "mobile_auth_03_login": [
+   "/graphql"
+  ],
+  "mobile_auth_04_registration": [
+   "/graphql"
+  ],
+  "mobile_auth_05_otp_verification": [
+   "/graphql"
+  ],
+  "mobile_auth_06_forgot_password": [
+   "/graphql"
+  ],
+  "mobile_auth_07_reset_password": [
+   "/graphql"
+  ],
+  "mobile_auth_08_account_activation": [
+   "/graphql"
+  ],
+  "mobile_auth_09_session_expired": [
+   "/graphql"
+  ],
+  "mobile_auth_10_access_denied": [
+   "/graphql"
+  ],
+  "mobile_auth_11_logout_confirmation": [
+   "/graphql"
+  ],
+  "mobile_auth_12_registration_success": [
+   "/graphql"
+  ],
+  "mobile_auth_13_account_verification_status": [
+   "/graphql"
+  ],
+  "mobile_com_01_notifications_inbox": [
+   "/graphql"
+  ],
+  "mobile_com_02_notification_detail": [
+   "/graphql"
+  ],
+  "mobile_com_03_activity_timeline": [
+   "/graphql"
+  ],
+  "mobile_db_01_delivery_dashboard": [
+   "/graphql"
+  ],
+  "mobile_db_02_assigned_deliveries": [
+   "/graphql"
+  ],
+  "mobile_db_03_delivery_details": [
+   "/graphql"
+  ],
+  "mobile_db_04_pickup_verification": [
+   "/graphql"
+  ],
+  "mobile_db_05_pickup_confirmation": [
+   "/graphql"
+  ],
+  "mobile_db_06_route_map": [
+   "/graphql"
+  ],
+  "mobile_db_07_delivery_stops": [
+   "/graphql"
+  ],
+  "mobile_db_08_shop_contact": [
+   "/graphql"
+  ],
+  "mobile_db_09_in_transit": [
+   "/graphql"
+  ],
+  "mobile_db_10_arrival_confirmation": [
+   "/graphql"
+  ],
+  "mobile_db_11_item_verification": [
+   "/graphql"
+  ],
+  "mobile_db_12_pod_signature": [
+   "/graphql"
+  ],
+  "mobile_db_13_shop_stamp_photo": [
+   "/graphql"
+  ],
+  "mobile_db_14_delivery_confirmation": [
+   "/graphql"
+  ],
+  "mobile_db_15_failed_delivery": [
+   "/graphql"
+  ],
+  "mobile_db_16_cash_collection": [
+   "/graphql"
+  ],
+  "mobile_db_17_upi_collection": [
+   "/graphql"
+  ],
+  "mobile_db_18_collection_summary": [
+   "/graphql"
+  ],
+  "mobile_db_19_handover_summary": [
+   "/graphql"
+  ],
+  "mobile_db_20_delivery_history": [
+   "/graphql"
+  ],
+  "mobile_db_21_delivery_profile": [
+   "/graphql"
+  ],
+  "mobile_del_02_rider_kyc_verification": [
+   "/graphql"
+  ],
+  "mobile_del_03_rider_shift_sign_in": [
+   "/graphql"
+  ],
+  "mobile_del_04_courier_dashboard": [
+   "/graphql"
+  ],
+  "mobile_del_05_duty_availability": [
+   "/graphql"
+  ],
+  "mobile_del_06_assigned_runs": [
+   "/graphql"
+  ],
+  "mobile_del_07_new_trip_alert": [
+   "/graphql"
+  ],
+  "mobile_del_08_stop_handover_pod": [
+   "/graphql"
+  ],
+  "mobile_del_09_delivery_history": [
+   "/graphql"
+  ],
+  "mobile_del_10_courier_notifications": [
+   "/graphql"
+  ],
+  "mobile_del_11_courier_profile": [
+   "/graphql"
+  ],
+  "mobile_del_12_delivery_settings": [
+   "/graphql"
+  ],
+  "mobile_del_13_help_support": [
+   "/graphql"
+  ],
+  "mobile_del_14_trip_detail": [
+   "/graphql"
+  ],
+  "mobile_del_15_multi_stop_routes": [
+   "/graphql"
+  ],
+  "mobile_del_16_turn_by_turn_navigation": [
+   "/graphql"
+  ],
+  "mobile_del_17_warehouse_pickup": [
+   "/graphql"
+  ],
+  "mobile_del_18_in_transit_trip": [
+   "/graphql"
+  ],
+  "mobile_del_19_delivery_stop_detail": [
+   "/graphql"
+  ],
+  "mobile_del_20_recipient_verification": [
+   "/graphql"
+  ],
+  "mobile_del_21_recipient_signature": [
+   "/graphql"
+  ],
+  "mobile_del_22_proof_of_delivery": [
+   "/graphql"
+  ],
+  "mobile_del_23_pod_camera_capture": [
+   "/graphql"
+  ],
+  "mobile_del_24_delivery_payment": [
+   "/graphql"
+  ],
+  "mobile_del_25_failed_delivery": [
+   "/graphql"
+  ],
+  "mobile_del_26_return_to_warehouse": [
+   "/graphql"
+  ],
+  "mobile_del_27_cash_settlement": [
+   "/graphql"
+  ],
+  "mobile_leg_01_privacy_policy": [
+   "/graphql"
+  ],
+  "mobile_leg_02_terms_and_conditions": [
+   "/graphql"
+  ],
+  "mobile_oa_01_operations_dashboard": [
+   "/graphql"
+  ],
+  "mobile_oa_02_order_management": [
+   "/graphql"
+  ],
+  "mobile_oa_03_order_details": [
+   "/graphql"
+  ],
+  "mobile_oa_04_pending_orders": [
+   "/graphql"
+  ],
+  "mobile_oa_05_retailer_directory": [
+   "/graphql"
+  ],
+  "mobile_oa_06_add_retailer": [
+   "/graphql"
+  ],
+  "mobile_oa_07_retailer_verification": [
+   "/graphql"
+  ],
+  "mobile_oa_08_retailer_details": [
+   "/graphql"
+  ],
+  "mobile_oa_09_credit_limit_management": [
+   "/graphql"
+  ],
+  "mobile_oa_10_outstanding_payments": [
+   "/graphql"
+  ],
+  "mobile_oa_11_staff_directory": [
+   "/graphql"
+  ],
+  "mobile_oa_12_add_staff": [
+   "/graphql"
+  ],
+  "mobile_oa_13_staff_details": [
+   "/graphql"
+  ],
+  "mobile_oa_14_delivery_assignment": [
+   "/graphql"
+  ],
+  "mobile_oa_15_delivery_tracking": [
+   "/graphql"
+  ],
+  "mobile_oa_16_delivery_history": [
+   "/graphql"
+  ],
+  "mobile_oa_17_product_catalogue": [
+   "/graphql"
+  ],
+  "mobile_oa_18_inventory_overview": [
+   "/graphql"
+  ],
+  "mobile_oa_19_expiry_monitoring": [
+   "/graphql"
+  ],
+  "mobile_oa_20_payment_collection_overview": [
+   "/graphql"
+  ],
+  "mobile_oa_21_sales_reports": [
+   "/graphql"
+  ],
+  "mobile_oa_22_purchase_reports": [
+   "/graphql"
+  ],
+  "mobile_oa_23_stock_reports": [
+   "/graphql"
+  ],
+  "mobile_oa_24_gst_reports": [
+   "/graphql"
+  ],
+  "mobile_oa_25_notifications": [
+   "/graphql"
+  ],
+  "mobile_oa_26_chemist_verification_detail": [
+   "/graphql"
+  ],
+  "mobile_oa_27_chemist_ledger": [
+   "/graphql"
+  ],
+  "mobile_oa_28_chemist_orders": [
+   "/graphql"
+  ],
+  "mobile_oa_29_verification_case_detail": [
+   "/graphql"
+  ],
+  "mobile_oa_30_warehouse_staff_directory": [
+   "/graphql"
+  ],
+  "mobile_oa_31_delivery_staff_beat_areas": [
+   "/graphql"
+  ],
+  "mobile_oa_32_warehouses_overview": [
+   "/graphql"
+  ],
+  "mobile_oa_33_warehouse_details": [
+   "/graphql"
+  ],
+  "mobile_oa_34_warehouse_staff_assignment": [
+   "/graphql"
+  ],
+  "mobile_oa_35_suppliers_directory": [
+   "/graphql"
+  ],
+  "mobile_oa_36_add_internal_supplier": [
+   "/graphql"
+  ],
+  "mobile_oa_37_supplier_details_quotations": [
+   "/graphql"
+  ],
+  "mobile_oa_38_supplier_purchase_history": [
+   "/graphql"
+  ],
+  "mobile_oa_39_distributors_directory": [
+   "/graphql"
+  ],
+  "mobile_oa_40_manufacturers_directory": [
+   "/graphql"
+  ],
+  "mobile_oa_41_purchase_orders": [
+   "/graphql"
+  ],
+  "mobile_oa_42_create_purchase_order": [
+   "/graphql"
+  ],
+  "mobile_oa_43_purchase_order_details": [
+   "/graphql"
+  ],
+  "mobile_oa_44_product_details_stock": [
+   "/graphql"
+  ],
+  "mobile_oa_45_inter_warehouse_transfers": [
+   "/graphql"
+  ],
+  "mobile_oa_46_low_stock_reorder_alerts": [
+   "/graphql"
+  ],
+  "mobile_oa_47_order_exception_queue": [
+   "/graphql"
+  ],
+  "mobile_oa_48_orders_in_picking": [
+   "/graphql"
+  ],
+  "mobile_oa_49_packed_orders_trip_planning": [
+   "/graphql"
+  ],
+  "mobile_oa_50_deliveries_pod_settlement": [
+   "/graphql"
+  ],
+  "mobile_oa_51_failed_deliveries_exceptions": [
+   "/graphql"
+  ],
+  "mobile_oa_52_gst_invoice_management": [
+   "/graphql"
+  ],
+  "mobile_oa_53_delivery_challans": [
+   "/graphql"
+  ],
+  "mobile_oa_54_returns_credit_notes": [
+   "/graphql"
+  ],
+  "mobile_oa_55_payment_verification_reconciliation": [
+   "/graphql"
+  ],
+  "mobile_oa_56_chemist_advance_payments": [
+   "/graphql"
+  ],
+  "mobile_oa_57_customer_statements_ledger": [
+   "/graphql"
+  ],
+  "mobile_oa_58_reports_export_hub": [
+   "/graphql"
+  ],
+  "mobile_oa_59_collections_aging_report": [
+   "/graphql"
+  ],
+  "mobile_oa_60_warehouse_performance_report": [
+   "/graphql"
+  ],
+  "mobile_oa_61_announcements_broadcasts": [
+   "/graphql"
+  ],
+  "mobile_oa_62_bank_utr_reconciliation": [
+   "/graphql"
+  ],
+  "mobile_pub_01_landing_page": [
+   "/graphql"
+  ],
+  "mobile_pub_02_about_pharmacy_fantasy": [
+   "/graphql"
+  ],
+  "mobile_pub_03_how_ordering_works": [
+   "/graphql"
+  ],
+  "mobile_pub_04_public_products_catalogue": [
+   "/graphql"
+  ],
+  "mobile_pub_05_public_product_detail": [
+   "/graphql"
+  ],
+  "mobile_pub_06_product_categories": [
+   "/graphql"
+  ],
+  "mobile_pub_07_category_detail": [
+   "/graphql"
+  ],
+  "mobile_pub_08_pharmaceutical_brands": [
+   "/graphql"
+  ],
+  "mobile_pub_09_brand_detail": [
+   "/graphql"
+  ],
+  "mobile_pub_10_manufacturers": [
+   "/graphql"
+  ],
+  "mobile_pub_11_manufacturer_detail": [
+   "/graphql"
+  ],
+  "mobile_pub_12_for_retail_pharmacies": [
+   "/graphql"
+  ],
+  "mobile_pub_13_for_distributors_stockists": [
+   "/graphql"
+  ],
+  "mobile_pub_14_delivery_tracking": [
+   "/graphql"
+  ],
+  "mobile_pub_15_become_a_partner": [
+   "/graphql"
+  ],
+  "mobile_pub_16_contact_enquiry": [
+   "/graphql"
+  ],
+  "mobile_pub_17_public_support": [
+   "/graphql"
+  ],
+  "mobile_pub_18_frequently_asked_questions": [
+   "/graphql"
+  ],
+  "mobile_ret_01_retail_chemist_home": [
+   "/graphql"
+  ],
+  "mobile_ret_02_medicine_catalog": [
+   "/graphql"
+  ],
+  "mobile_ret_03_medicine_scheme_detail": [
+   "/graphql"
+  ],
+  "mobile_ret_04_cart_b2b_checkout": [
+   "/graphql"
+  ],
+  "mobile_ret_05_orders_list": [
+   "/graphql"
+  ],
+  "mobile_ret_06_order_tracking": [
+   "/graphql"
+  ],
+  "mobile_ret_07_invoices_ledger": [
+   "/graphql"
+  ],
+  "mobile_ret_08_gst_invoice_detail": [
+   "/graphql"
+  ],
+  "mobile_ret_09_chemist_account": [
+   "/graphql"
+  ],
+  "mobile_ret_10_notifications_offline": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_01_notifications": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_02_support_hub": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_03_support_tickets": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_04_create_support_ticket": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_05_ticket_conversation": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_06_account_profile_hub": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_07_shop_profile": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_08_drug_licenses": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_09_gst_information": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_10_delivery_addresses": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_11_authorized_team": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_12_account_settings": [
+   "/graphql"
+  ],
+  "mobile_ret_acc_13_help_center": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_01_chemist_dashboard": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_02_medicine_search": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_03_medicine_categories": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_04_brand_catalog_gsk": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_05_trade_offers": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_06_bonus_schemes": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_07_favourites": [
+   "/graphql"
+  ],
+  "mobile_ret_cat_08_recently_viewed": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_01_invoices_list": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_02_invoice_detail_pdf": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_03_delivery_challans": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_04_payments_history": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_05_make_payment": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_06_payment_receipt": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_07_chemist_ledger": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_08_ledger_statement": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_09_credit_utilization": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_10_advance_balance": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_11_returns_credit_notes": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_12_create_return_request": [
+   "/graphql"
+  ],
+  "mobile_ret_fin_13_return_detail_credit_note": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_01_chemist_onboarding": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_02_shop_owner_details": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_03_drug_license_20b_21b": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_04_gstin_tax_details": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_05_business_address": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_06_document_upload_preview": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_07_application_submitted": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_08_verification_status": [
+   "/graphql"
+  ],
+  "mobile_ret_ob_09_verification_rejected": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_01_retail_cart": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_02_cart_review": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_03_checkout_overview": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_04_delivery_address": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_05_warehouse_selection": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_06_payment_credit": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_07_order_confirmation": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_08_orders_hub": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_09_active_orders": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_10_order_detail": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_11_order_tracking": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_12_order_invoice": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_13_order_history": [
+   "/graphql"
+  ],
+  "mobile_ret_ord_14_quick_reorder": [
+   "/graphql"
+  ],
+  "mobile_rs_01_chemist_home": [
+   "/graphql"
+  ],
+  "mobile_rs_02_medicine_catalogue": [
+   "/graphql"
+  ],
+  "mobile_rs_03_search_results": [
+   "/graphql"
+  ],
+  "mobile_rs_04_category_listing": [
+   "/graphql"
+  ],
+  "mobile_rs_05_medicine_details": [
+   "/graphql"
+  ],
+  "mobile_rs_06_trade_price_details": [
+   "/graphql"
+  ],
+  "mobile_rs_07_schemes_and_offers": [
+   "/graphql"
+  ],
+  "mobile_rs_08_availability": [
+   "/graphql"
+  ],
+  "mobile_rs_09_cart": [
+   "/graphql"
+  ],
+  "mobile_rs_10_quantity_selection": [
+   "/graphql"
+  ],
+  "mobile_rs_11_order_summary": [
+   "/graphql"
+  ],
+  "mobile_rs_12_credit_availability": [
+   "/graphql"
+  ],
+  "mobile_rs_13_place_order": [
+   "/graphql"
+  ],
+  "mobile_rs_14_order_confirmation": [
+   "/graphql"
+  ],
+  "mobile_rs_15_my_orders": [
+   "/graphql"
+  ],
+  "mobile_rs_16_order_details": [
+   "/graphql"
+  ],
+  "mobile_rs_17_live_order_tracking": [
+   "/graphql"
+  ],
+  "mobile_rs_18_delivery_tracking": [
+   "/graphql"
+  ],
+  "mobile_rs_19_delivery_confirmation": [
+   "/graphql"
+  ],
+  "mobile_rs_20_invoice_list": [
+   "/graphql"
+  ],
+  "mobile_rs_21_invoice_details": [
+   "/graphql"
+  ],
+  "mobile_rs_22_invoice_download": [
+   "/graphql"
+  ],
+  "mobile_rs_23_payment_history": [
+   "/graphql"
+  ],
+  "mobile_rs_24_outstanding_balance": [
+   "/graphql"
+  ],
+  "mobile_rs_25_credit_limit_details": [
+   "/graphql"
+  ],
+  "mobile_rs_26_ledger": [
+   "/graphql"
+  ],
+  "mobile_rs_27_account_statement": [
+   "/graphql"
+  ],
+  "mobile_rs_28_shop_profile": [
+   "/graphql"
+  ],
+  "mobile_rs_29_drug_license_details": [
+   "/graphql"
+  ],
+  "mobile_rs_30_gstin_details": [
+   "/graphql"
+  ],
+  "mobile_rs_31_support_complaint": [
+   "/graphql"
+  ],
+  "mobile_sa_01_dashboard": [
+   "/graphql"
+  ],
+  "mobile_sa_02_business_overview": [
+   "/graphql"
+  ],
+  "mobile_sa_03_sales_analytics": [
+   "/graphql"
+  ],
+  "mobile_sa_04_purchase_analytics": [
+   "/graphql"
+  ],
+  "mobile_sa_05_inventory_overview": [
+   "/graphql"
+  ],
+  "mobile_sa_06_expiry_overview": [
+   "/graphql"
+  ],
+  "mobile_sa_07_order_monitoring": [
+   "/graphql"
+  ],
+  "mobile_sa_08_delivery_monitoring": [
+   "/graphql"
+  ],
+  "mobile_sa_09_retailer_directory": [
+   "/graphql"
+  ],
+  "mobile_sa_10_retailer_details": [
+   "/graphql"
+  ],
+  "mobile_sa_11_staff_directory": [
+   "/graphql"
+  ],
+  "mobile_sa_12_staff_details": [
+   "/graphql"
+  ],
+  "mobile_sa_13_create_user": [
+   "/graphql"
+  ],
+  "mobile_sa_14_role_management": [
+   "/graphql"
+  ],
+  "mobile_sa_15_permission_management": [
+   "/graphql"
+  ],
+  "mobile_sa_16_financial_overview": [
+   "/graphql"
+  ],
+  "mobile_sa_17_ledger_overview": [
+   "/graphql"
+  ],
+  "mobile_sa_18_gst_reports": [
+   "/graphql"
+  ],
+  "mobile_sa_19_audit_logs": [
+   "/graphql"
+  ],
+  "mobile_sa_20_system_settings": [
+   "/graphql"
+  ],
+  "mobile_sa_21_warehouse_branch_management": [
+   "/graphql"
+  ],
+  "mobile_sa_22_tax_settings": [
+   "/graphql"
+  ],
+  "mobile_sa_23_notification_settings": [
+   "/graphql"
+  ],
+  "mobile_sa_24_integrations": [
+   "/graphql"
+  ],
+  "mobile_sa_25_system_health": [
+   "/graphql"
+  ],
+  "mobile_sa_26_backup_management": [
+   "/graphql"
+  ],
+  "mobile_sa_27_security_management": [
+   "/graphql"
+  ],
+  "mobile_sa_58_inter_warehouse_transfers": [
+   "/graphql"
+  ],
+  "mobile_sa_59_inventory_audits": [
+   "/graphql"
+  ],
+  "mobile_sa_60_order_details_timeline": [
+   "/graphql"
+  ],
+  "mobile_sa_61_delivery_tracking_pod": [
+   "/graphql"
+  ],
+  "mobile_sa_62_delivery_assignments": [
+   "/graphql"
+  ],
+  "mobile_sa_63_gst_invoices_preview": [
+   "/graphql"
+  ],
+  "mobile_sa_64_delivery_challans_preview": [
+   "/graphql"
+  ],
+  "mobile_sa_65_return_approval_inspection": [
+   "/graphql"
+  ],
+  "mobile_sa_66_credit_notes": [
+   "/graphql"
+  ],
+  "mobile_sa_67_payment_verification": [
+   "/graphql"
+  ],
+  "mobile_sa_68_advance_payments": [
+   "/graphql"
+  ],
+  "mobile_sa_69_credit_exposure_financial_audit": [
+   "/graphql"
+  ],
+  "mobile_sa_70_reports_analytics_hub": [
+   "/graphql"
+  ],
+  "mobile_sa_71_inventory_fefo_reports": [
+   "/graphql"
+  ],
+  "mobile_sa_72_warehouse_performance_report": [
+   "/graphql"
+  ],
+  "mobile_sa_73_collections_aging_report": [
+   "/graphql"
+  ],
+  "mobile_sa_74_margin_profitability_report": [
+   "/graphql"
+  ],
+  "mobile_sa_75_super_admin_notifications": [
+   "/graphql"
+  ],
+  "mobile_sa_76_platform_announcements": [
+   "/graphql"
+  ],
+  "mobile_sa_78_credit_policy_settings": [
+   "/graphql"
+  ],
+  "mobile_sa_79_delivery_sla_settings": [
+   "/graphql"
+  ],
+  "mobile_sa_80_super_admin_profile": [
+   "/graphql"
+  ],
+  "mobile_sa_81_super_admin_help_runbooks": [
+   "/graphql"
+  ],
+  "mobile_sup_01_help_centre": [
+   "/graphql"
+  ],
+  "mobile_sup_02_contact_support": [
+   "/graphql"
+  ],
+  "mobile_sup_03_support_ticket": [
+   "/graphql"
+  ],
+  "mobile_sys_01_maintenance": [
+   "/graphql"
+  ],
+  "mobile_sys_02_offline": [
+   "/graphql"
+  ],
+  "mobile_sys_03_update_required": [
+   "/graphql"
+  ],
+  "mobile_wh_01_warehouse_dashboard": [
+   "/graphql"
+  ],
+  "mobile_wh_02_product_catalogue": [
+   "/graphql"
+  ],
+  "mobile_wh_03_product_details": [
+   "/graphql"
+  ],
+  "mobile_wh_04_add_product": [
+   "/graphql"
+  ],
+  "mobile_wh_05_edit_product": [
+   "/graphql"
+  ],
+  "mobile_wh_06_categories": [
+   "/graphql"
+  ],
+  "mobile_wh_07_manufacturers": [
+   "/graphql"
+  ],
+  "mobile_wh_08_inventory_dashboard": [
+   "/graphql"
+  ],
+  "mobile_wh_09_batch_inventory": [
+   "/graphql"
+  ],
+  "mobile_wh_10_batch_details": [
+   "/graphql"
+  ],
+  "mobile_wh_11_add_batch": [
+   "/graphql"
+  ],
+  "mobile_wh_12_barcode_scanner": [
+   "/graphql"
+  ],
+  "mobile_wh_13_stock_inward": [
+   "/graphql"
+  ],
+  "mobile_wh_14_supplier_purchase_entry": [
+   "/graphql"
+  ],
+  "mobile_wh_15_supplier_directory": [
+   "/graphql"
+  ],
+  "mobile_wh_16_purchase_details": [
+   "/graphql"
+  ],
+  "mobile_wh_17_stock_adjustment": [
+   "/graphql"
+  ],
+  "mobile_wh_18_stock_audit": [
+   "/graphql"
+  ],
+  "mobile_wh_19_expiry_management": [
+   "/graphql"
+  ],
+  "mobile_wh_20_low_stock": [
+   "/graphql"
+  ],
+  "mobile_wh_21_stock_movement": [
+   "/graphql"
+  ],
+  "mobile_wh_22_new_orders_queue": [
+   "/graphql"
+  ],
+  "mobile_wh_23_order_details": [
+   "/graphql"
+  ],
+  "mobile_wh_24_fefo_allocation": [
+   "/graphql"
+  ],
+  "mobile_wh_25_picking_list": [
+   "/graphql"
+  ],
+  "mobile_wh_26_picking_verification": [
+   "/graphql"
+  ],
+  "mobile_wh_27_packing": [
+   "/graphql"
+  ],
+  "mobile_wh_28_packed_orders": [
+   "/graphql"
+  ],
+  "mobile_wh_29_delivery_assignment": [
+   "/graphql"
+  ],
+  "mobile_wh_30_delivery_challan": [
+   "/graphql"
+  ],
+  "mobile_wh_31_challan_details": [
+   "/graphql"
+  ],
+  "mobile_wh_32_challan_returns": [
+   "/graphql"
+  ],
+  "mobile_wh_33_gst_invoice_generation": [
+   "/graphql"
+  ],
+  "mobile_wh_34_invoice_details": [
+   "/graphql"
+  ],
+  "mobile_wh_35_invoice_pdf_preview": [
+   "/graphql"
+  ],
+  "mobile_wh_36_invoice_returns": [
+   "/graphql"
+  ],
+  "mobile_wh_37_credit_note": [
+   "/graphql"
+  ],
+  "mobile_wh_38_advance_payment_entry": [
+   "/graphql"
+  ],
+  "mobile_wh_39_payment_collection": [
+   "/graphql"
+  ],
+  "mobile_wh_40_retailer_ledger": [
+   "/graphql"
+  ],
+  "oa_00_district_operations_admin_governance": [
+   "/graphql"
+  ],
+  "oa_01_operations_dashboard": [
+   "/graphql"
+  ],
+  "oa_02_order_management": [
+   "/graphql"
+  ],
+  "oa_03_order_details": [
+   "/graphql"
+  ],
+  "oa_04_pending_orders": [
+   "/graphql"
+  ],
+  "oa_05_retailer_directory": [
+   "/graphql"
+  ],
+  "oa_06_add_retailer": [
+   "/graphql"
+  ],
+  "oa_07_retailer_verification": [
+   "/graphql"
+  ],
+  "oa_08_retailer_details": [
+   "/graphql"
+  ],
+  "oa_09_credit_limit_management": [
+   "/graphql"
+  ],
+  "oa_10_outstanding_payments": [
+   "/graphql"
+  ],
+  "oa_11_staff_directory": [
+   "/graphql"
+  ],
+  "oa_12_add_staff": [
+   "/graphql"
+  ],
+  "oa_13_staff_details": [
+   "/graphql"
+  ],
+  "oa_14_delivery_assignment": [
+   "/graphql"
+  ],
+  "oa_15_delivery_tracking": [
+   "/graphql"
+  ],
+  "oa_16_delivery_history": [
+   "/graphql"
+  ],
+  "oa_17_product_catalogue": [
+   "/graphql"
+  ],
+  "oa_18_inventory_overview": [
+   "/graphql"
+  ],
+  "oa_19_expiry_monitoring": [
+   "/graphql"
+  ],
+  "oa_20_payment_collection_overview": [
+   "/graphql"
+  ],
+  "oa_21_sales_reports": [
+   "/graphql"
+  ],
+  "oa_22_purchase_reports": [
+   "/graphql"
+  ],
+  "oa_23_stock_reports": [
+   "/graphql"
+  ],
+  "oa_24_gst_reports": [
+   "/graphql"
+  ],
+  "oa_25_notifications": [
+   "/graphql"
+  ],
+  "oa_26_chemist_verification_detail": [
+   "/graphql"
+  ],
+  "oa_27_chemist_ledger": [
+   "/graphql"
+  ],
+  "oa_28_chemist_orders": [
+   "/graphql"
+  ],
+  "oa_29_verification_case_detail": [
+   "/graphql"
+  ],
+  "oa_30_warehouse_staff_directory": [
+   "/graphql"
+  ],
+  "oa_31_delivery_staff_beat_areas": [
+   "/graphql"
+  ],
+  "oa_32_warehouses_overview": [
+   "/graphql"
+  ],
+  "oa_33_warehouse_details": [
+   "/graphql"
+  ],
+  "oa_34_warehouse_staff_assignment": [
+   "/graphql"
+  ],
+  "oa_35_suppliers_directory_internal": [
+   "/graphql"
+  ],
+  "oa_36_add_internal_supplier": [
+   "/graphql"
+  ],
+  "oa_37_supplier_details_quotations": [
+   "/graphql"
+  ],
+  "oa_38_supplier_purchase_history": [
+   "/graphql"
+  ],
+  "oa_39_distributors_directory": [
+   "/graphql"
+  ],
+  "oa_40_manufacturers_directory": [
+   "/graphql"
+  ],
+  "oa_41_purchase_orders": [
+   "/graphql"
+  ],
+  "oa_42_create_purchase_order": [
+   "/graphql"
+  ],
+  "oa_43_purchase_order_details_grn_timeline": [
+   "/graphql"
+  ],
+  "oa_44_product_details_warehouse_stock": [
+   "/graphql"
+  ],
+  "oa_45_inter_warehouse_transfers": [
+   "/graphql"
+  ],
+  "oa_46_low_stock_reorder_alerts": [
+   "/graphql"
+  ],
+  "oa_47_order_exception_review_queue": [
+   "/graphql"
+  ],
+  "oa_48_orders_in_picking": [
+   "/graphql"
+  ],
+  "oa_49_packed_orders_trip_planning": [
+   "/graphql"
+  ],
+  "oa_50_deliveries_pod_settlement": [
+   "/graphql"
+  ],
+  "oa_51_failed_deliveries_exceptions": [
+   "/graphql"
+  ],
+  "oa_52_gst_invoice_management": [
+   "/graphql"
+  ],
+  "oa_53_delivery_challans": [
+   "/graphql"
+  ],
+  "oa_54_returns_credit_notes": [
+   "/graphql"
+  ],
+  "oa_55_payment_verification_reconciliation": [
+   "/graphql"
+  ],
+  "oa_56_chemist_advance_payments": [
+   "/graphql"
+  ],
+  "oa_57_customer_statements_ledger": [
+   "/graphql"
+  ],
+  "oa_58_reports_export_hub": [
+   "/graphql"
+  ],
+  "oa_59_collections_aging_report": [
+   "/graphql"
+  ],
+  "oa_60_warehouse_performance_report": [
+   "/graphql"
+  ],
+  "oa_61_announcements_broadcasts": [
+   "/graphql"
+  ],
+  "oa_62_bank_utr_reconciliation_workbench": [
+   "/graphql"
+  ],
+  "oa_63_district_operations_admin_workspace": [
+   "/graphql"
+  ],
+  "oa_app_operations_admin_complete_application_13_modules": [
+   "/graphql",
+   "/ops"
+  ],
+  "oa_business_management_17_routes": [
+   "/delivery",
+   "/graphql"
+  ],
+  "oa_finance_reporting_17_routes": [
+   "/graphql",
+   "/warehouse"
+  ],
+  "oa_new_01_warehouse_operations_detail": [
+   "/graphql"
+  ],
+  "oa_new_02_chemist_kyc_licence_review": [
+   "/graphql"
+  ],
+  "oa_new_03_supplier_profile_detail": [
+   "/graphql"
+  ],
+  "oa_new_04_procurement_overview": [
+   "/graphql"
+  ],
+  "oa_new_05_operational_activity_stream": [
+   "/graphql"
+  ],
+  "oa_operations_dashboard_people_15_routes": [
+   "/chemist",
+   "/delivery",
+   "/graphql",
+   "/shopkeeper",
+   "/warehouse"
+  ],
+  "ord_01..13_orders_fulfillment_domain_suite_5_tables": [
+   "/graphql"
+  ],
+  "org_01..09_organization_warehouse_domain_suite_5_tables": [
+   "/graphql"
+  ],
+  "pharmacy_fantasy_desktop_application_shell_1440px": [
+   "/graphql"
+  ],
+  "pharmacy_fantasy_global_navigation_information_architecture_map": [
+   "/account",
+   "/admin",
+   "/admin/catalogue",
+   "/admin/chemists",
+   "/admin/chemists/verification",
+   "/admin/credit",
+   "/admin/deliveries/assign",
+   "/admin/inventory/expiry",
+   "/admin/orders",
+   "/admin/orders/pending",
+   "/admin/payments/outstanding",
+   "/admin/reports/gst",
+   "/delivery",
+   "/delivery/assigned",
+   "/delivery/camera",
+   "/delivery/cash-settlement",
+   "/delivery/payment",
+   "/delivery/pickup",
+   "/delivery/route",
+   "/delivery/signature",
+   "/retail",
+   "/retail/cart",
+   "/retail/catalogue",
+   "/retail/invoices",
+   "/retail/ledger",
+   "/retail/orders",
+   "/retail/orders/track",
+   "/retail/schemes",
+   "/super-admin",
+   "/super-admin/analytics/business",
+   "/super-admin/analytics/purchase",
+   "/super-admin/analytics/sales",
+   "/super-admin/audit-logs",
+   "/super-admin/branches",
+   "/super-admin/finance",
+   "/super-admin/permissions",
+   "/super-admin/roles",
+   "/super-admin/security",
+   "/super-admin/staff",
+   "/super-admin/tax/gst",
+   "/support",
+   "/warehouse",
+   "/warehouse/inventory/batches",
+   "/warehouse/inward",
+   "/warehouse/products",
+   "/warehouse/purchases/new",
+   "/warehouse/scanner",
+   "/warehouse/suppliers"
+  ],
+  "pharmacy_fantasy_master_system_architecture": [
+   "/graphql"
+  ],
+  "pharmacy_fantasy_table_detail_data_explorer": [
+   "/admin/chemists",
+   "/admin/deliveries",
+   "/admin/finance/reconciliation",
+   "/admin/invoices",
+   "/admin/orders",
+   "/admin/payments",
+   "/chemist/invoices",
+   "/chemist/orders",
+   "/chemist/profile",
+   "/graphql",
+   "/super-admin/warehouses",
+   "/warehouse/inventory/batches",
+   "/warehouse/orders",
+   "/warehouse/orders/:id/pick",
+   "/warehouse/transfers/create"
+  ],
+  "proc_01..10_supplier_procurement_domain_suite_7_tables": [
+   "/graphql"
+  ],
+  "project_catalog_complete_item_index_all_981_items": [
+   "/delivery/assignments",
+   "/delivery/assignments/[id]",
+   "/delivery/assignments/new",
+   "/delivery/availability",
+   "/delivery/dashboard",
+   "/delivery/help",
+   "/delivery/history",
+   "/delivery/login",
+   "/delivery/notifications",
+   "/delivery/onboarding",
+   "/delivery/profile",
+   "/delivery/settings",
+   "/delivery/verification",
+   "/retail",
+   "/retail/account",
+   "/retail/advances",
+   "/retail/cart",
+   "/retail/cart/review",
+   "/retail/catalog",
+   "/retail/catalog/[id]",
+   "/retail/catalog/brands/[id]",
+   "/retail/catalog/categories",
+   "/retail/catalog/offers",
+   "/retail/catalog/schemes",
+   "/retail/catalog/search",
+   "/retail/challans",
+   "/retail/checkout",
+   "/retail/checkout/address",
+   "/retail/checkout/confirmation",
+   "/retail/checkout/payment",
+   "/retail/checkout/warehouse",
+   "/retail/credit",
+   "/retail/dashboard",
+   "/retail/favourites",
+   "/retail/help",
+   "/retail/invoices",
+   "/retail/invoices/[id]",
+   "/retail/ledger",
+   "/retail/ledger/invoice/[id]",
+   "/retail/ledger/statement",
+   "/retail/notifications",
+   "/retail/onboarding",
+   "/retail/onboarding/address",
+   "/retail/onboarding/business",
+   "/retail/onboarding/documents",
+   "/retail/onboarding/gst",
+   "/retail/onboarding/licenses",
+   "/retail/onboarding/submitted",
+   "/retail/orders",
+   "/retail/orders/[id]",
+   "/retail/orders/[id]/invoice",
+   "/retail/orders/[id]/tracking",
+   "/retail/orders/active",
+   "/retail/orders/history",
+   "/retail/orders/reorder",
+   "/retail/payments",
+   "/retail/payments/[id]",
+   "/retail/payments/make",
+   "/retail/profile",
+   "/retail/profile/addresses",
+   "/retail/profile/gst",
+   "/retail/profile/licenses",
+   "/retail/profile/shop-profile",
+   "/retail/profile/team",
+   "/retail/recently-viewed",
+   "/retail/returns",
+   "/retail/returns/[id]",
+   "/retail/returns/create",
+   "/retail/settings",
+   "/retail/support",
+   "/retail/support/tickets",
+   "/retail/support/tickets/[id]",
+   "/retail/support/tickets/create",
+   "/retail/verification",
+   "/retail/verification/rejected"
+  ],
+  "projectchecklistsandgapsboard.html": [
+   "/account/sessions",
+   "/account/theme",
+   "/admin/activity",
+   "/admin/purchases",
+   "/admin/suppliers/[id]",
+   "/admin/verifications/[id]",
+   "/admin/warehouses/[id]",
+   "/delivery/earnings",
+   "/delivery/trips",
+   "/delivery/vehicle",
+   "/delivery/verification",
+   "/graphql",
+   "/retail/favourites",
+   "/retail/onboarding/submitted",
+   "/retail/reorder",
+   "/retail/team",
+   "/retail/verification/rejected",
+   "/super-admin/distributors",
+   "/super-admin/inventory/batches",
+   "/super-admin/manufacturers",
+   "/super-admin/notifications",
+   "/super-admin/purchases/suppliers",
+   "/super-admin/reports/collections",
+   "/super-admin/returns",
+   "/super-admin/settings/warehouses",
+   "/super-admin/suppliers",
+   "/support/tickets",
+   "/warehouse/collections/utr-reconciliation",
+   "/warehouse/inventory/transfers",
+   "/warehouse/inventory/transfers/new",
+   "/warehouse/purchases/import",
+   "/warehouse/reports/transfers"
+  ],
+  "pub_01_landing_page": [
+   "/graphql"
+  ],
+  "pub_02_about_pharmacy_fantasy": [
+   "/graphql"
+  ],
+  "pub_03_how_ordering_works": [
+   "/graphql"
+  ],
+  "pub_04_public_products_catalogue": [
+   "/graphql"
+  ],
+  "pub_05_public_product_detail": [
+   "/graphql"
+  ],
+  "pub_06_product_categories": [
+   "/graphql"
+  ],
+  "pub_07_category_detail": [
+   "/graphql"
+  ],
+  "pub_08_pharmaceutical_brands": [
+   "/graphql"
+  ],
+  "pub_09_brand_detail": [
+   "/graphql"
+  ],
+  "pub_10_manufacturers": [
+   "/graphql"
+  ],
+  "pub_11_manufacturer_detail": [
+   "/graphql"
+  ],
+  "pub_12_for_retail_pharmacies": [
+   "/graphql"
+  ],
+  "pub_13_for_distributors_stockists": [
+   "/graphql"
+  ],
+  "pub_14_delivery_tracking": [
+   "/graphql"
+  ],
+  "pub_15_become_a_partner": [
+   "/graphql"
+  ],
+  "pub_16_contact_enquiry": [
+   "/graphql"
+  ],
+  "pub_17_public_support": [
+   "/graphql"
+  ],
+  "pub_18_frequently_asked_questions": [
+   "/graphql"
+  ],
+  "pub_19_privacy_policy": [
+   "/graphql"
+  ],
+  "pub_20_terms_conditions": [
+   "/graphql"
+  ],
+  "pub_21_refund_return_policy": [
+   "/graphql"
+  ],
+  "pub_22_shipping_cold_chain_policy": [
+   "/graphql"
+  ],
+  "pub_23_404_page_not_found": [
+   "/graphql"
+  ],
+  "pub_24_500_server_error": [
+   "/graphql"
+  ],
+  "pub_25_become_a_partner": [
+   "/graphql"
+  ],
+  "pub_guest_guest_experience_onboarding_hub": [
+   "/graphql"
+  ],
+  "pub_kc_medicine_knowledge_research_center": [
+   "/graphql"
+  ],
+  "public_website_22_routes_desktop": [
+   "/delivery",
+   "/graphql",
+   "/support"
+  ],
+  "public_website_22_routes_mobile": [
+   "/delivery",
+   "/graphql",
+   "/support"
+  ],
+  "public_website_22_routes_tablet": [
+   "/delivery",
+   "/graphql",
+   "/support"
+  ],
+  "qa_00_qa_coverage_governance_hub": [
+   "/chemist",
+   "/graphql",
+   "/ops",
+   "/rider",
+   "/super-admin",
+   "/warehouse"
+  ],
+  "rep_00_role_specific_reports_analytics": [
+   "/graphql"
+  ],
+  "responsive_variant_1024px_small_laptop": [
+   "/graphql"
+  ],
+  "responsive_variant_1280px_laptop": [
+   "/graphql"
+  ],
+  "responsive_variant_1440px_desktop": [
+   "/graphql"
+  ],
+  "responsive_variant_1920px_large_desktop_centered": [
+   "/graphql"
+  ],
+  "responsive_variant_320px_compact_mobile": [
+   "/graphql"
+  ],
+  "responsive_variant_375px_standard_mobile": [
+   "/graphql"
+  ],
+  "responsive_variant_390px_target_mobile": [
+   "/graphql"
+  ],
+  "responsive_variant_768px_tablet": [
+   "/graphql"
+  ],
+  "ret_01..09_returns_credit_notes_domain_suite_5_tables": [
+   "/graphql"
+  ],
+  "ret_01_retail_chemist_home_retail": [
+   "/graphql"
+  ],
+  "ret_02_medicine_catalog_retail_catalog": [
+   "/graphql"
+  ],
+  "ret_03_medicine_scheme_detail_retail_catalog_id": [
+   "/graphql"
+  ],
+  "ret_04_cart_b2b_checkout_retail_cart": [
+   "/graphql"
+  ],
+  "ret_05_orders_list_retail_orders": [
+   "/graphql"
+  ],
+  "ret_06_order_tracking_retail_orders_id": [
+   "/graphql"
+  ],
+  "ret_07_invoices_ledger_retail_ledger": [
+   "/graphql"
+  ],
+  "ret_08_gst_invoice_detail_retail_ledger_invoice_id": [
+   "/graphql"
+  ],
+  "ret_09_chemist_account_retail_account": [
+   "/graphql"
+  ],
+  "ret_10_notifications_offline_state_retail_notifications": [
+   "/graphql"
+  ],
+  "ret_acc_01_notifications_detail_retail_notifications": [
+   "/graphql"
+  ],
+  "ret_acc_02_support_hub_retail_support": [
+   "/graphql"
+  ],
+  "ret_acc_03_support_tickets_retail_support_tickets": [
+   "/graphql"
+  ],
+  "ret_acc_04_create_support_ticket_retail_support_tickets_create": [
+   "/graphql"
+  ],
+  "ret_acc_05_ticket_conversation_retail_support_tickets_id": [
+   "/graphql"
+  ],
+  "ret_acc_06_account_profile_hub_retail_profile": [
+   "/graphql"
+  ],
+  "ret_acc_07_shop_profile_retail_profile_shop_profile": [
+   "/graphql"
+  ],
+  "ret_acc_08_drug_licenses_retail_profile_licenses": [
+   "/graphql"
+  ],
+  "ret_acc_09_gst_information_retail_profile_gst": [
+   "/graphql"
+  ],
+  "ret_acc_10_delivery_addresses_retail_profile_addresses": [
+   "/graphql"
+  ],
+  "ret_acc_11_authorized_team_retail_profile_team": [
+   "/graphql"
+  ],
+  "ret_acc_12_security_language_theme_retail_settings": [
+   "/graphql"
+  ],
+  "ret_acc_13_help_center_retail_help": [
+   "/graphql"
+  ],
+  "ret_cat_01_chemist_dashboard_retail_dashboard": [
+   "/graphql"
+  ],
+  "ret_cat_02_medicine_search_suggestions_retail_catalog_search": [
+   "/graphql"
+  ],
+  "ret_cat_03_medicine_categories_retail_catalog_categories": [
+   "/graphql"
+  ],
+  "ret_cat_04_brand_catalog_gsk_retail_catalog_brands_id": [
+   "/graphql"
+  ],
+  "ret_cat_05_trade_offers_retail_catalog_offers": [
+   "/graphql"
+  ],
+  "ret_cat_06_bonus_schemes_retail_catalog_schemes": [
+   "/graphql"
+  ],
+  "ret_cat_07_favourites_retail_favourites": [
+   "/graphql"
+  ],
+  "ret_cat_08_recently_viewed_retail_recently_viewed": [
+   "/graphql"
+  ],
+  "ret_fin_01_invoices_list_retail_invoices": [
+   "/graphql"
+  ],
+  "ret_fin_02_invoice_detail_pdf_retail_invoices_id": [
+   "/graphql"
+  ],
+  "ret_fin_03_delivery_challans_retail_challans": [
+   "/graphql"
+  ],
+  "ret_fin_04_payments_history_retail_payments": [
+   "/graphql"
+  ],
+  "ret_fin_05_make_payment_retail_payments_make": [
+   "/graphql"
+  ],
+  "ret_fin_06_payment_receipt_retail_payments_id": [
+   "/graphql"
+  ],
+  "ret_fin_07_chemist_ledger_retail_ledger": [
+   "/graphql"
+  ],
+  "ret_fin_08_ledger_statement_retail_ledger_statement": [
+   "/graphql"
+  ],
+  "ret_fin_09_credit_utilization_retail_credit": [
+   "/graphql"
+  ],
+  "ret_fin_10_advance_balance_retail_advances": [
+   "/graphql"
+  ],
+  "ret_fin_11_returns_credit_notes_retail_returns": [
+   "/graphql"
+  ],
+  "ret_fin_12_create_return_request_retail_returns_create": [
+   "/graphql"
+  ],
+  "ret_fin_13_return_detail_credit_note_retail_returns_id": [
+   "/graphql"
+  ],
+  "ret_ob_01_chemist_onboarding_retail_onboarding": [
+   "/graphql"
+  ],
+  "ret_ob_02_shop_owner_details_retail_onboarding_business": [
+   "/graphql"
+  ],
+  "ret_ob_03_drug_license_20b_21b_retail_onboarding_licenses": [
+   "/graphql"
+  ],
+  "ret_ob_04_gstin_tax_details_retail_onboarding_gst": [
+   "/graphql"
+  ],
+  "ret_ob_05_business_address_retail_onboarding_address": [
+   "/graphql"
+  ],
+  "ret_ob_06_document_upload_preview_retail_onboarding_documents": [
+   "/graphql"
+  ],
+  "ret_ob_07_application_submitted_retail_onboarding_submitted": [
+   "/graphql"
+  ],
+  "ret_ob_08_verification_status_retail_verification": [
+   "/graphql"
+  ],
+  "ret_ob_09_verification_rejected_retail_verification_rejected": [
+   "/graphql"
+  ],
+  "ret_ord_01_retail_cart_retail_cart": [
+   "/graphql"
+  ],
+  "ret_ord_02_cart_review_retail_cart_review": [
+   "/graphql"
+  ],
+  "ret_ord_03_checkout_retail_checkout": [
+   "/graphql"
+  ],
+  "ret_ord_04_delivery_address_retail_checkout_address": [
+   "/graphql"
+  ],
+  "ret_ord_05_warehouse_selection_retail_checkout_warehouse": [
+   "/graphql"
+  ],
+  "ret_ord_06_payment_credit_retail_checkout_payment": [
+   "/graphql"
+  ],
+  "ret_ord_07_order_confirmation_retail_checkout_confirmation": [
+   "/graphql"
+  ],
+  "ret_ord_08_orders_hub_retail_orders": [
+   "/graphql"
+  ],
+  "ret_ord_09_active_orders_retail_orders_active": [
+   "/graphql"
+  ],
+  "ret_ord_10_order_detail_retail_orders_id": [
+   "/graphql"
+  ],
+  "ret_ord_11_order_tracking_retail_orders_id_tracking": [
+   "/graphql"
+  ],
+  "ret_ord_12_order_invoice_retail_orders_id_invoice": [
+   "/graphql"
+  ],
+  "ret_ord_13_order_history_retail_orders_history": [
+   "/graphql"
+  ],
+  "ret_ord_14_quick_reorder_retail_orders_reorder": [
+   "/graphql"
+  ],
+  "ret_pwa_chemist_shopkeeper_complete_pwa_21_modules": [
+   "/chemist/cart",
+   "/chemist/catalogue",
+   "/chemist/checkout",
+   "/chemist/credit",
+   "/chemist/dashboard",
+   "/chemist/documents",
+   "/chemist/invoices",
+   "/chemist/ledger",
+   "/chemist/notifications",
+   "/chemist/orders",
+   "/chemist/payments",
+   "/chemist/product/SKU-1042",
+   "/chemist/profile",
+   "/chemist/register",
+   "/chemist/returns",
+   "/chemist/schemes",
+   "/chemist/search",
+   "/chemist/support",
+   "/chemist/tracking",
+   "/chemist/trade-prices",
+   "/chemist/verification",
+   "/graphql"
+  ],
+  "rs_new_01_chemist_onboarding_submitted": [
+   "/graphql"
+  ],
+  "rs_new_02_verification_rejected_resubmit": [
+   "/graphql"
+  ],
+  "rs_new_03_favourite_medicines_quick_list": [
+   "/graphql"
+  ],
+  "rs_new_04_reorder_previous_items_workbench": [
+   "/graphql"
+  ],
+  "rs_new_05_shop_team_members_permissions": [
+   "/graphql"
+  ],
+  "sa_00_super_admin_global_control_center": [
+   "/graphql"
+  ],
+  "sa_01_super_admin_dashboard": [
+   "/graphql"
+  ],
+  "sa_02_business_overview": [
+   "/graphql"
+  ],
+  "sa_03_sales_analytics": [
+   "/graphql"
+  ],
+  "sa_04_purchase_analytics": [
+   "/graphql"
+  ],
+  "sa_05_inventory_overview": [
+   "/graphql"
+  ],
+  "sa_06_expiry_overview": [
+   "/graphql"
+  ],
+  "sa_07_order_monitoring": [
+   "/graphql"
+  ],
+  "sa_08_delivery_monitoring": [
+   "/graphql"
+  ],
+  "sa_09_retailer_directory": [
+   "/graphql"
+  ],
+  "sa_10_retailer_details": [
+   "/graphql"
+  ],
+  "sa_11_staff_directory": [
+   "/graphql"
+  ],
+  "sa_12_staff_details": [
+   "/graphql"
+  ],
+  "sa_13_create_user": [
+   "/graphql"
+  ],
+  "sa_14_role_management": [
+   "/graphql"
+  ],
+  "sa_15_permission_management": [
+   "/graphql"
+  ],
+  "sa_16_financial_overview": [
+   "/graphql"
+  ],
+  "sa_17_ledger_overview": [
+   "/graphql"
+  ],
+  "sa_18_gst_reports": [
+   "/graphql"
+  ],
+  "sa_19_audit_logs": [
+   "/graphql"
+  ],
+  "sa_20_system_settings": [
+   "/graphql"
+  ],
+  "sa_21_warehouse_branch_management": [
+   "/graphql"
+  ],
+  "sa_22_tax_settings": [
+   "/graphql"
+  ],
+  "sa_23_notification_settings": [
+   "/graphql"
+  ],
+  "sa_24_integrations": [
+   "/graphql"
+  ],
+  "sa_25_system_health": [
+   "/graphql"
+  ],
+  "sa_26_backup_management": [
+   "/graphql"
+  ],
+  "sa_27_security_management": [
+   "/graphql"
+  ],
+  "sa_28_live_operations_monitor": [
+   "/graphql"
+  ],
+  "sa_29_super_admin_analytics_hub": [
+   "/graphql"
+  ],
+  "sa_30_organizations_directory": [
+   "/graphql"
+  ],
+  "sa_33_branches_directory": [
+   "/graphql"
+  ],
+  "sa_35_branch_details": [
+   "/graphql"
+  ],
+  "sa_37_warehouse_overview_config": [
+   "/graphql"
+  ],
+  "sa_38_warehouse_staff_assignment": [
+   "/graphql"
+  ],
+  "sa_39_warehouse_inventory_overview": [
+   "/graphql"
+  ],
+  "sa_40_warehouse_orders_overview": [
+   "/graphql"
+  ],
+  "sa_41_user_permissions_scope": [
+   "/graphql"
+  ],
+  "sa_42_teams_staff_groups": [
+   "/graphql"
+  ],
+  "sa_43_staff_activity_alerts": [
+   "/graphql"
+  ],
+  "sa_44_active_sessions_management": [
+   "/graphql"
+  ],
+  "sa_45_pharmaceutical_product_master": [
+   "/graphql"
+  ],
+  "sa_47_product_details_batches": [
+   "/graphql"
+  ],
+  "sa_48_categories_master": [
+   "/graphql"
+  ],
+  "sa_49_brands_master": [
+   "/graphql"
+  ],
+  "sa_50_manufacturers_master": [
+   "/graphql"
+  ],
+  "sa_51_internal_suppliers_directory": [
+   "/graphql"
+  ],
+  "sa_53_supplier_details_product_mapping": [
+   "/graphql"
+  ],
+  "sa_54_distributors_directory": [
+   "/graphql"
+  ],
+  "sa_55_batches_fefo_master": [
+   "/graphql"
+  ],
+  "sa_56_low_stock_alerts": [
+   "/graphql"
+  ],
+  "sa_57_stock_adjustments": [
+   "/graphql"
+  ],
+  "sa_58_inter_warehouse_transfers": [
+   "/graphql"
+  ],
+  "sa_59_inventory_audits": [
+   "/graphql"
+  ],
+  "sa_60_order_details_timeline": [
+   "/graphql"
+  ],
+  "sa_61_delivery_tracking_pod": [
+   "/graphql"
+  ],
+  "sa_62_delivery_assignments": [
+   "/graphql"
+  ],
+  "sa_63_gst_invoices_preview": [
+   "/graphql"
+  ],
+  "sa_64_delivery_challans_preview": [
+   "/graphql"
+  ],
+  "sa_65_return_approval_inspection": [
+   "/graphql"
+  ],
+  "sa_66_credit_notes": [
+   "/graphql"
+  ],
+  "sa_67_payment_verification": [
+   "/graphql"
+  ],
+  "sa_68_advance_payments": [
+   "/graphql"
+  ],
+  "sa_69_credit_exposure_financial_audit": [
+   "/graphql"
+  ],
+  "sa_70_reports_analytics_hub": [
+   "/graphql"
+  ],
+  "sa_71_inventory_fefo_reports": [
+   "/graphql"
+  ],
+  "sa_72_warehouse_performance_report": [
+   "/graphql"
+  ],
+  "sa_73_collections_aging_report": [
+   "/graphql"
+  ],
+  "sa_74_margin_profitability_report": [
+   "/graphql"
+  ],
+  "sa_75_super_admin_notifications": [
+   "/graphql"
+  ],
+  "sa_76_platform_announcements": [
+   "/graphql"
+  ],
+  "sa_78_credit_policy_settings": [
+   "/graphql"
+  ],
+  "sa_79_delivery_sla_settings": [
+   "/graphql"
+  ],
+  "sa_80_super_admin_profile": [
+   "/graphql"
+  ],
+  "sa_81_super_admin_help_runbooks": [
+   "/graphql"
+  ],
+  "sa_82_bulk_seed_data_manager": [
+   "/graphql"
+  ],
+  "sa_app_super_admin_complete_application_13_modules": [
+   "/graphql",
+   "/super-admin/analytics",
+   "/super-admin/catalogue",
+   "/super-admin/deliveries",
+   "/super-admin/finance",
+   "/super-admin/inventory",
+   "/super-admin/orders",
+   "/super-admin/organizations",
+   "/super-admin/reports",
+   "/super-admin/security",
+   "/super-admin/suppliers",
+   "/super-admin/system-settings",
+   "/super-admin/users",
+   "/super-admin/warehouses"
+  ],
+  "sa_new_01_supplier_master_directory": [
+   "/graphql"
+  ],
+  "sa_new_02_distributor_records": [
+   "/graphql"
+  ],
+  "sa_new_03_manufacturer_records": [
+   "/graphql"
+  ],
+  "sa_new_04_cross_warehouse_batch_register": [
+   "/graphql"
+  ],
+  "sa_new_05_supplier_purchases_overview": [
+   "/graphql"
+  ],
+  "sa_new_06_returns_credit_notes_oversight": [
+   "/graphql"
+  ],
+  "sa_new_07_payment_collection_reports": [
+   "/graphql"
+  ],
+  "sa_new_08_super_admin_notifications": [
+   "/graphql"
+  ],
+  "sa_new_09_warehouse_policies": [
+   "/graphql"
+  ],
+  "sa_orders_delivery_finance_19_routes": [
+   "/delivery",
+   "/graphql"
+  ],
+  "sa_super_admin_business_operations_23_routes": [
+   "/graphql",
+   "/shopkeeper"
+  ],
+  "sa_super_admin_dashboard_governance_18_routes": [
+   "/graphql",
+   "/warehouse"
+  ],
+  "sh_00_shopkeeper_chemist_workspace": [
+   "/graphql"
+  ],
+  "sh_01_medicine_catalog_ordering_experience": [
+   "/graphql"
+  ],
+  "shell_delivery_android": [
+   "/graphql"
+  ],
+  "shell_operations_admin": [
+   "/graphql"
+  ],
+  "shell_public_website": [
+   "/graphql"
+  ],
+  "shell_shopkeeper_pwa": [
+   "/graphql"
+  ],
+  "shell_super_admin": [
+   "/graphql"
+  ],
+  "shell_warehouse_operations": [
+   "/graphql"
+  ],
+  "shopkeeper_pwa_33_views": [
+   "/graphql",
+   "/support",
+   "/warehouse"
+  ],
+  "shr_new_01_active_login_sessions_remote_revoke": [
+   "/graphql"
+  ],
+  "shr_new_02_light_dark_theme_preference": [
+   "/graphql"
+  ],
+  "shr_new_03_help_knowledge_base_articles_list": [
+   "/graphql"
+  ],
+  "shr_new_04_help_article_detail_reader": [
+   "/graphql"
+  ],
+  "shr_new_05_user_support_tickets_list": [
+   "/graphql"
+  ],
+  "sup_00_support_system_operations_workspace": [
+   "/graphql"
+  ],
+  "sup_01_help_centre": [
+   "/graphql"
+  ],
+  "sup_02_contact_support": [
+   "/graphql"
+  ],
+  "sup_03_support_ticket_detail": [
+   "/graphql"
+  ],
+  "sup_04_help_knowledge_base_articles": [
+   "/graphql"
+  ],
+  "sup_05_help_article_reader": [
+   "/graphql"
+  ],
+  "sys_01_maintenance": [
+   "/graphql"
+  ],
+  "sys_02_offline": [
+   "/graphql"
+  ],
+  "sys_03_update_required": [
+   "/graphql"
+  ],
+  "wh_00_warehouse_operator_workspace": [
+   "/graphql"
+  ],
+  "wh_01_warehouse_dashboard": [
+   "/graphql"
+  ],
+  "wh_02_product_catalogue": [
+   "/graphql"
+  ],
+  "wh_03_product_details": [
+   "/graphql"
+  ],
+  "wh_04_add_product": [
+   "/graphql"
+  ],
+  "wh_05_edit_product": [
+   "/graphql"
+  ],
+  "wh_06_categories": [
+   "/graphql"
+  ],
+  "wh_07_manufacturers": [
+   "/graphql"
+  ],
+  "wh_08_inventory_dashboard": [
+   "/graphql"
+  ],
+  "wh_09_batch_inventory": [
+   "/graphql"
+  ],
+  "wh_10_batch_details": [
+   "/graphql"
+  ],
+  "wh_11_add_batch": [
+   "/graphql"
+  ],
+  "wh_12_barcode_scanner": [
+   "/graphql"
+  ],
+  "wh_13_stock_inward": [
+   "/graphql"
+  ],
+  "wh_14_supplier_purchase_entry": [
+   "/graphql"
+  ],
+  "wh_15_supplier_directory": [
+   "/graphql"
+  ],
+  "wh_16_purchase_details": [
+   "/graphql"
+  ],
+  "wh_17_expected_purchase_deliveries": [
+   "/graphql"
+  ],
+  "wh_18_stock_audit": [
+   "/graphql"
+  ],
+  "wh_19_expiry_management": [
+   "/graphql"
+  ],
+  "wh_20_low_stock": [
+   "/graphql"
+  ],
+  "wh_21_stock_movement": [
+   "/graphql"
+  ],
+  "wh_22_new_orders_queue": [
+   "/graphql"
+  ],
+  "wh_23_low_stock_reorder_floor": [
+   "/graphql"
+  ],
+  "wh_24_fefo_allocation": [
+   "/graphql"
+  ],
+  "wh_25_picking_list": [
+   "/graphql"
+  ],
+  "wh_26_picking_verification": [
+   "/graphql"
+  ],
+  "wh_27_packing": [
+   "/graphql"
+  ],
+  "wh_28_packed_orders": [
+   "/graphql"
+  ],
+  "wh_29_delivery_assignment": [
+   "/graphql"
+  ],
+  "wh_30_delivery_challan": [
+   "/graphql"
+  ],
+  "wh_31_challan_details": [
+   "/graphql"
+  ],
+  "wh_32_challan_returns": [
+   "/graphql"
+  ],
+  "wh_33_gst_invoice_generation": [
+   "/graphql"
+  ],
+  "wh_34_invoice_details": [
+   "/graphql"
+  ],
+  "wh_35_invoice_pdf_preview": [
+   "/graphql"
+  ],
+  "wh_36_invoice_returns": [
+   "/graphql"
+  ],
+  "wh_37_credit_note": [
+   "/graphql"
+  ],
+  "wh_38_advance_payment_entry": [
+   "/graphql"
+  ],
+  "wh_39_payment_collection": [
+   "/graphql"
+  ],
+  "wh_40_retailer_ledger": [
+   "/graphql"
+  ],
+  "wh_41_pre_invoice_challan_returns": [
+   "/graphql"
+  ],
+  "wh_42_post_invoice_sales_returns": [
+   "/graphql"
+  ],
+  "wh_43_warehouse_credit_notes": [
+   "/graphql"
+  ],
+  "wh_44_payment_collection_records": [
+   "/graphql"
+  ],
+  "wh_45_advance_receipts": [
+   "/graphql"
+  ],
+  "wh_46_customer_ledger_view": [
+   "/graphql"
+  ],
+  "wh_47_warehouse_stock_transfers": [
+   "/graphql"
+  ],
+  "wh_48_transfer_detail_transit_tracking": [
+   "/graphql"
+  ],
+  "wh_49_destination_transfer_receipt": [
+   "/graphql"
+  ],
+  "wh_50_warehouse_deliveries_dispatch": [
+   "/graphql"
+  ],
+  "wh_51_dispatch_ready_staging": [
+   "/graphql"
+  ],
+  "wh_52_delivery_staff_handover": [
+   "/graphql"
+  ],
+  "wh_53_delivery_handover_detail": [
+   "/graphql"
+  ],
+  "wh_54_warehouse_operational_reports": [
+   "/graphql"
+  ],
+  "wh_55_stock_movement_report": [
+   "/graphql"
+  ],
+  "wh_56_expiry_quarantine_report": [
+   "/graphql"
+  ],
+  "wh_57_picking_productivity_report": [
+   "/graphql"
+  ],
+  "wh_58_transfer_discrepancy_report": [
+   "/graphql"
+  ],
+  "wh_59_create_stock_transfer": [
+   "/graphql"
+  ],
+  "wh_60_utr_reconciliation_workbench": [
+   "/graphql"
+  ],
+  "wh_61_warehouse_inventory_batch_management": [
+   "/graphql"
+  ],
+  "wh_62_stock_adjustment": [
+   "/graphql"
+  ],
+  "wh_63_purchase_receiving_grn_stepper": [
+   "/graphql"
+  ],
+  "wh_64_import_supplier_invoice_csv": [
+   "/graphql"
+  ],
+  "wh_65_warehouse_supplier_details": [
+   "/graphql"
+  ],
+  "wh_66_near_expiry_fefo_queue": [
+   "/graphql"
+  ],
+  "wh_67_expired_stock_quarantine": [
+   "/graphql"
+  ],
+  "wh_68_order_details": [
+   "/graphql"
+  ],
+  "wh_69_damaged_quarantine_stock": [
+   "/graphql"
+  ],
+  "wh_70_stock_adjustments_reason_codes": [
+   "/graphql"
+  ],
+  "wh_71_physical_stock_audit_cycle_count": [
+   "/graphql"
+  ],
+  "wh_72_warehouse_orders_overview": [
+   "/graphql"
+  ],
+  "wh_73_warehouse_picking_queue": [
+   "/graphql"
+  ],
+  "wh_74_warehouse_order_detail": [
+   "/graphql"
+  ],
+  "wh_75_fefo_batch_allocation": [
+   "/graphql"
+  ],
+  "wh_76_tablet_desktop_order_picking": [
+   "/graphql"
+  ],
+  "wh_77_order_packing_quality_check": [
+   "/graphql"
+  ],
+  "wh_78_packed_dispatch_ready_orders": [
+   "/graphql"
+  ],
+  "wh_79_cancelled_shortage_orders": [
+   "/graphql"
+  ],
+  "wh_80_warehouse_delivery_challans": [
+   "/graphql"
+  ],
+  "wh_81_generate_delivery_challan": [
+   "/graphql"
+  ],
+  "wh_82_challan_print_pdf_preview": [
+   "/graphql"
+  ],
+  "wh_83_warehouse_tax_invoices": [
+   "/graphql"
+  ],
+  "wh_84_generate_gst_tax_invoice": [
+   "/graphql"
+  ],
+  "wh_85_gst_invoice_print_pdf_preview": [
+   "/graphql"
+  ],
+  "wh_app_warehouse_complete_workspace_14_modules": [
+   "/graphql",
+   "/warehouse/batches",
+   "/warehouse/challans",
+   "/warehouse/dashboard",
+   "/warehouse/expiry",
+   "/warehouse/fefo",
+   "/warehouse/invoices",
+   "/warehouse/low-stock",
+   "/warehouse/orders",
+   "/warehouse/packing",
+   "/warehouse/payments",
+   "/warehouse/picking",
+   "/warehouse/receiving",
+   "/warehouse/returns",
+   "/warehouse/transfers"
+  ],
+  "wh_new_01_inter_warehouse_transfer_requests": [
+   "/graphql"
+  ],
+  "wh_new_02_create_inter_warehouse_transfer": [
+   "/graphql"
+  ],
+  "wh_new_03_import_supplier_purchase_data": [
+   "/graphql"
+  ],
+  "wh_new_04_transfer_history_report": [
+   "/graphql"
+  ],
+  "wh_new_05_utr_reconciliation_workbench": [
+   "/graphql"
+  ],
+  "wh_select_warehouse_selection": [
+   "/graphql",
+   "/warehouse/select"
+  ],
+  "wh_warehouse_application_32_routes": [
+   "/graphql",
+   "/warehouse"
+  ]
+ }
+}

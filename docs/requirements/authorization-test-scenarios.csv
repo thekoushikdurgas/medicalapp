@@ -1,0 +1,18 @@
+id,scenario,requirements
+AZ-01,"SHOPKEEPER of shop A requests an invoice, order, ledger line or return of shop B (direct id and list filters).","FR-FIN-08, FR-ORD-06"
+AZ-02,"SHOPKEEPER with KYC not VERIFIED calls catalogue-with-price, cart, quote, createOrder.",FR-ONB-05
+AZ-03,"SHOPKEEPER team member edits shop KYC data, credit data or another member.",FR-IAM-09
+AZ-04,"WAREHOUSE user of warehouse A reads, searches, counts or exports stock, orders, ledger of warehouse B.",FR-INV-11
+AZ-05,"WAREHOUSE user writes a receipt, adjustment or transfer referencing warehouse B.",FR-IAM-07
+AZ-06,ADMIN creates or edits an ADMIN or SUPER_ADMIN account; ADMIN assigns scope outside own scope.,"FR-IAM-05, FR-IAM-07"
+AZ-07,Any user edits own role or scope; SUPER_ADMIN removes own SUPER_ADMIN permission.,"FR-IAM-05, FR-IAM-06"
+AZ-08,"DELIVERY reads or updates a trip, stop, POD or collection not assigned to them.","FR-DLV-04, FR-DLV-06"
+AZ-09,DELIVERY completes a stop without valid POD; unverified rider is assigned a trip.,"FR-DLV-06, FR-DLV-01"
+AZ-10,A reviewer approves their own shop or a purchase order they created.,"FR-ONB-04, FR-PRC-02"
+AZ-11,ADMIN approves a credit limit above the threshold without SUPER_ADMIN.,FR-CRD-02
+AZ-12,Unauthenticated call to every operation outside the PUBLIC allow-list.,FR-IAM-10
+AZ-13,"Update or delete of ledger, audit, stock movement, issued invoice or credit note rows by the application database role.","FR-FIN-05, FR-GOV-01"
+AZ-14,Order placement replay with same key and different payload; payment replay with same key.,"FR-ORD-05, FR-FIN-03"
+AZ-15,Signed document URL used after expiry or by a different user; KYC or POD file requested without role.,NFR-SEC-04
+AZ-16,`bulkSeedImport` called in a production configuration.,FR-GOV-07
+AZ-17,"Client sends price, available credit, role, scope or warehouse id that contradict server data (must be ignored or rejected).","FR-ORD-02, FR-CRD-03"

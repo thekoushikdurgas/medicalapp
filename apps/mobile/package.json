@@ -1,0 +1,21 @@
+{
+  "name": "@pf/mobile",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"console.log('Add mobile tests in QA phase')\""
+  },
+  "dependencies": {
+    "expo": "~52.0.23",
+    "expo-router": "~4.0.17",
+    "expo-status-bar": "~2.0.1",
+    "react": "18.3.1",
+    "react-native": "0.76.5"
+  },
+  "devDependencies": {"typescript":"~5.3.3","@types/react":"~18.3.12"}
+}

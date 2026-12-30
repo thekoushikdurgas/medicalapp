@@ -1,0 +1,19 @@
+{
+  "errors": 53,
+  "error_codes_unused": 6,
+  "events": 61,
+  "event_schemas_valid": 61,
+  "openapi_paths": 8,
+  "openapi_validation": "openapi-spec-validator",
+  "source_operation_names": 180,
+  "source_op_dispositions": {
+    "SAME": 63,
+    "MAPPED": 103,
+    "SPLIT": 11,
+    "REST": 1,
+    "DEFERRED": 2
+  },
+  "routes": 419,
+  "routes_in_scope_without_operations": 0,
+  "problems": []
+}

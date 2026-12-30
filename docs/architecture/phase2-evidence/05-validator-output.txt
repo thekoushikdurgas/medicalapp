@@ -1,0 +1,53 @@
+PASS  all Phase 2 artefacts exist  
+PASS  16 alembic revisions with a linear chain  16
+PASS  schema model validates (FK order, types, enums, pks)  
+PASS  118 tables  118
+PASS  data dictionary has one row per column  1358 vs 1358
+PASS  table register has 118 rows  118
+PASS  every table has a description and at least one requirement  
+PASS  table requirement references resolve  
+PASS  all 110 source table names are mapped  110
+PASS  money columns are numeric(14,2) (no float types in schema)  
+PASS  all timestamps are timestamptz  
+PASS  no float/double/real column types in migrations  
+PASS  ERD per module exists (Mermaid)  14 files for 14 modules
+PASS  GraphQL SDL builds with graphql-core  
+PASS  packages/contracts copy equals docs copy  
+PASS  no Float anywhere in the contract  
+PASS  no secret column is exposed as a GraphQL field  
+PASS  catalogue rows equal api_ops rows  164 vs 164
+PASS  every operation exists in the SDL  
+PASS  every operation has at least one role or is public  
+PASS  catalogue roles are valid role codes  
+PASS  public operations are exactly the approved allow-list  extra=[] missing=[]
+PASS  every mutation has an idempotency class  
+PASS  REQUIRED mutations expose a mandatory idempotencyKey argument  
+PASS  list operations expose filter, first and after  
+PASS  money-like arguments use Decimal  []
+PASS  non-public mutations audit or have a documented exemption  
+PASS  every mutation declares tables written, all of which exist  
+PASS  write-table lists name only real tables for all operations  
+PASS  all 91 requirements have an operation  
+PASS  requirements without tables are only the 4 read-model reports  FR-PRC-06,FR-DLV-09,FR-FIN-09,FR-GOV-02
+PASS  schema status VERIFIED_MIGRATION_DRY_RUN for every requirement that owns tables  
+PASS  every in-scope route has an operation or a recorded reason  
+PASS  every source-screen operation name is mapped or deferred with a reason  180
+PASS  mapped source operations point to catalogue operations  
+PASS  error codes are unique and every operation error is declared  
+PASS  event JSON Schema is valid draft 2020-12  61 events
+PASS  event producers are operations or declared jobs  
+PASS  every event is emitted by at least one producer  
+PASS  OpenAPI declares only health, readiness, graphql, files, documents and exports  
+PASS  dry run result PASS  failures=0
+PASS  dry run used PostgreSQL 16  PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit
+PASS  live schema equals spec: 118 tables, 0 column mismatches, FKs equal  
+PASS  dry run verified all 118 tables with a valid row  118
+PASS  all dry-run behaviour tests pass  12/12
+PASS  downgrade to base leaves nothing and second upgrade restores 118 tables  
+PASS  seed counts as expected (5 roles, 98 permissions, 272 grants, 13 settings)  {'roles': 5, 'permissions': 98, 'role_permissions': 272, 'system_settings': 13, 'tax_rates': 0}
+PASS  data dictionary marks tables VERIFIED_MIGRATION_DRY_RUN  
+PASS  no secrets in Phase 2 artefacts (private keys, local DB password)  
+PASS  .gitignore covers .tools/, .env.* and *.pem  
+PASS  Phase 1 validator still passes (regression)  39/39 checks passed
+
+Phase 2 validator: 51/51 checks passed

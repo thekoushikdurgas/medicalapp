@@ -1,119 +1,82 @@
-import asyncio
-import base64
+"""Password hashing (Argon2id), password policy, access tokens (JWT HS256) and refresh tokens (ADR-0112)."""
+from __future__ import annotations
+
 import hashlib
 import hmac
 import secrets
-from datetime import UTC, datetime, timedelta
-from uuid import UUID, uuid4
+from datetime import datetime, timedelta, timezone
 
 import jwt
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
 
-from app.core.config import settings
+from app.core.errors import DomainError, field_error
 
-ALGORITHM = "HS256"
+_hasher = PasswordHasher()  # argon2-cffi defaults: Argon2id
+# Verified against when the account does not exist so response time does not reveal which identifiers exist.
+_DUMMY_HASH = _hasher.hash("pf-dummy-password-for-timing")
+
+PASSWORD_MIN = 12
+PASSWORD_MAX = 128
 
 
 def hash_password(password: str) -> str:
-    if len(password) < 12:
-        raise ValueError("Password must contain at least 12 characters")
-    salt = secrets.token_bytes(16)
-    digest = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=2**14, r=8, p=1, dklen=64)
-    return "scrypt$16384$8$1$" + base64.urlsafe_b64encode(salt).decode() + "$" + base64.urlsafe_b64encode(digest).decode()
+    return _hasher.hash(password)
 
 
-def verify_password(password: str, password_hash: str) -> bool:
+def verify_password(password_hash: str | None, password: str) -> bool:
     try:
-        algorithm, n, r, p, salt_b64, digest_b64 = password_hash.split("$")
-        if algorithm != "scrypt":
-            return False
-        salt = base64.urlsafe_b64decode(salt_b64.encode())
-        expected = base64.urlsafe_b64decode(digest_b64.encode())
-        actual = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=int(n), r=int(r), p=int(p), dklen=len(expected))
-        return hmac.compare_digest(actual, expected)
-    except (ValueError, TypeError):
+        ok = _hasher.verify(password_hash or _DUMMY_HASH, password)
+    except (VerificationError, InvalidHashError):
         return False
+    return bool(ok) and password_hash is not None
 
 
-async def hash_password_async(password: str) -> str:
-    return await asyncio.to_thread(hash_password, password)
+def needs_rehash(password_hash: str) -> bool:
+    return _hasher.check_needs_rehash(password_hash)
 
 
-async def verify_password_async(password: str, password_hash: str) -> bool:
-    return await asyncio.to_thread(verify_password, password, password_hash)
+def check_password_policy(password: str, *, identifiers: tuple[str | None, ...] = ()) -> None:
+    problems = []
+    if len(password) < PASSWORD_MIN:
+        problems.append(field_error("newPassword", "TOO_SHORT", f"Use at least {PASSWORD_MIN} characters."))
+    if len(password) > PASSWORD_MAX:
+        problems.append(field_error("newPassword", "TOO_LONG", f"Use at most {PASSWORD_MAX} characters."))
+    low = password.lower()
+    for ident in identifiers:
+        if ident and len(ident) >= 4 and ident.lower() in low:
+            problems.append(field_error("newPassword", "CONTAINS_IDENTIFIER", "The password must not contain your email, phone or name."))
+            break
+    if len(set(password)) < 5:
+        problems.append(field_error("newPassword", "TOO_SIMPLE", "Use a more varied password."))
+    if problems:
+        raise DomainError("PASSWORD_POLICY_VIOLATION", fields=problems)
 
 
-def hash_token(token: str) -> str:
-    """Return a deterministic SHA-256 hex digest for storing token hashes."""
-    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+def sha256_hex(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-def create_access_token(
-    user_id: UUID,
-    role: str,
-    session_id: UUID | None = None,
-    jti: str | None = None,
-) -> str:
-    now = datetime.now(UTC)
-    payload = {
-        "sub": str(user_id),
-        "role": role,
-        "jti": jti or str(uuid4()),
-        "iat": now,
-        "exp": now + timedelta(minutes=settings.access_token_expire_minutes),
-        "type": "access",
-    }
-    if session_id is not None:
-        payload["sid"] = str(session_id)
-    return jwt.encode(payload, settings.secret_key, algorithm=ALGORITHM)
+def new_refresh_token() -> tuple[str, str]:
+    """Return (opaque token for the client, sha256 hex stored server-side)."""
+    token = secrets.token_urlsafe(48)
+    return token, sha256_hex(token)
 
 
-def decode_access_token(token: str) -> dict:
-    claims = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
-    if claims.get("type") != "access":
-        raise jwt.InvalidTokenError("Invalid token type")
-    return claims
+def constant_time_equals(a: str, b: str) -> bool:
+    return hmac.compare_digest(a.encode(), b.encode())
 
 
-def create_refresh_token(
-    user_id: UUID,
-    role: str,
-    session_id: UUID,
-    jti: str | None = None,
-) -> str:
-    now = datetime.now(UTC)
-    payload = {
-        "sub": str(user_id),
-        "role": role,
-        "sid": str(session_id),
-        "jti": jti or str(uuid4()),
-        "iat": now,
-        "exp": now + timedelta(days=settings.refresh_token_expire_days),
-        "type": "refresh",
-    }
-    return jwt.encode(payload, settings.secret_key, algorithm=ALGORITHM)
+def issue_access_token(secret: str, *, user_id: str, role: str, session_id: str, ttl_seconds: int, now: datetime | None = None) -> tuple[str, datetime]:
+    now = now or datetime.now(timezone.utc)
+    exp = now + timedelta(seconds=ttl_seconds)
+    # ADR-0112: claims carry user id, role and session id only. Scopes are resolved server-side on each request.
+    claims = {"sub": user_id, "role": role, "sid": session_id, "iat": int(now.timestamp()), "exp": int(exp.timestamp()), "jti": secrets.token_hex(8)}
+    return jwt.encode(claims, secret, algorithm="HS256"), exp
 
 
-def decode_refresh_token(token: str) -> dict:
-    claims = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
-    if claims.get("type") != "refresh":
-        raise jwt.InvalidTokenError("Invalid token type")
-    return claims
-
-
-def create_password_reset_token(user_id: UUID, expire_minutes: int = 30) -> str:
-    now = datetime.now(UTC)
-    payload = {
-        "sub": str(user_id),
-        "jti": str(uuid4()),
-        "iat": now,
-        "exp": now + timedelta(minutes=expire_minutes),
-        "type": "password_reset",
-    }
-    return jwt.encode(payload, settings.secret_key, algorithm=ALGORITHM)
-
-
-def decode_password_reset_token(token: str) -> dict:
-    claims = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
-    if claims.get("type") != "password_reset":
-        raise jwt.InvalidTokenError("Invalid token type")
-    return claims
+def decode_access_token(secret: str, token: str) -> dict:
+    try:
+        return jwt.decode(token, secret, algorithms=["HS256"], options={"require": ["exp", "iat", "sub", "sid", "role"]})
+    except jwt.PyJWTError as exc:
+        raise DomainError("UNAUTHENTICATED") from exc

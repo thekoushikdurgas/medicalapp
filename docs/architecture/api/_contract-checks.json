@@ -1,0 +1,21 @@
+{
+  "operations": 164,
+  "queries": 55,
+  "mutations": 108,
+  "subscriptions": 1,
+  "gql_types": 101,
+  "enums": 98,
+  "requirements": 91,
+  "requirements_with_operation": 91,
+  "requirements_no_api_justified": 0,
+  "origin": {
+    "API00": 54,
+    "P1": 61,
+    "P2": 49
+  },
+  "role_diffs_vs_api00": 10,
+  "sdl_lines": 2630,
+  "problems": [],
+  "warnings": [],
+  "warnings_total": 0
+}

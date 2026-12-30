@@ -1,0 +1,2773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pharmacyfantasy.invalid/contracts/events.schema.json",
+  "title": "Pharmacy Fantasy domain events v1",
+  "$defs": {
+    "Envelope": {
+      "type": "object",
+      "required": [
+        "eventId",
+        "eventType",
+        "eventVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateType",
+        "aggregateId",
+        "actor",
+        "data"
+      ],
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "eventType": {
+          "type": "string"
+        },
+        "eventVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateType": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "USER",
+                "SYSTEM",
+                "JOB"
+              ]
+            },
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "role": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UserCreated": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "UserCreated"
+            },
+            "aggregateType": {
+              "const": "user"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "createdBy",
+                "roleCode",
+                "userId"
+              ],
+              "properties": {
+                "userId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "roleCode": {
+                  "type": "string"
+                },
+                "createdBy": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "UserDeactivated": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "UserDeactivated"
+            },
+            "aggregateType": {
+              "const": "user"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "reason",
+                "userId"
+              ],
+              "properties": {
+                "userId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "UserScopeChanged": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "UserScopeChanged"
+            },
+            "aggregateType": {
+              "const": "user"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "scopes",
+                "userId"
+              ],
+              "properties": {
+                "userId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "scopes": {}
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "RolePermissionsChanged": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "RolePermissionsChanged"
+            },
+            "aggregateType": {
+              "const": "role"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "addedCount",
+                "changedBy",
+                "removedCount",
+                "roleId"
+              ],
+              "properties": {
+                "roleId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "changedBy": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "addedCount": {
+                  "type": "integer"
+                },
+                "removedCount": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TokenReuseDetected": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TokenReuseDetected"
+            },
+            "aggregateType": {
+              "const": "session"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "sessionFamilyId",
+                "userId"
+              ],
+              "properties": {
+                "userId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "sessionFamilyId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ShopRegistered": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ShopRegistered"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "ownerUserId",
+                "shopId"
+              ],
+              "properties": {
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "ownerUserId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "KycSubmitted": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "KycSubmitted"
+            },
+            "aggregateType": {
+              "const": "kyc_case"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "attemptNo",
+                "kycCaseId",
+                "shopId"
+              ],
+              "properties": {
+                "kycCaseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "attemptNo": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "KycDecided": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "KycDecided"
+            },
+            "aggregateType": {
+              "const": "kyc_case"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "decision",
+                "kycCaseId",
+                "reason",
+                "shopId"
+              ],
+              "properties": {
+                "kycCaseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "decision": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "RiderVerificationDecided": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "RiderVerificationDecided"
+            },
+            "aggregateType": {
+              "const": "rider_profile"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "decision",
+                "riderProfileId",
+                "userId"
+              ],
+              "properties": {
+                "riderProfileId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "userId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "decision": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ShopProfileChangeRequested": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ShopProfileChangeRequested"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "changeGroup",
+                "requestId",
+                "shopId"
+              ],
+              "properties": {
+                "requestId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "changeGroup": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ShopProfileChangeDecided": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ShopProfileChangeDecided"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "decision",
+                "requestId",
+                "shopId"
+              ],
+              "properties": {
+                "requestId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "decision": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TradeHoldPlaced": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TradeHoldPlaced"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "reason",
+                "shopId"
+              ],
+              "properties": {
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TradeHoldReleased": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TradeHoldReleased"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "shopId"
+              ],
+              "properties": {
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "CreditApplicationSubmitted": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "CreditApplicationSubmitted"
+            },
+            "aggregateType": {
+              "const": "credit_application"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "applicationId",
+                "requestedLimit",
+                "shopId"
+              ],
+              "properties": {
+                "applicationId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "requestedLimit": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "CreditTermsChanged": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "CreditTermsChanged"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "applicationId",
+                "creditLimit",
+                "paymentTermsDays",
+                "shopId"
+              ],
+              "properties": {
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "creditLimit": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                },
+                "paymentTermsDays": {
+                  "type": "integer"
+                },
+                "applicationId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "CreditHoldPlaced": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "CreditHoldPlaced"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "holdType",
+                "reason",
+                "shopId"
+              ],
+              "properties": {
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "holdType": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "CreditHoldReleased": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "CreditHoldReleased"
+            },
+            "aggregateType": {
+              "const": "shop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "holdType",
+                "shopId"
+              ],
+              "properties": {
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "holdType": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "PurchaseOrderApproved": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "PurchaseOrderApproved"
+            },
+            "aggregateType": {
+              "const": "purchase_order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "grandTotal",
+                "purchaseOrderId",
+                "supplierId",
+                "warehouseId"
+              ],
+              "properties": {
+                "purchaseOrderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "supplierId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "grandTotal": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "GoodsReceiptPosted": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "GoodsReceiptPosted"
+            },
+            "aggregateType": {
+              "const": "goods_receipt"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "goodsReceiptId",
+                "lineCount",
+                "supplierId",
+                "warehouseId"
+              ],
+              "properties": {
+                "goodsReceiptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "supplierId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "lineCount": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ReceiptDiscrepancyRecorded": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ReceiptDiscrepancyRecorded"
+            },
+            "aggregateType": {
+              "const": "goods_receipt"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "discrepancyId",
+                "discrepancyType",
+                "goodsReceiptId",
+                "quantity"
+              ],
+              "properties": {
+                "goodsReceiptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "discrepancyId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "discrepancyType": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "StockAdjusted": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "StockAdjusted"
+            },
+            "aggregateType": {
+              "const": "stock_adjustment"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "adjustmentId",
+                "batchId",
+                "qtyDelta",
+                "reasonCode",
+                "warehouseId"
+              ],
+              "properties": {
+                "adjustmentId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "batchId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "qtyDelta": {
+                  "type": "integer"
+                },
+                "reasonCode": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "StockQuarantined": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "StockQuarantined"
+            },
+            "aggregateType": {
+              "const": "quarantine_hold"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "batchId",
+                "holdId",
+                "quantity",
+                "reason",
+                "warehouseId"
+              ],
+              "properties": {
+                "holdId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "batchId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "StockQuarantineReleased": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "StockQuarantineReleased"
+            },
+            "aggregateType": {
+              "const": "quarantine_hold"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "batchId",
+                "holdId",
+                "outcome",
+                "warehouseId"
+              ],
+              "properties": {
+                "holdId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "batchId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "StockTransferDispatched": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "StockTransferDispatched"
+            },
+            "aggregateType": {
+              "const": "stock_transfer"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "fromWarehouseId",
+                "toWarehouseId",
+                "transferId"
+              ],
+              "properties": {
+                "transferId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "fromWarehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "toWarehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "StockTransferReceived": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "StockTransferReceived"
+            },
+            "aggregateType": {
+              "const": "stock_transfer"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "hasDiscrepancy",
+                "transferId"
+              ],
+              "properties": {
+                "transferId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "hasDiscrepancy": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "LowStockDetected": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "LowStockDetected"
+            },
+            "aggregateType": {
+              "const": "warehouse"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "availableQty",
+                "floorQty",
+                "productId",
+                "warehouseId"
+              ],
+              "properties": {
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "productId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "availableQty": {
+                  "type": "integer"
+                },
+                "floorQty": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "BatchNearExpiry": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "BatchNearExpiry"
+            },
+            "aggregateType": {
+              "const": "stock_batch"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "batchId",
+                "expiryDate",
+                "quantity",
+                "warehouseId"
+              ],
+              "properties": {
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "batchId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expiryDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "OrderPlaced": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "OrderPlaced"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "grandTotal",
+                "orderId",
+                "paymentMode",
+                "shopId",
+                "warehouseId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "grandTotal": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                },
+                "paymentMode": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "OrderConfirmed": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "OrderConfirmed"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "orderId",
+                "shopId",
+                "warehouseId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "OrderCancelled": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "OrderCancelled"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "cancelledBy",
+                "orderId",
+                "reason",
+                "shopId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "cancelledBy": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "OrderAmended": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "OrderAmended"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "orderId",
+                "reason",
+                "shopId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "OrderExceptionOpened": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "OrderExceptionOpened"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "exceptionId",
+                "exceptionType",
+                "orderId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "exceptionId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "exceptionType": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "OrderExceptionResolved": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "OrderExceptionResolved"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "exceptionId",
+                "orderId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "exceptionId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "StockAllocated": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "StockAllocated"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "orderId",
+                "reservedUnits",
+                "shortUnits",
+                "warehouseId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reservedUnits": {
+                  "type": "integer"
+                },
+                "shortUnits": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "StockReservationExpired": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "StockReservationExpired"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "orderId",
+                "reservationId",
+                "warehouseId"
+              ],
+              "properties": {
+                "reservationId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "OrderPacked": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "OrderPacked"
+            },
+            "aggregateType": {
+              "const": "order"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "orderId",
+                "packageCount",
+                "warehouseId"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "packageCount": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "InvoiceGenerated": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "InvoiceGenerated"
+            },
+            "aggregateType": {
+              "const": "invoice"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "grandTotal",
+                "invoiceId",
+                "invoiceNumber",
+                "orderId",
+                "shopId"
+              ],
+              "properties": {
+                "invoiceId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "invoiceNumber": {
+                  "type": "string"
+                },
+                "grandTotal": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ChallanGenerated": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ChallanGenerated"
+            },
+            "aggregateType": {
+              "const": "challan"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "challanId",
+                "challanNumber",
+                "orderId",
+                "shopId"
+              ],
+              "properties": {
+                "challanId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "challanNumber": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "PaymentRecorded": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "PaymentRecorded"
+            },
+            "aggregateType": {
+              "const": "payment"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "amount",
+                "method",
+                "paymentId",
+                "shopId",
+                "source",
+                "status"
+              ],
+              "properties": {
+                "paymentId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "amount": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "PaymentConfirmed": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "PaymentConfirmed"
+            },
+            "aggregateType": {
+              "const": "payment"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "amount",
+                "paymentId",
+                "shopId"
+              ],
+              "properties": {
+                "paymentId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "amount": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "PaymentRejected": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "PaymentRejected"
+            },
+            "aggregateType": {
+              "const": "payment"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "paymentId",
+                "reason",
+                "shopId"
+              ],
+              "properties": {
+                "paymentId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "PaymentAllocated": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "PaymentAllocated"
+            },
+            "aggregateType": {
+              "const": "payment"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "amount",
+                "invoiceId",
+                "paymentId",
+                "shopId"
+              ],
+              "properties": {
+                "paymentId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "invoiceId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "amount": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "UtrReconciled": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "UtrReconciled"
+            },
+            "aggregateType": {
+              "const": "utr_reconciliation_batch"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "batchId",
+                "matchedRows",
+                "unmatchedRows"
+              ],
+              "properties": {
+                "batchId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "matchedRows": {
+                  "type": "integer"
+                },
+                "unmatchedRows": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TripAssigned": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TripAssigned"
+            },
+            "aggregateType": {
+              "const": "delivery_trip"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "riderUserId",
+                "stopCount",
+                "tripId",
+                "warehouseId"
+              ],
+              "properties": {
+                "tripId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "riderUserId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "stopCount": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TripOffered": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TripOffered"
+            },
+            "aggregateType": {
+              "const": "delivery_trip"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "expiresAt",
+                "riderUserId",
+                "tripId"
+              ],
+              "properties": {
+                "tripId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "riderUserId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expiresAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TripOfferResponded": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TripOfferResponded"
+            },
+            "aggregateType": {
+              "const": "delivery_trip"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "response",
+                "riderUserId",
+                "tripId"
+              ],
+              "properties": {
+                "tripId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "riderUserId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "response": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TripHandedOver": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TripHandedOver"
+            },
+            "aggregateType": {
+              "const": "delivery_trip"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "riderUserId",
+                "tripId",
+                "warehouseId"
+              ],
+              "properties": {
+                "tripId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "riderUserId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "DeliveryMilestoneRecorded": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "DeliveryMilestoneRecorded"
+            },
+            "aggregateType": {
+              "const": "delivery_trip"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "milestoneType",
+                "occurredAt",
+                "stopId",
+                "tripId"
+              ],
+              "properties": {
+                "tripId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "stopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "milestoneType": {
+                  "type": "string"
+                },
+                "occurredAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "DeliveryCompleted": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "DeliveryCompleted"
+            },
+            "aggregateType": {
+              "const": "delivery_stop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "deliveredAt",
+                "orderId",
+                "stopId",
+                "tripId"
+              ],
+              "properties": {
+                "stopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "tripId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "deliveredAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "DeliveryFailed": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "DeliveryFailed"
+            },
+            "aggregateType": {
+              "const": "delivery_stop"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "orderId",
+                "reason",
+                "stopId",
+                "tripId"
+              ],
+              "properties": {
+                "stopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "tripId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "CollectionRecorded": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "CollectionRecorded"
+            },
+            "aggregateType": {
+              "const": "delivery_collection"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "amount",
+                "collectionId",
+                "method",
+                "shopId",
+                "stopId"
+              ],
+              "properties": {
+                "collectionId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "stopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "amount": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                },
+                "method": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "CashHandoverConfirmed": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "CashHandoverConfirmed"
+            },
+            "aggregateType": {
+              "const": "cash_handover"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "declaredAmount",
+                "handoverId",
+                "receivedAmount",
+                "riderUserId",
+                "status",
+                "warehouseId"
+              ],
+              "properties": {
+                "handoverId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "riderUserId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "declaredAmount": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                },
+                "receivedAmount": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ChallanReturnRequested": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ChallanReturnRequested"
+            },
+            "aggregateType": {
+              "const": "challan_return"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "challanId",
+                "challanReturnId",
+                "shopId",
+                "warehouseId"
+              ],
+              "properties": {
+                "challanReturnId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "challanId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "SalesReturnRequested": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "SalesReturnRequested"
+            },
+            "aggregateType": {
+              "const": "sales_return"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "invoiceId",
+                "salesReturnId",
+                "shopId",
+                "warehouseId"
+              ],
+              "properties": {
+                "salesReturnId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "invoiceId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "SalesReturnDecided": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "SalesReturnDecided"
+            },
+            "aggregateType": {
+              "const": "sales_return"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "decision",
+                "reason",
+                "salesReturnId",
+                "shopId"
+              ],
+              "properties": {
+                "salesReturnId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "decision": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ReturnInspected": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ReturnInspected"
+            },
+            "aggregateType": {
+              "const": "sales_return"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "acceptedUnits",
+                "returnId",
+                "returnKind",
+                "warehouseId"
+              ],
+              "properties": {
+                "returnId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "returnKind": {
+                  "type": "string"
+                },
+                "warehouseId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "acceptedUnits": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "CreditNoteIssued": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "CreditNoteIssued"
+            },
+            "aggregateType": {
+              "const": "credit_note"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "creditNoteId",
+                "grandTotal",
+                "salesReturnId",
+                "shopId"
+              ],
+              "properties": {
+                "creditNoteId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "salesReturnId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "shopId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "grandTotal": {
+                  "type": "string",
+                  "pattern": "^-?\\d+\\.\\d{2}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TicketCreated": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TicketCreated"
+            },
+            "aggregateType": {
+              "const": "support_ticket"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "category",
+                "priority",
+                "ticketId"
+              ],
+              "properties": {
+                "ticketId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "TicketReplied": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "TicketReplied"
+            },
+            "aggregateType": {
+              "const": "support_ticket"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "authorUserId",
+                "isInternal",
+                "ticketId"
+              ],
+              "properties": {
+                "ticketId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "authorUserId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "isInternal": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "AnnouncementPublished": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "AnnouncementPublished"
+            },
+            "aggregateType": {
+              "const": "announcement"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "announcementId",
+                "audienceRoles"
+              ],
+              "properties": {
+                "announcementId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "audienceRoles": {}
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "ExportCompleted": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "ExportCompleted"
+            },
+            "aggregateType": {
+              "const": "export_job"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "exportJobId",
+                "requestedBy",
+                "rowCount"
+              ],
+              "properties": {
+                "exportJobId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "requestedBy": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "rowCount": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/UserCreated"
+    },
+    {
+      "$ref": "#/$defs/UserDeactivated"
+    },
+    {
+      "$ref": "#/$defs/UserScopeChanged"
+    },
+    {
+      "$ref": "#/$defs/RolePermissionsChanged"
+    },
+    {
+      "$ref": "#/$defs/TokenReuseDetected"
+    },
+    {
+      "$ref": "#/$defs/ShopRegistered"
+    },
+    {
+      "$ref": "#/$defs/KycSubmitted"
+    },
+    {
+      "$ref": "#/$defs/KycDecided"
+    },
+    {
+      "$ref": "#/$defs/RiderVerificationDecided"
+    },
+    {
+      "$ref": "#/$defs/ShopProfileChangeRequested"
+    },
+    {
+      "$ref": "#/$defs/ShopProfileChangeDecided"
+    },
+    {
+      "$ref": "#/$defs/TradeHoldPlaced"
+    },
+    {
+      "$ref": "#/$defs/TradeHoldReleased"
+    },
+    {
+      "$ref": "#/$defs/CreditApplicationSubmitted"
+    },
+    {
+      "$ref": "#/$defs/CreditTermsChanged"
+    },
+    {
+      "$ref": "#/$defs/CreditHoldPlaced"
+    },
+    {
+      "$ref": "#/$defs/CreditHoldReleased"
+    },
+    {
+      "$ref": "#/$defs/PurchaseOrderApproved"
+    },
+    {
+      "$ref": "#/$defs/GoodsReceiptPosted"
+    },
+    {
+      "$ref": "#/$defs/ReceiptDiscrepancyRecorded"
+    },
+    {
+      "$ref": "#/$defs/StockAdjusted"
+    },
+    {
+      "$ref": "#/$defs/StockQuarantined"
+    },
+    {
+      "$ref": "#/$defs/StockQuarantineReleased"
+    },
+    {
+      "$ref": "#/$defs/StockTransferDispatched"
+    },
+    {
+      "$ref": "#/$defs/StockTransferReceived"
+    },
+    {
+      "$ref": "#/$defs/LowStockDetected"
+    },
+    {
+      "$ref": "#/$defs/BatchNearExpiry"
+    },
+    {
+      "$ref": "#/$defs/OrderPlaced"
+    },
+    {
+      "$ref": "#/$defs/OrderConfirmed"
+    },
+    {
+      "$ref": "#/$defs/OrderCancelled"
+    },
+    {
+      "$ref": "#/$defs/OrderAmended"
+    },
+    {
+      "$ref": "#/$defs/OrderExceptionOpened"
+    },
+    {
+      "$ref": "#/$defs/OrderExceptionResolved"
+    },
+    {
+      "$ref": "#/$defs/StockAllocated"
+    },
+    {
+      "$ref": "#/$defs/StockReservationExpired"
+    },
+    {
+      "$ref": "#/$defs/OrderPacked"
+    },
+    {
+      "$ref": "#/$defs/InvoiceGenerated"
+    },
+    {
+      "$ref": "#/$defs/ChallanGenerated"
+    },
+    {
+      "$ref": "#/$defs/PaymentRecorded"
+    },
+    {
+      "$ref": "#/$defs/PaymentConfirmed"
+    },
+    {
+      "$ref": "#/$defs/PaymentRejected"
+    },
+    {
+      "$ref": "#/$defs/PaymentAllocated"
+    },
+    {
+      "$ref": "#/$defs/UtrReconciled"
+    },
+    {
+      "$ref": "#/$defs/TripAssigned"
+    },
+    {
+      "$ref": "#/$defs/TripOffered"
+    },
+    {
+      "$ref": "#/$defs/TripOfferResponded"
+    },
+    {
+      "$ref": "#/$defs/TripHandedOver"
+    },
+    {
+      "$ref": "#/$defs/DeliveryMilestoneRecorded"
+    },
+    {
+      "$ref": "#/$defs/DeliveryCompleted"
+    },
+    {
+      "$ref": "#/$defs/DeliveryFailed"
+    },
+    {
+      "$ref": "#/$defs/CollectionRecorded"
+    },
+    {
+      "$ref": "#/$defs/CashHandoverConfirmed"
+    },
+    {
+      "$ref": "#/$defs/ChallanReturnRequested"
+    },
+    {
+      "$ref": "#/$defs/SalesReturnRequested"
+    },
+    {
+      "$ref": "#/$defs/SalesReturnDecided"
+    },
+    {
+      "$ref": "#/$defs/ReturnInspected"
+    },
+    {
+      "$ref": "#/$defs/CreditNoteIssued"
+    },
+    {
+      "$ref": "#/$defs/TicketCreated"
+    },
+    {
+      "$ref": "#/$defs/TicketReplied"
+    },
+    {
+      "$ref": "#/$defs/AnnouncementPublished"
+    },
+    {
+      "$ref": "#/$defs/ExportCompleted"
+    }
+  ]
+}

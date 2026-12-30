@@ -1,0 +1,25 @@
+$ alembic downgrade base
+exit=0
+--- stdout
+
+--- stderr
+
+$ alembic current
+
+$ alembic history (revision chain)
+0015 -> 0016 (head), Seed: roles, permissions from the Phase 1 matrix, default settings
+0014 -> 0015, Module governance: 4 tables
+0013 -> 0014, Module comms: 11 tables
+0012 -> 0013, Module returns: 6 tables
+0011 -> 0012, Module delivery: 11 tables
+0010 -> 0011, Module finance: 10 tables
+0009 -> 0010, Module orders: 13 tables
+0008 -> 0009, Module procurement: 5 tables
+0007 -> 0008, Module inventory: 10 tables
+0006 -> 0007, Module catalogue: 8 tables
+0005 -> 0006, Module credit: 4 tables
+0004 -> 0005, Module onboarding: 10 tables
+0003 -> 0004, Module platform: 6 tables
+0002 -> 0003, Module identity: 11 tables
+0001 -> 0002, Module organisation: 9 tables
+<base> -> 0001, Foundation: extensions and shared trigger functions

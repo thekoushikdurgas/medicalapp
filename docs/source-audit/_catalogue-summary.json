@@ -1,0 +1,163 @@
+{
+  "rows": 981,
+  "rows_by_kind": {
+    "section_header": 11,
+    "design_system_md": 1,
+    "html_board": 55,
+    "screen": 914
+  },
+  "rows_by_device": {
+    "\u2014": 67,
+    "desktop": 378,
+    "mobile": 536
+  },
+  "rows_by_section": {
+    "01 \u00b7 Design UI/UX Kit": 51,
+    "03 \u00b7 Architecture, API & QA Boards": 38,
+    "App Shells, Responsive & Dark Variants": 25,
+    "04 \u00b7 Public / Guest": 55,
+    "05 \u00b7 Guest / Chemist": 29,
+    "06 \u00b7 Shared Account, Support & System": 49,
+    "07 \u00b7 Super Admin": 177,
+    "08 \u00b7 Operations Admin": 135,
+    "09 \u00b7 Warehouse Operator": 152,
+    "10 \u00b7 Shopkeeper": 169,
+    "11 \u00b7 Delivery Rider": 101
+  },
+  "sections_array_counts": {
+    "01 \u00b7 Design UI/UX Kit": 51,
+    "03 \u00b7 Architecture, API & QA Boards": 38,
+    "App Shells, Responsive & Dark Variants": 25,
+    "04 \u00b7 Public / Guest": 55,
+    "05 \u00b7 Guest / Chemist": 29,
+    "06 \u00b7 Shared Account, Support & System": 49,
+    "07 \u00b7 Super Admin": 177,
+    "08 \u00b7 Operations Admin": 135,
+    "09 \u00b7 Warehouse Operator": 152,
+    "10 \u00b7 Shopkeeper": 169,
+    "11 \u00b7 Delivery Rider": 101
+  },
+  "section_header_vs_rows": {
+    "01 \u00b7 Design UI/UX Kit": {
+      "rows_incl_header": 51,
+      "header_claims_items": 50,
+      "consistent": true
+    },
+    "03 \u00b7 Architecture, API & QA Boards": {
+      "rows_incl_header": 38,
+      "header_claims_items": 37,
+      "consistent": true
+    },
+    "App Shells, Responsive & Dark Variants": {
+      "rows_incl_header": 25,
+      "header_claims_items": 24,
+      "consistent": true
+    },
+    "04 \u00b7 Public / Guest": {
+      "rows_incl_header": 55,
+      "header_claims_items": 54,
+      "consistent": true
+    },
+    "05 \u00b7 Guest / Chemist": {
+      "rows_incl_header": 29,
+      "header_claims_items": 28,
+      "consistent": true
+    },
+    "06 \u00b7 Shared Account, Support & System": {
+      "rows_incl_header": 49,
+      "header_claims_items": 48,
+      "consistent": true
+    },
+    "07 \u00b7 Super Admin": {
+      "rows_incl_header": 177,
+      "header_claims_items": 176,
+      "consistent": true
+    },
+    "08 \u00b7 Operations Admin": {
+      "rows_incl_header": 135,
+      "header_claims_items": 134,
+      "consistent": true
+    },
+    "09 \u00b7 Warehouse Operator": {
+      "rows_incl_header": 152,
+      "header_claims_items": 151,
+      "consistent": true
+    },
+    "10 \u00b7 Shopkeeper": {
+      "rows_incl_header": 169,
+      "header_claims_items": 168,
+      "consistent": true
+    },
+    "11 \u00b7 Delivery Rider": {
+      "rows_incl_header": 101,
+      "header_claims_items": 100,
+      "consistent": true
+    }
+  },
+  "cat_ids_unique": true,
+  "n_contiguous_1_to_981": true,
+  "kpi_numbers_present_in_html": {
+    "981": true,
+    "914": true,
+    "378": true,
+    "536": true,
+    "55": true,
+    "12": true
+  },
+  "rows_with_folder": 961,
+  "rows_without_folder": [
+    {
+      "cat_id": "CAT-0307",
+      "title": "SA-31 Create Organization",
+      "uri": "screens/sa-31/CreateOrganization.html"
+    },
+    {
+      "cat_id": "CAT-0308",
+      "title": "SA-32 Organization Details & Edit",
+      "uri": "screens/sa-32/OrganizationDetails.html"
+    },
+    {
+      "cat_id": "CAT-0310",
+      "title": "SA-34 Create Branch",
+      "uri": "screens/sa-34/CreateBranch.html"
+    },
+    {
+      "cat_id": "CAT-0312",
+      "title": "SA-36 Register Warehouse",
+      "uri": "screens/sa-36/CreateWarehouse.html"
+    },
+    {
+      "cat_id": "CAT-0322",
+      "title": "SA-46 Create Product",
+      "uri": "screens/sa-46/CreateProduct.html"
+    },
+    {
+      "cat_id": "CAT-0328",
+      "title": "SA-52 Create Supplier Record",
+      "uri": "screens/sa-52/CreateSupplier.html"
+    },
+    {
+      "cat_id": "CAT-0372",
+      "title": "SA-77 Company & Legal Profile",
+      "uri": "screens/sa-77/CompanySettings.html"
+    },
+    {
+      "cat_id": "CAT-0373",
+      "title": "Mobile SA-77 Company & Legal Profile",
+      "uri": "screens/mob-sa-77/CompanySettings.html"
+    }
+  ],
+  "folders_not_referenced_by_catalogue": [],
+  "folders_referenced_more_than_once": [],
+  "folder_count": 961,
+  "match_methods": {
+    "header_only": 11,
+    "root_md_file": 1,
+    "title_eq_folder": 960,
+    "sourceuri_basename_eq_folder": 1,
+    "NO_FOLDER": 8
+  },
+  "duplicate_titles": {},
+  "duplicate_source_uris": {},
+  "screen_rows_without_code": 289
+}

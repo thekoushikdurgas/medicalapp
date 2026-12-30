@@ -1,0 +1,1335 @@
+{
+  "items": 981,
+  "items_by_class": {
+    "NON_ROUTE_SECTION_HEADER": 11,
+    "NON_ROUTE_DESIGN_SYSTEM_MD": 1,
+    "DESIGN_KIT_BOARD": 49,
+    "ARCH_QA_BOARD": 16,
+    "COMPOSITE_ROUTE_BOARD": 19,
+    "DOMAIN_SUITE_BOARD": 10,
+    "DATA_PROTOTYPE_BOARD": 5,
+    "THEME_VARIANT_BOARD": 7,
+    "APP_SHELL_BOARD": 9,
+    "RESPONSIVE_VARIANT_BOARD": 8,
+    "SCREEN": 833,
+    "WORKSPACE_HUB": 7,
+    "BENGALI_VARIANT": 6
+  },
+  "items_by_relation": {
+    "PRIMARY": 881,
+    "BENGALI_VARIANT": 6,
+    "DUPLICATE_SAME_TITLE_SAME_DEVICE": 73,
+    "CODE_COLLISION_DIFFERENT_TITLE_SAME_DEVICE": 21
+  },
+  "entities": 622,
+  "entities_by_class": {
+    "SCREEN": 480,
+    "COMPOSITE_ROUTE_BOARD": 19,
+    "WORKSPACE_HUB": 7,
+    "THEME_VARIANT_BOARD": 7,
+    "APP_SHELL_BOARD": 9,
+    "NON_ROUTE_SECTION_HEADER": 11,
+    "NON_ROUTE_DESIGN_SYSTEM_MD": 1,
+    "DESIGN_KIT_BOARD": 49,
+    "ARCH_QA_BOARD": 16,
+    "DOMAIN_SUITE_BOARD": 10,
+    "DATA_PROTOTYPE_BOARD": 5,
+    "RESPONSIVE_VARIANT_BOARD": 8
+  },
+  "screen_entities_by_role": {
+    "ADMIN": 68,
+    "DELIVERY": 56,
+    "GUEST_AUTH": 15,
+    "PUBLIC_GUEST": 27,
+    "SHARED_ACCOUNT": 13,
+    "SHARED_COMMS": 6,
+    "SHARED_LEGAL": 2,
+    "SHOPKEEPER": 104,
+    "SUPER_ADMIN": 90,
+    "SUPPORT": 5,
+    "SYSTEM": 3,
+    "WAREHOUSE": 91
+  },
+  "screen_entities_by_workflow": {
+    "WF11_GOVERNANCE_REPORTING": 20,
+    "WF5_ORDERS_CATALOGUE": 72,
+    "WF1_ONBOARDING": 44,
+    "WF2_CREDIT": 5,
+    "WF8_FINANCE": 55,
+    "WF0_IDENTITY_ACCESS": 49,
+    "WF6_DELIVERY": 68,
+    "WF4_INVENTORY": 71,
+    "WF3_PROCUREMENT": 29,
+    "WF10_COMMS_SUPPORT_SYSTEM": 40,
+    "WF7_RETURNS": 15,
+    "WF9_PUBLIC_MARKETING": 12
+  },
+  "screen_entities_by_variants": {
+    "bn+desktop+mobile": 2,
+    "desktop+mobile": 257,
+    "desktop": 60,
+    "bn+mobile": 4,
+    "mobile": 157
+  },
+  "screen_entities_section_role_mismatch": [
+    "SCR-RET-10",
+    "SCR-RET-FIN-08",
+    "SCR-RET-FIN-09",
+    "SCR-RS-NEW-01",
+    "SCR-RS-NEW-02",
+    "SCR-RS-NEW-03",
+    "SCR-RS-NEW-04",
+    "SCR-RS-NEW-05",
+    "SCR-WH-NEW-02",
+    "SCR-WH-NEW-03",
+    "SCR-WH-NEW-04"
+  ],
+  "screen_entities_route_status": {
+    "PROPOSED_FROM_SLUG": 400,
+    "SOURCE_EXPLICIT": 80
+  },
+  "unassigned_workflow_screens": [],
+  "composite_boards": [
+    {
+      "cat_id": "CAT-0062",
+      "title": "Auth & Chemist Onboarding (19 Routes — Desktop)",
+      "claimed": 19,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0075",
+      "title": "OA — Business Management (17 Routes)",
+      "claimed": 17,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0076",
+      "title": "OA — Finance & Reporting (17 Routes)",
+      "claimed": 17,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0077",
+      "title": "OA — Operations Dashboard & People (15 Routes)",
+      "claimed": 15,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0084",
+      "title": "SA — Orders, Delivery & Finance (19 Routes)",
+      "claimed": 19,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0085",
+      "title": "SA — Super Admin Business Operations (23 Routes)",
+      "claimed": 23,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0086",
+      "title": "SA — Super Admin Dashboard & Governance (18 Routes)",
+      "claimed": 18,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0087",
+      "title": "WH — Warehouse Application (32 Routes)",
+      "claimed": 32,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0088",
+      "title": "Auth & Chemist Onboarding (19 Routes — Mobile)",
+      "claimed": 19,
+      "device": "mobile"
+    },
+    {
+      "cat_id": "CAT-0089",
+      "title": "Shopkeeper PWA (33 Views)",
+      "claimed": 33,
+      "device": "mobile"
+    },
+    {
+      "cat_id": "CAT-0161",
+      "title": "Public Website (22 Routes — Desktop)",
+      "claimed": 22,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0162",
+      "title": "Public Website (22 Routes — Tablet)",
+      "claimed": 22,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0169",
+      "title": "Public Website (22 Routes — Mobile)",
+      "claimed": 22,
+      "device": "mobile"
+    },
+    {
+      "cat_id": "CAT-0392",
+      "title": "SA-APP Super Admin Complete Application (13 Modules)",
+      "claimed": 13,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0558",
+      "title": "OA-APP Operations Admin Complete Application (13 Modules)",
+      "claimed": 13,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0688",
+      "title": "WH-APP Warehouse Complete Workspace (14 Modules)",
+      "claimed": 14,
+      "device": "desktop"
+    },
+    {
+      "cat_id": "CAT-0846",
+      "title": "RET-PWA Chemist Shopkeeper Complete PWA (21 Modules)",
+      "claimed": 21,
+      "device": "mobile"
+    },
+    {
+      "cat_id": "CAT-0942",
+      "title": "DEL-APP Delivery Android Complete Application (15 Screens)",
+      "claimed": 15,
+      "device": "mobile"
+    },
+    {
+      "cat_id": "CAT-0943",
+      "title": "Delivery Android (27 Views)",
+      "claimed": 27,
+      "device": "mobile"
+    }
+  ],
+  "composite_claimed_total": 381,
+  "code_collisions_different_title": [
+    {
+      "entity": "SCR-DEL-02",
+      "primary": "CAT-0912",
+      "alt": "CAT-0948",
+      "primary_title": "DEL-02 Rider Verification (/delivery/verification)",
+      "alt_title": "Mobile — DEL-02 Rider KYC Verification",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-03",
+      "primary": "CAT-0913",
+      "alt": "CAT-0949",
+      "primary_title": "DEL-03 Rider Login (/delivery/login)",
+      "alt_title": "Mobile — DEL-03 Rider Shift Sign In",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-06",
+      "primary": "CAT-0916",
+      "alt": "CAT-0952",
+      "primary_title": "DEL-06 Trip Assignments (/delivery/assignments)",
+      "alt_title": "Mobile — DEL-06 Assigned Runs",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-07",
+      "primary": "CAT-0917",
+      "alt": "CAT-0953",
+      "primary_title": "DEL-07 New Trip Offer (/delivery/assignments/new)",
+      "alt_title": "Mobile — DEL-07 New Trip Alert",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-08",
+      "primary": "CAT-0918",
+      "alt": "CAT-0954",
+      "primary_title": "DEL-08 Stop Execution & POD (/delivery/assignments/[id])",
+      "alt_title": "Mobile — DEL-08 Stop Handover & POD",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-10",
+      "primary": "CAT-0920",
+      "alt": "CAT-0956",
+      "primary_title": "DEL-10 Rider Notifications (/delivery/notifications)",
+      "alt_title": "Mobile — DEL-10 Courier Notifications",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-11",
+      "primary": "CAT-0921",
+      "alt": "CAT-0957",
+      "primary_title": "DEL-11 Rider Profile (/delivery/profile)",
+      "alt_title": "Mobile — DEL-11 Courier Profile",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-12",
+      "primary": "CAT-0922",
+      "alt": "CAT-0958",
+      "primary_title": "DEL-12 Offline & Device Settings (/delivery/settings)",
+      "alt_title": "Mobile — DEL-12 Delivery Settings",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-13",
+      "primary": "CAT-0923",
+      "alt": "CAT-0959",
+      "primary_title": "DEL-13 Courier Help & Hub Desk (/delivery/help)",
+      "alt_title": "Mobile — DEL-13 Help & Support",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-17",
+      "primary": "CAT-0927",
+      "alt": "CAT-0963",
+      "primary_title": "DEL-17 Warehouse Pickup Verification",
+      "alt_title": "Mobile — DEL-17 Warehouse Pickup",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-18",
+      "primary": "CAT-0928",
+      "alt": "CAT-0964",
+      "primary_title": "DEL-18 In-Transit Trip Progress",
+      "alt_title": "Mobile — DEL-18 In-Transit Trip",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-19",
+      "primary": "CAT-0929",
+      "alt": "CAT-0965",
+      "primary_title": "DEL-19 Delivery Stop & Arrival",
+      "alt_title": "Mobile — DEL-19 Delivery Stop Detail",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-21",
+      "primary": "CAT-0931",
+      "alt": "CAT-0967",
+      "primary_title": "DEL-21 Signature & Shop Stamp",
+      "alt_title": "Mobile — DEL-21 Recipient Signature",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-22",
+      "primary": "CAT-0932",
+      "alt": "CAT-0968",
+      "primary_title": "DEL-22 Proof of Delivery Summary",
+      "alt_title": "Mobile — DEL-22 Proof of Delivery",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-24",
+      "primary": "CAT-0934",
+      "alt": "CAT-0970",
+      "primary_title": "DEL-24 Payment Collection & Receipt",
+      "alt_title": "Mobile — DEL-24 Delivery Payment",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-25",
+      "primary": "CAT-0935",
+      "alt": "CAT-0971",
+      "primary_title": "DEL-25 Failed Delivery Report",
+      "alt_title": "Mobile — DEL-25 Failed Delivery",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-10",
+      "primary": "CAT-0974",
+      "alt": "CAT-0726",
+      "primary_title": "RET-10 Notifications & Offline State (/retail/notifications)",
+      "alt_title": "Mobile RET-10 Notifications & Offline",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-01",
+      "primary": "CAT-0778",
+      "alt": "CAT-0779",
+      "primary_title": "RET-ACC-01 Notifications & Detail (/retail/notifications)",
+      "alt_title": "Mobile RET-ACC-01 Notifications",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-12",
+      "primary": "CAT-0800",
+      "alt": "CAT-0801",
+      "primary_title": "RET-ACC-12 Security, Language & Theme (/retail/settings)",
+      "alt_title": "Mobile RET-ACC-12 Account Settings",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-02",
+      "primary": "CAT-0805",
+      "alt": "CAT-0728",
+      "primary_title": "RET-CAT-02 Medicine Search & Suggestions (/retail/catalog/search)",
+      "alt_title": "Mobile RET-CAT-02 Medicine Search",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-03",
+      "primary": "CAT-0834",
+      "alt": "CAT-0757",
+      "primary_title": "RET-ORD-03 Checkout (/retail/checkout)",
+      "alt_title": "Mobile RET-ORD-03 Checkout Overview",
+      "device": "mobile"
+    }
+  ],
+  "duplicates_same_title_same_device": [
+    {
+      "entity": "SCR-DEL-01",
+      "primary": "CAT-0911",
+      "alt": "CAT-0945",
+      "primary_title": "DEL-01 Rider Onboarding (/delivery/onboarding)",
+      "alt_title": "MOB-DEL-01 Rider Onboarding",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-04",
+      "primary": "CAT-0914",
+      "alt": "CAT-0950",
+      "primary_title": "DEL-04 Courier Dashboard (/delivery/dashboard)",
+      "alt_title": "Mobile — DEL-04 Courier Dashboard",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-05",
+      "primary": "CAT-0915",
+      "alt": "CAT-0951",
+      "primary_title": "DEL-05 Duty Availability (/delivery/availability)",
+      "alt_title": "Mobile — DEL-05 Duty & Availability",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-09",
+      "primary": "CAT-0919",
+      "alt": "CAT-0955",
+      "primary_title": "DEL-09 Delivery History (/delivery/history)",
+      "alt_title": "Mobile — DEL-09 Delivery History",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-14",
+      "primary": "CAT-0924",
+      "alt": "CAT-0960",
+      "primary_title": "DEL-14 Trip Detail",
+      "alt_title": "Mobile — DEL-14 Trip Detail",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-15",
+      "primary": "CAT-0925",
+      "alt": "CAT-0961",
+      "primary_title": "DEL-15 Multi-Stop Routes",
+      "alt_title": "Mobile — DEL-15 Multi-Stop Routes",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-16",
+      "primary": "CAT-0926",
+      "alt": "CAT-0962",
+      "primary_title": "DEL-16 Turn-by-Turn Navigation",
+      "alt_title": "Mobile — DEL-16 Turn-by-Turn Navigation",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-20",
+      "primary": "CAT-0930",
+      "alt": "CAT-0966",
+      "primary_title": "DEL-20 Recipient Verification",
+      "alt_title": "Mobile — DEL-20 Recipient Verification",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-23",
+      "primary": "CAT-0933",
+      "alt": "CAT-0969",
+      "primary_title": "DEL-23 POD Camera Capture",
+      "alt_title": "Mobile — DEL-23 POD Camera Capture",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-26",
+      "primary": "CAT-0936",
+      "alt": "CAT-0972",
+      "primary_title": "DEL-26 Return to Warehouse",
+      "alt_title": "Mobile — DEL-26 Return to Warehouse",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-DEL-27",
+      "primary": "CAT-0937",
+      "alt": "CAT-0973",
+      "primary_title": "DEL-27 Cash Settlement",
+      "alt_title": "Mobile — DEL-27 Cash Settlement",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-01",
+      "primary": "CAT-0769",
+      "alt": "CAT-0717",
+      "primary_title": "RET-01 Retail Chemist Home (/retail)",
+      "alt_title": "Mobile RET-01 Retail Chemist Home",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-02",
+      "primary": "CAT-0770",
+      "alt": "CAT-0718",
+      "primary_title": "RET-02 Medicine Catalog (/retail/catalog)",
+      "alt_title": "Mobile RET-02 Medicine Catalog",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-03",
+      "primary": "CAT-0771",
+      "alt": "CAT-0719",
+      "primary_title": "RET-03 Medicine & Scheme Detail (/retail/catalog/[id])",
+      "alt_title": "Mobile RET-03 Medicine & Scheme Detail",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-04",
+      "primary": "CAT-0772",
+      "alt": "CAT-0720",
+      "primary_title": "RET-04 Cart & B2B Checkout (/retail/cart)",
+      "alt_title": "Mobile RET-04 Cart & B2B Checkout",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-05",
+      "primary": "CAT-0773",
+      "alt": "CAT-0721",
+      "primary_title": "RET-05 Orders List (/retail/orders)",
+      "alt_title": "Mobile RET-05 Orders List",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-06",
+      "primary": "CAT-0774",
+      "alt": "CAT-0722",
+      "primary_title": "RET-06 Order Tracking (/retail/orders/[id])",
+      "alt_title": "Mobile RET-06 Order Tracking",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-07",
+      "primary": "CAT-0775",
+      "alt": "CAT-0723",
+      "primary_title": "RET-07 Invoices & Ledger (/retail/ledger)",
+      "alt_title": "Mobile RET-07 Invoices & Ledger",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-08",
+      "primary": "CAT-0776",
+      "alt": "CAT-0724",
+      "primary_title": "RET-08 GST Invoice Detail (/retail/ledger/invoice/[id])",
+      "alt_title": "Mobile RET-08 GST Invoice Detail",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-09",
+      "primary": "CAT-0777",
+      "alt": "CAT-0725",
+      "primary_title": "RET-09 Chemist Account (/retail/account)",
+      "alt_title": "Mobile RET-09 Chemist Account",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-02",
+      "primary": "CAT-0780",
+      "alt": "CAT-0781",
+      "primary_title": "RET-ACC-02 Support Hub (/retail/support)",
+      "alt_title": "Mobile RET-ACC-02 Support Hub",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-03",
+      "primary": "CAT-0782",
+      "alt": "CAT-0783",
+      "primary_title": "RET-ACC-03 Support Tickets (/retail/support/tickets)",
+      "alt_title": "Mobile RET-ACC-03 Support Tickets",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-04",
+      "primary": "CAT-0784",
+      "alt": "CAT-0785",
+      "primary_title": "RET-ACC-04 Create Support Ticket (/retail/support/tickets/create)",
+      "alt_title": "Mobile RET-ACC-04 Create Support Ticket",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-05",
+      "primary": "CAT-0786",
+      "alt": "CAT-0787",
+      "primary_title": "RET-ACC-05 Ticket Conversation (/retail/support/tickets/[id])",
+      "alt_title": "Mobile RET-ACC-05 Ticket Conversation",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-06",
+      "primary": "CAT-0788",
+      "alt": "CAT-0789",
+      "primary_title": "RET-ACC-06 Account & Profile Hub (/retail/profile)",
+      "alt_title": "Mobile RET-ACC-06 Account & Profile Hub",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-07",
+      "primary": "CAT-0790",
+      "alt": "CAT-0791",
+      "primary_title": "RET-ACC-07 Shop Profile (/retail/profile/shop-profile)",
+      "alt_title": "Mobile RET-ACC-07 Shop Profile",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-08",
+      "primary": "CAT-0792",
+      "alt": "CAT-0793",
+      "primary_title": "RET-ACC-08 Drug Licenses (/retail/profile/licenses)",
+      "alt_title": "Mobile RET-ACC-08 Drug Licenses",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-09",
+      "primary": "CAT-0794",
+      "alt": "CAT-0795",
+      "primary_title": "RET-ACC-09 GST Information (/retail/profile/gst)",
+      "alt_title": "Mobile RET-ACC-09 GST Information",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-10",
+      "primary": "CAT-0796",
+      "alt": "CAT-0797",
+      "primary_title": "RET-ACC-10 Delivery Addresses (/retail/profile/addresses)",
+      "alt_title": "Mobile RET-ACC-10 Delivery Addresses",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-11",
+      "primary": "CAT-0798",
+      "alt": "CAT-0799",
+      "primary_title": "RET-ACC-11 Authorized Team (/retail/profile/team)",
+      "alt_title": "Mobile RET-ACC-11 Authorized Team",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ACC-13",
+      "primary": "CAT-0802",
+      "alt": "CAT-0803",
+      "primary_title": "RET-ACC-13 Help Center (/retail/help)",
+      "alt_title": "Mobile RET-ACC-13 Help Center",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-01",
+      "primary": "CAT-0804",
+      "alt": "CAT-0727",
+      "primary_title": "RET-CAT-01 Chemist Dashboard (/retail/dashboard)",
+      "alt_title": "Mobile RET-CAT-01 Chemist Dashboard",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-03",
+      "primary": "CAT-0806",
+      "alt": "CAT-0729",
+      "primary_title": "RET-CAT-03 Medicine Categories (/retail/catalog/categories)",
+      "alt_title": "Mobile RET-CAT-03 Medicine Categories",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-04",
+      "primary": "CAT-0807",
+      "alt": "CAT-0730",
+      "primary_title": "RET-CAT-04 Brand Catalog: GSK (/retail/catalog/brands/[id])",
+      "alt_title": "Mobile RET-CAT-04 Brand Catalog: GSK",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-05",
+      "primary": "CAT-0808",
+      "alt": "CAT-0731",
+      "primary_title": "RET-CAT-05 Trade Offers (/retail/catalog/offers)",
+      "alt_title": "Mobile RET-CAT-05 Trade Offers",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-06",
+      "primary": "CAT-0809",
+      "alt": "CAT-0732",
+      "primary_title": "RET-CAT-06 Bonus Schemes (/retail/catalog/schemes)",
+      "alt_title": "Mobile RET-CAT-06 Bonus Schemes",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-07",
+      "primary": "CAT-0810",
+      "alt": "CAT-0733",
+      "primary_title": "RET-CAT-07 Favourites (/retail/favourites)",
+      "alt_title": "Mobile RET-CAT-07 Favourites",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-CAT-08",
+      "primary": "CAT-0811",
+      "alt": "CAT-0734",
+      "primary_title": "RET-CAT-08 Recently Viewed (/retail/recently-viewed)",
+      "alt_title": "Mobile RET-CAT-08 Recently Viewed",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-01",
+      "primary": "CAT-0812",
+      "alt": "CAT-0735",
+      "primary_title": "RET-FIN-01 Invoices List (/retail/invoices)",
+      "alt_title": "Mobile RET-FIN-01 Invoices List",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-02",
+      "primary": "CAT-0813",
+      "alt": "CAT-0736",
+      "primary_title": "RET-FIN-02 Invoice Detail & PDF (/retail/invoices/[id])",
+      "alt_title": "Mobile RET-FIN-02 Invoice Detail & PDF",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-03",
+      "primary": "CAT-0814",
+      "alt": "CAT-0737",
+      "primary_title": "RET-FIN-03 Delivery Challans (/retail/challans)",
+      "alt_title": "Mobile RET-FIN-03 Delivery Challans",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-04",
+      "primary": "CAT-0815",
+      "alt": "CAT-0738",
+      "primary_title": "RET-FIN-04 Payments History (/retail/payments)",
+      "alt_title": "Mobile RET-FIN-04 Payments History",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-05",
+      "primary": "CAT-0816",
+      "alt": "CAT-0739",
+      "primary_title": "RET-FIN-05 Make Payment (/retail/payments/make)",
+      "alt_title": "Mobile RET-FIN-05 Make Payment",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-06",
+      "primary": "CAT-0817",
+      "alt": "CAT-0740",
+      "primary_title": "RET-FIN-06 Payment Receipt (/retail/payments/[id])",
+      "alt_title": "Mobile RET-FIN-06 Payment Receipt",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-07",
+      "primary": "CAT-0818",
+      "alt": "CAT-0741",
+      "primary_title": "RET-FIN-07 Chemist Ledger (/retail/ledger)",
+      "alt_title": "Mobile RET-FIN-07 Chemist Ledger",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-08",
+      "primary": "CAT-0975",
+      "alt": "CAT-0946",
+      "primary_title": "RET-FIN-08 Ledger Statement (/retail/ledger/statement)",
+      "alt_title": "Mobile RET-FIN-08 Ledger Statement",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-09",
+      "primary": "CAT-0976",
+      "alt": "CAT-0947",
+      "primary_title": "RET-FIN-09 Credit & Utilization (/retail/credit)",
+      "alt_title": "Mobile RET-FIN-09 Credit & Utilization",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-10",
+      "primary": "CAT-0819",
+      "alt": "CAT-0742",
+      "primary_title": "RET-FIN-10 Advance Balance (/retail/advances)",
+      "alt_title": "Mobile RET-FIN-10 Advance Balance",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-11",
+      "primary": "CAT-0820",
+      "alt": "CAT-0743",
+      "primary_title": "RET-FIN-11 Returns & Credit Notes (/retail/returns)",
+      "alt_title": "Mobile RET-FIN-11 Returns & Credit Notes",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-12",
+      "primary": "CAT-0821",
+      "alt": "CAT-0744",
+      "primary_title": "RET-FIN-12 Create Return Request (/retail/returns/create)",
+      "alt_title": "Mobile RET-FIN-12 Create Return Request",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-FIN-13",
+      "primary": "CAT-0822",
+      "alt": "CAT-0745",
+      "primary_title": "RET-FIN-13 Return Detail & Credit Note (/retail/returns/[id])",
+      "alt_title": "Mobile RET-FIN-13 Return Detail & Credit Note",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-01",
+      "primary": "CAT-0823",
+      "alt": "CAT-0746",
+      "primary_title": "RET-OB-01 Chemist Onboarding (/retail/onboarding)",
+      "alt_title": "Mobile RET-OB-01 Chemist Onboarding",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-02",
+      "primary": "CAT-0824",
+      "alt": "CAT-0747",
+      "primary_title": "RET-OB-02 Shop & Owner Details (/retail/onboarding/business)",
+      "alt_title": "Mobile RET-OB-02 Shop & Owner Details",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-03",
+      "primary": "CAT-0825",
+      "alt": "CAT-0748",
+      "primary_title": "RET-OB-03 Drug License 20B/21B (/retail/onboarding/licenses)",
+      "alt_title": "Mobile RET-OB-03 Drug License 20B/21B",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-04",
+      "primary": "CAT-0826",
+      "alt": "CAT-0749",
+      "primary_title": "RET-OB-04 GSTIN & Tax Details (/retail/onboarding/gst)",
+      "alt_title": "Mobile RET-OB-04 GSTIN & Tax Details",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-05",
+      "primary": "CAT-0827",
+      "alt": "CAT-0750",
+      "primary_title": "RET-OB-05 Business Address (/retail/onboarding/address)",
+      "alt_title": "Mobile RET-OB-05 Business Address",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-06",
+      "primary": "CAT-0828",
+      "alt": "CAT-0751",
+      "primary_title": "RET-OB-06 Document Upload & Preview (/retail/onboarding/documents)",
+      "alt_title": "Mobile RET-OB-06 Document Upload & Preview",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-07",
+      "primary": "CAT-0829",
+      "alt": "CAT-0752",
+      "primary_title": "RET-OB-07 Application Submitted (/retail/onboarding/submitted)",
+      "alt_title": "Mobile RET-OB-07 Application Submitted",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-08",
+      "primary": "CAT-0830",
+      "alt": "CAT-0753",
+      "primary_title": "RET-OB-08 Verification Status (/retail/verification)",
+      "alt_title": "Mobile RET-OB-08 Verification Status",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-OB-09",
+      "primary": "CAT-0831",
+      "alt": "CAT-0754",
+      "primary_title": "RET-OB-09 Verification Rejected (/retail/verification/rejected)",
+      "alt_title": "Mobile RET-OB-09 Verification Rejected",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-01",
+      "primary": "CAT-0832",
+      "alt": "CAT-0755",
+      "primary_title": "RET-ORD-01 Retail Cart (/retail/cart)",
+      "alt_title": "Mobile RET-ORD-01 Retail Cart",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-02",
+      "primary": "CAT-0833",
+      "alt": "CAT-0756",
+      "primary_title": "RET-ORD-02 Cart Review (/retail/cart/review)",
+      "alt_title": "Mobile RET-ORD-02 Cart Review",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-04",
+      "primary": "CAT-0835",
+      "alt": "CAT-0758",
+      "primary_title": "RET-ORD-04 Delivery Address (/retail/checkout/address)",
+      "alt_title": "Mobile RET-ORD-04 Delivery Address",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-05",
+      "primary": "CAT-0836",
+      "alt": "CAT-0759",
+      "primary_title": "RET-ORD-05 Warehouse Selection (/retail/checkout/warehouse)",
+      "alt_title": "Mobile RET-ORD-05 Warehouse Selection",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-06",
+      "primary": "CAT-0837",
+      "alt": "CAT-0760",
+      "primary_title": "RET-ORD-06 Payment & Credit (/retail/checkout/payment)",
+      "alt_title": "Mobile RET-ORD-06 Payment & Credit",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-07",
+      "primary": "CAT-0838",
+      "alt": "CAT-0761",
+      "primary_title": "RET-ORD-07 Order Confirmation (/retail/checkout/confirmation)",
+      "alt_title": "Mobile RET-ORD-07 Order Confirmation",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-08",
+      "primary": "CAT-0839",
+      "alt": "CAT-0762",
+      "primary_title": "RET-ORD-08 Orders Hub (/retail/orders)",
+      "alt_title": "Mobile RET-ORD-08 Orders Hub",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-09",
+      "primary": "CAT-0840",
+      "alt": "CAT-0763",
+      "primary_title": "RET-ORD-09 Active Orders (/retail/orders/active)",
+      "alt_title": "Mobile RET-ORD-09 Active Orders",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-10",
+      "primary": "CAT-0841",
+      "alt": "CAT-0764",
+      "primary_title": "RET-ORD-10 Order Detail (/retail/orders/[id])",
+      "alt_title": "Mobile RET-ORD-10 Order Detail",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-11",
+      "primary": "CAT-0842",
+      "alt": "CAT-0765",
+      "primary_title": "RET-ORD-11 Order Tracking (/retail/orders/[id]/tracking)",
+      "alt_title": "Mobile RET-ORD-11 Order Tracking",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-12",
+      "primary": "CAT-0843",
+      "alt": "CAT-0766",
+      "primary_title": "RET-ORD-12 Order Invoice (/retail/orders/[id]/invoice)",
+      "alt_title": "Mobile RET-ORD-12 Order Invoice",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-13",
+      "primary": "CAT-0844",
+      "alt": "CAT-0767",
+      "primary_title": "RET-ORD-13 Order History (/retail/orders/history)",
+      "alt_title": "Mobile RET-ORD-13 Order History",
+      "device": "mobile"
+    },
+    {
+      "entity": "SCR-RET-ORD-14",
+      "primary": "CAT-0845",
+      "alt": "CAT-0768",
+      "primary_title": "RET-ORD-14 Quick Reorder (/retail/orders/reorder)",
+      "alt_title": "Mobile RET-ORD-14 Quick Reorder",
+      "device": "mobile"
+    }
+  ],
+  "desktop_mobile_pair_title_mismatch": [
+    {
+      "entity": "SCR-AUTH-02",
+      "desktop": "AUTH-02 Portal Selector",
+      "mobile": "Mobile AUTH-02 Onboarding"
+    },
+    {
+      "entity": "SCR-AUTH-11",
+      "desktop": "AUTH-11 Verify Email",
+      "mobile": "Mobile AUTH-11 Logout Confirmation"
+    },
+    {
+      "entity": "SCR-OA-35",
+      "desktop": "OA-35 Suppliers Directory (Internal)",
+      "mobile": "Mobile OA-35 Suppliers Directory"
+    },
+    {
+      "entity": "SCR-OA-43",
+      "desktop": "OA-43 Purchase Order Details & GRN Timeline",
+      "mobile": "Mobile OA-43 Purchase Order Details"
+    },
+    {
+      "entity": "SCR-OA-44",
+      "desktop": "OA-44 Product Details & Warehouse Stock",
+      "mobile": "Mobile OA-44 Product Details & Stock"
+    },
+    {
+      "entity": "SCR-OA-47",
+      "desktop": "OA-47 Order Exception & Review Queue",
+      "mobile": "Mobile OA-47 Order Exception Queue"
+    },
+    {
+      "entity": "SCR-OA-62",
+      "desktop": "OA-62 Bank & UTR Reconciliation Workbench",
+      "mobile": "Mobile OA-62 Bank & UTR Reconciliation"
+    },
+    {
+      "entity": "SCR-SA-01",
+      "desktop": "SA-01 Super Admin Dashboard",
+      "mobile": "Mobile SA-01 Dashboard"
+    },
+    {
+      "entity": "SCR-SA-29",
+      "desktop": "SA-29 Super Admin Analytics Hub",
+      "mobile": "MOB-SA-29 Analytics Hub"
+    },
+    {
+      "entity": "SCR-SA-32",
+      "desktop": "SA-32 Organization Details & Edit",
+      "mobile": "MOB-SA-32 Organization Details"
+    },
+    {
+      "entity": "SCR-SA-37",
+      "desktop": "SA-37 Warehouse Overview & Config",
+      "mobile": "MOB-SA-37 Warehouse Details"
+    },
+    {
+      "entity": "SCR-SA-38",
+      "desktop": "SA-38 Warehouse Staff Assignment",
+      "mobile": "MOB-SA-38 Warehouse Staff"
+    },
+    {
+      "entity": "SCR-SA-39",
+      "desktop": "SA-39 Warehouse Inventory Overview",
+      "mobile": "MOB-SA-39 Warehouse Inventory"
+    },
+    {
+      "entity": "SCR-SA-40",
+      "desktop": "SA-40 Warehouse Orders Overview",
+      "mobile": "MOB-SA-40 Warehouse Orders"
+    },
+    {
+      "entity": "SCR-SA-41",
+      "desktop": "SA-41 User Permissions & Scope",
+      "mobile": "MOB-SA-41 User Permissions"
+    },
+    {
+      "entity": "SCR-SA-43",
+      "desktop": "SA-43 Staff Activity & Alerts",
+      "mobile": "MOB-SA-43 Staff Activity"
+    },
+    {
+      "entity": "SCR-SA-44",
+      "desktop": "SA-44 Active Sessions Management",
+      "mobile": "MOB-SA-44 Active Sessions"
+    },
+    {
+      "entity": "SCR-SA-45",
+      "desktop": "SA-45 Pharmaceutical Product Master",
+      "mobile": "MOB-SA-45 Products Master"
+    },
+    {
+      "entity": "SCR-SA-47",
+      "desktop": "SA-47 Product Details & Batches",
+      "mobile": "MOB-SA-47 Product Details"
+    },
+    {
+      "entity": "SCR-SA-51",
+      "desktop": "SA-51 Internal Suppliers Directory",
+      "mobile": "MOB-SA-51 Suppliers Directory"
+    },
+    {
+      "entity": "SCR-SA-52",
+      "desktop": "SA-52 Create Supplier Record",
+      "mobile": "MOB-SA-52 Create Supplier"
+    },
+    {
+      "entity": "SCR-SA-53",
+      "desktop": "SA-53 Supplier Details & Product Mapping",
+      "mobile": "MOB-SA-53 Supplier Details"
+    },
+    {
+      "entity": "SCR-SUP-03",
+      "desktop": "SUP-03 Support Ticket Detail",
+      "mobile": "Mobile SUP-03 Support Ticket"
+    },
+    {
+      "entity": "SCR-WH-17",
+      "desktop": "WH-17 Expected Purchase Deliveries",
+      "mobile": "Mobile WH-17 Stock Adjustment"
+    },
+    {
+      "entity": "SCR-WH-23",
+      "desktop": "WH-23 Low Stock & Reorder Floor",
+      "mobile": "Mobile WH-23 Order Details"
+    },
+    {
+      "entity": "SCR-WH-41",
+      "desktop": "WH-41 Pre-Invoice Challan Returns",
+      "mobile": "MOB-WH-41 Challan Returns"
+    },
+    {
+      "entity": "SCR-WH-42",
+      "desktop": "WH-42 Post-Invoice Sales Returns",
+      "mobile": "MOB-WH-42 Invoice Returns"
+    },
+    {
+      "entity": "SCR-WH-43",
+      "desktop": "WH-43 Warehouse Credit Notes",
+      "mobile": "MOB-WH-43 Credit Notes"
+    },
+    {
+      "entity": "SCR-WH-44",
+      "desktop": "WH-44 Payment Collection Records",
+      "mobile": "MOB-WH-44 Warehouse Payments"
+    },
+    {
+      "entity": "SCR-WH-46",
+      "desktop": "WH-46 Customer Ledger View",
+      "mobile": "MOB-WH-46 Customer Ledger"
+    },
+    {
+      "entity": "SCR-WH-47",
+      "desktop": "WH-47 Warehouse Stock Transfers",
+      "mobile": "MOB-WH-47 Stock Transfers"
+    },
+    {
+      "entity": "SCR-WH-48",
+      "desktop": "WH-48 Transfer Detail & Transit Tracking",
+      "mobile": "MOB-WH-48 Transfer Detail"
+    },
+    {
+      "entity": "SCR-WH-49",
+      "desktop": "WH-49 Destination Transfer Receipt",
+      "mobile": "MOB-WH-49 Transfer Receive"
+    },
+    {
+      "entity": "SCR-WH-50",
+      "desktop": "WH-50 Warehouse Deliveries & Dispatch",
+      "mobile": "MOB-WH-50 Warehouse Deliveries"
+    },
+    {
+      "entity": "SCR-WH-54",
+      "desktop": "WH-54 Warehouse Operational Reports",
+      "mobile": "MOB-WH-54 Warehouse Reports"
+    },
+    {
+      "entity": "SCR-WH-57",
+      "desktop": "WH-57 Picking Productivity Report",
+      "mobile": "MOB-WH-57 Picking Productivity"
+    },
+    {
+      "entity": "SCR-WH-58",
+      "desktop": "WH-58 Transfer Discrepancy Report",
+      "mobile": "MOB-WH-58 Transfer Discrepancy"
+    }
+  ],
+  "cross_code_same_title_candidates": {
+    "delivery confirmation": [
+      "SCR-DB-14",
+      "SCR-RS-19"
+    ],
+    "delivery history": [
+      "SCR-DB-20",
+      "SCR-DEL-09",
+      "SCR-OA-16"
+    ],
+    "privacy policy": [
+      "SCR-LEG-01",
+      "SCR-PUB-19"
+    ],
+    "order details": [
+      "SCR-OA-03",
+      "SCR-RS-16",
+      "SCR-WH-68"
+    ],
+    "retailer directory": [
+      "SCR-OA-05",
+      "SCR-SA-09"
+    ],
+    "retailer details": [
+      "SCR-OA-08",
+      "SCR-SA-10"
+    ],
+    "staff directory": [
+      "SCR-OA-11",
+      "SCR-SA-11"
+    ],
+    "staff details": [
+      "SCR-OA-13",
+      "SCR-SA-12"
+    ],
+    "delivery assignment": [
+      "SCR-OA-14",
+      "SCR-WH-29"
+    ],
+    "delivery tracking": [
+      "SCR-OA-15",
+      "SCR-PUB-14",
+      "SCR-RS-18"
+    ],
+    "product catalogue": [
+      "SCR-OA-17",
+      "SCR-WH-02"
+    ],
+    "inventory overview": [
+      "SCR-OA-18",
+      "SCR-SA-05"
+    ],
+    "gst reports": [
+      "SCR-OA-24",
+      "SCR-SA-18"
+    ],
+    "chemist ledger": [
+      "SCR-OA-27",
+      "SCR-RET-FIN-07"
+    ],
+    "warehouse staff assignment": [
+      "SCR-OA-34",
+      "SCR-SA-38"
+    ],
+    "distributors directory": [
+      "SCR-OA-39",
+      "SCR-SA-54"
+    ],
+    "inter warehouse transfers": [
+      "SCR-OA-45",
+      "SCR-SA-58"
+    ],
+    "delivery challans": [
+      "SCR-OA-53",
+      "SCR-RET-FIN-03"
+    ],
+    "returns credit notes": [
+      "SCR-OA-54",
+      "SCR-RET-FIN-11"
+    ],
+    "collections aging report": [
+      "SCR-OA-59",
+      "SCR-SA-73"
+    ],
+    "warehouse performance report": [
+      "SCR-OA-60",
+      "SCR-SA-72"
+    ],
+    "manufacturers": [
+      "SCR-PUB-10",
+      "SCR-WH-07"
+    ],
+    "become a partner": [
+      "SCR-PUB-15",
+      "SCR-PUB-25"
+    ],
+    "order tracking": [
+      "SCR-RET-06",
+      "SCR-RET-ORD-11"
+    ],
+    "shop profile": [
+      "SCR-RET-ACC-07",
+      "SCR-RS-28"
+    ],
+    "warehouse selection": [
+      "SCR-RET-ORD-05",
+      "SCR-WH-SELECT"
+    ],
+    "order confirmation": [
+      "SCR-RET-ORD-07",
+      "SCR-RS-14"
+    ],
+    "invoice details": [
+      "SCR-RS-21",
+      "SCR-WH-34"
+    ],
+    "warehouse orders overview": [
+      "SCR-SA-40",
+      "SCR-WH-72"
+    ],
+    "super admin notifications": [
+      "SCR-SA-75",
+      "SCR-SA-NEW-08"
+    ],
+    "utr reconciliation workbench": [
+      "SCR-WH-60",
+      "SCR-WH-NEW-05"
+    ]
+  },
+  "uncoded_screen_rows": [],
+  "explicit_route_prefix_by_role": {
+    "DELIVERY": {
+      "delivery": 13
+    },
+    "SHOPKEEPER": {
+      "retail": 67
+    }
+  },
+  "route_collisions": {
+    "/become-a-partner": [
+      "SCR-PUB-15",
+      "SCR-PUB-25"
+    ],
+    "/retail/cart": [
+      "SCR-RET-04",
+      "SCR-RET-ORD-01",
+      "SCR-RS-09"
+    ],
+    "/retail/orders": [
+      "SCR-RET-05",
+      "SCR-RET-ORD-08"
+    ],
+    "/retail/orders/[id]": [
+      "SCR-RET-06",
+      "SCR-RET-ORD-10"
+    ],
+    "/retail/ledger": [
+      "SCR-RET-07",
+      "SCR-RET-FIN-07",
+      "SCR-RS-26"
+    ],
+    "/retail/notifications": [
+      "SCR-RET-10",
+      "SCR-RET-ACC-01"
+    ],
+    "/super-admin/super-admin-notifications": [
+      "SCR-SA-75",
+      "SCR-SA-NEW-08"
+    ],
+    "/warehouse/utr-reconciliation-workbench": [
+      "SCR-WH-60",
+      "SCR-WH-NEW-05"
+    ]
+  },
+  "missing_folder_entities": [
+    "SCR-SA-31",
+    "SCR-SA-32",
+    "SCR-SA-34",
+    "SCR-SA-36",
+    "SCR-SA-46",
+    "SCR-SA-52",
+    "SCR-SA-77"
+  ]
+}

@@ -1,0 +1,43 @@
+name: Deploy Backend to EC2 t3a.micro
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "deploy/ec2/**"
+      - ".github/workflows/deploy-ec2-backend.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ec2-backend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Restart EC2 Backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_REPO_DIR: ${{ secrets.EC2_REPO_DIR || '/opt/pharmacyfantasy' }}
+        run: |
+          if [ -z "$EC2_HOST" ] || [ -z "$EC2_USER" ] || [ -z "$EC2_SSH_KEY" ]; then
+            echo "Skipping deploy: EC2_HOST, EC2_USER, or EC2_SSH_KEY secret is not configured."
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2_key
+          chmod 600 ~/.ssh/ec2_key
+          ssh -i ~/.ssh/ec2_key -o StrictHostKeyChecking=accept-new "$EC2_USER@$EC2_HOST" bash -s <<EOF
+            set -euo pipefail
+            cd "$EC2_REPO_DIR"
+            git fetch origin main
+            git reset --hard origin/main
+            docker compose -f deploy/ec2/docker-compose.ec2.yml up -d --build
+            docker compose -f deploy/ec2/docker-compose.ec2.yml exec -T backend alembic upgrade head
+            docker compose -f deploy/ec2/docker-compose.ec2.yml exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
+          EOF

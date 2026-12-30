@@ -1,0 +1,181 @@
+source_operation,disposition,catalogue_operations,note,source_screens
+activeSessions,SAME,activeSessions,,1
+addStockBatch,SAME,addStockBatch,,1
+allocateFefoAndPackOrder,SAME,allocateFefoAndPackOrder,,1
+allocateFefoStock,MAPPED,allocateFefoAndPackOrder,,1
+allocateOrderFefoBatches,MAPPED,allocateFefoAndPackOrder,,1
+allocateOrderWarehouse,SPLIT,createOrder|confirmOrder,warehouse is chosen server-side at placement,1
+approveChallanReturn,MAPPED,dispositionReturn,"challan returns are inspected, not approved (FR-RET-01/03)",1
+approveCreditReview,MAPPED,reviewCreditApplication,decision=APPROVE,1
+approvePurchaseOrder,SAME,approvePurchaseOrder,,1
+approveQuarantineDecision,MAPPED,dispositionReturn,disposition=QUARANTINE,1
+approveRestockDecision,MAPPED,dispositionReturn,disposition=RESTOCK,1
+approveRetailerKyc,MAPPED,reviewRetailerKyc,decision=APPROVE,1
+approveStockAdjustment,SAME,approveStockAdjustment,,1
+assignDelivery,MAPPED,assignDeliveryBoy,,1
+assignDeliveryBoy,SAME,assignDeliveryBoy,,1
+assignWarehouseStaff,MAPPED,assignUserScope,,2
+auditLogs,SAME,auditLogs,,2
+batchesFefo,SAME,batchesFefo,,3
+bulkSeedImport,SAME,bulkSeedImport,,1
+cancelOrder,SAME,cancelOrder,,1
+categoriesAndManufacturers,SAME,categoriesAndManufacturers,,3
+confirmOrder,SAME,confirmOrder,,1
+createBranch,MAPPED,upsertBranch,,1
+createBrand,MAPPED,upsertManufacturer,brands are nested under the manufacturer input,1
+createCategory,MAPPED,upsertCategory,,1
+createChallanReturn,SAME,createChallanReturn,,2
+createDeliveryChallan,MAPPED,generateDeliveryChallan,,2
+createInvoice,MAPPED,generateGstInvoice,,1
+createInvoiceReturn,MAPPED,createSalesReturn,,1
+createOrder,SAME,createOrder,,2
+createOrganization,MAPPED,upsertOrganization,single organisation (OQ-11),1
+createProduct,MAPPED,upsertProduct,,1
+createProductScheme,MAPPED,upsertScheme,,1
+createPurchaseOrder,SAME,createPurchaseOrder,,1
+createReturnRequest,SAME,createReturnRequest,,1
+createStockAdjustment,SAME,createStockAdjustment,,2
+createStockTransfer,SAME,createStockTransfer,,2
+createSupplier,MAPPED,upsertSupplier,,1
+createSupplierPurchase,SAME,createSupplierPurchase,,2
+createUser,SAME,createUser,,3
+createWarehouse,SAME,createWarehouse,,2
+dashboardStats,MAPPED,dashboardMetrics,,2
+deliveryStatusUpdated,SAME,deliveryStatusUpdated,,1
+favouriteMedicines,SAME,favouriteMedicines,,1
+flagExpiringBatches,SPLIT,batchesFefo|dashboardMetrics,near-expiry is a filter and a metric; no mutation needed,1
+generateDeliveryChallan,SAME,generateDeliveryChallan,,1
+generateGstInvoice,SAME,generateGstInvoice,,1
+generateInvoicePdf,REST,,GET /v1/invoices/{invoiceId}/document,1
+getBatchDetail,MAPPED,batchesFefo,filter.ids,1
+getChallanDetail,MAPPED,challans,filter.ids,1
+getChallanReturnDetail,MAPPED,challanReturns,filter.ids,1
+getCreditNoteDetail,MAPPED,creditNotes,filter.ids,1
+getGoodsReceiptDetail,SPLIT,purchaseOrders|createSupplierPurchase,GoodsReceipt is a child of the posting result,1
+getInventorySummary,MAPPED,warehouseInventorySummary,,1
+getInvoiceDetail,MAPPED,invoices,filter.ids,1
+getKycQueue,MAPPED,retailers,filter.statuses,1
+getOrderItems,MAPPED,orders,Order.items,3
+getOrderStatusHistory,MAPPED,orders,Order.statusHistory,2
+getOrganization,MAPPED,organizationProfile,,1
+getProductPricingHistory,MAPPED,products,Product.prices (effective-dated rows),1
+getProofOfDelivery,MAPPED,deliveryTrips,DeliveryStop.proof,1
+getPurchaseOrder,MAPPED,purchaseOrders,filter.ids,1
+getRetailerProfile,MAPPED,retailers,filter.ids,1
+getReturnDetail,MAPPED,returnRequests,filter.ids,1
+getRolePermissions,MAPPED,rolesWithPermissions,,1
+getSupplierDetail,MAPPED,suppliers,filter.ids,1
+getTripStops,MAPPED,deliveryTrips,DeliveryTrip.stops,2
+getUserById,MAPPED,users,filter.ids,1
+getWarehouseDetail,MAPPED,warehouses,filter.ids,1
+getWarehousePerformanceMetrics,MAPPED,dashboardMetrics,dashboard=OPERATIONS with warehouseId,1
+getWarehouseSettings,MAPPED,warehousePolicies,,1
+gstSummaryReport,SAME,gstSummaryReport,,2
+helpAndSupportTickets,SAME,helpAndSupportTickets,,3
+importProductCsv,DEFERRED,,No approved requirement for catalogue CSV import in V1 (FR-PRC-04 covers supplier invoice import only). Candidate for a later release.,1
+importSupplierPurchases,SAME,importSupplierPurchases,,1
+initiateStockTransfer,MAPPED,createStockTransfer,,1
+issueCreditNote,SAME,issueCreditNote,,2
+listBranches,MAPPED,branches,,1
+listBrands,MAPPED,categoriesAndManufacturers,,1
+listCategories,MAPPED,categoriesAndManufacturers,,1
+listChallanItems,MAPPED,challans,Challan.lines,1
+listChallanReturns,MAPPED,challanReturns,,1
+listCreditNotes,MAPPED,creditNotes,,1
+listCreditReviews,MAPPED,creditApplications,,1
+listDamagedInventory,MAPPED,quarantineHolds,,1
+listDeliveryChallans,MAPPED,challans,,1
+listDeliveryProfiles,MAPPED,riderProfiles,,1
+listDeliveryTrips,MAPPED,deliveryTrips,,2
+listIncomingTransfers,MAPPED,stockTransfers,direction filter,1
+listInvoiceReturns,MAPPED,returnRequests,,1
+listInvoices,MAPPED,invoices,,1
+listLowStockItems,MAPPED,reorderFloors,,1
+listManufacturers,MAPPED,categoriesAndManufacturers,,1
+listMyAssignedWarehouses,SPLIT,scopePolicy|warehouses,,1
+listOrderAllocations,MAPPED,orders,Order.reservations,3
+listOrderItemBatches,MAPPED,orders,Order.items.reservations,3
+listOrganizations,MAPPED,organizationProfile,single organisation; list collapses to one record,1
+listProductChangeHistory,MAPPED,auditLogs,entityType=product,1
+listProductPrices,MAPPED,products,Product.prices,1
+listProductSchemes,MAPPED,schemes,,1
+listPurchaseDiscrepancies,MAPPED,discrepancyReport,,1
+listPurchaseOrders,MAPPED,purchaseOrders,,1
+listRetailers,MAPPED,retailers,,1
+listRoles,MAPPED,rolesWithPermissions,,1
+listShopkeeperDocuments,MAPPED,retailers,KycCase.documents,1
+listStockAudits,MAPPED,stockAudits,,1
+listStockMovements,MAPPED,stockMovements,,1
+listStockTransfers,MAPPED,stockTransfers,,1
+listSuppliers,MAPPED,suppliers,,1
+listUserSessions,MAPPED,activeSessions,,1
+listUsers,MAPPED,users,,1
+listVerificationHistory,MAPPED,retailers,KycCase.events,1
+listWarehouseInventory,SPLIT,warehouseInventorySummary|batchesFefo,,1
+listWarehouseStaff,MAPPED,users,filter.warehouseId,2
+listWarehouses,MAPPED,warehouses,,1
+loginWithCredentials,SAME,loginWithCredentials,,1
+matchPurchaseInvoice,MAPPED,createSupplierPurchase,three-way match checks are part of posting,1
+myDeliveries,MAPPED,riderTripsAndEarnings,,4
+notificationsInbox,SAME,notificationsInbox,,3
+onDriverLocationUpdated,DEFERRED,,Live rider GPS streaming is not an approved V1 requirement (OQ-14 pending). Milestones carry coordinates; the subscription deliveryStatusUpdated covers status.,1
+orders,SAME,orders,,11
+organizationProfile,SAME,organizationProfile,,5
+paymentCollectionReports,SAME,paymentCollectionReports,,1
+placeOrder,MAPPED,createOrder,,1
+previewGstReversal,MAPPED,reviewSalesReturn,returns the computed reversal in the result before issue; no separate preview operation,1
+products,SAME,products,,8
+purchaseOrders,SAME,purchaseOrders,,2
+receiveGrnItems,SPLIT,addStockBatch|createSupplierPurchase,"lines on a DRAFT goods receipt, then post",1
+receiveStockTransfer,MAPPED,receiveTransferReceipt,,1
+receiveTransferReceipt,SAME,receiveTransferReceipt,,2
+reconcilePaymentUtr,SAME,reconcilePaymentUtr,,2
+recordPayment,SAME,recordPayment,,2
+recordPurchaseEntry,MAPPED,createSupplierPurchase,,2
+refreshAccessToken,SAME,refreshAccessToken,,1
+rejectRetailerKyc,MAPPED,reviewRetailerKyc,decision=REJECT,1
+removeWarehouseStaff,MAPPED,assignUserScope,replace scope set,1
+resolvePurchaseDiscrepancy,MAPPED,recordReceiptDiscrepancy,resolution status update,1
+retailerLedger,SAME,retailerLedger,,2
+retailers,SAME,retailers,,2
+returnRequests,SAME,returnRequests,,1
+reviewRetailerKyc,SAME,reviewRetailerKyc,,4
+revokeSession,SAME,revokeSession,,1
+revokeUserSession,MAPPED,revokeSession,,1
+riderTripsAndEarnings,SAME,riderTripsAndEarnings,,4
+rolesWithPermissions,SAME,rolesWithPermissions,,2
+setActiveWarehouseContext,MAPPED,scopePolicy,activeWarehouseId is a client-held selection validated against scopePolicy; no server state,1
+settleDeliveryCollection,MAPPED,confirmCashHandover,,1
+shopTeamMembers,SAME,shopTeamMembers,,1
+stockBatches,MAPPED,batchesFefo,,5
+stockTransfers,SAME,stockTransfers,,2
+submitDeliveryPod,SAME,submitDeliveryPod,,1
+submitPartnerEnquiry,SAME,submitPartnerEnquiry,,1
+submitProofOfDelivery,MAPPED,submitDeliveryPod,,1
+submitReturnInspection,MAPPED,dispositionReturn,,2
+submitStockAudit,SPLIT,startStockAudit|submitStockCount|approveStockAudit,,1
+suppliers,SAME,suppliers,,4
+toggleUserStatus,SPLIT,updateUser|deactivateUser,reactivation is updateUser with status,1
+updateBranchStatus,MAPPED,upsertBranch,,1
+updateDeliveryStatus,SPLIT,recordMilestone|recordDeliveryVerification|recordFailedDelivery|submitDeliveryPod,no generic status setter,4
+updateDeliveryVehicle,MAPPED,submitRiderOnboarding,vehicle change re-enters verification,1
+updateOrderStatus,SPLIT,cancelOrder|confirmOrder|amendOrder|recordPick|verifyAndPackOrder,no generic status setter: each transition has its own operation,5
+updateOrganization,MAPPED,upsertOrganization,,1
+updateProduct,MAPPED,upsertProduct,input.id and expectedVersion,1
+updateRetailerAddress,SPLIT,upsertDeliveryAddress|requestShopProfileChange,delivery address vs regulated profile data,1
+updateRetailerCreditLimit,SAME,updateRetailerCreditLimit,,1
+updateRolePermissions,SAME,updateRolePermissions,,2
+updateSupplier,MAPPED,upsertSupplier,,1
+updateTaxAndSystemSettings,SAME,updateTaxAndSystemSettings,,3
+updateTradePrice,MAPPED,setProductPrice,,1
+updateUser,SAME,updateUser,,1
+updateWarehouse,SAME,updateWarehouse,,1
+updateWarehouseSettings,MAPPED,updateWarehousePolicy,,1
+upsertProduct,SAME,upsertProduct,,2
+users,SAME,users,,2
+verifyKycDocument,MAPPED,reviewRetailerKyc,documentDecisions,1
+verifyOtp,SAME,verifyOtp,,1
+verifyRecipientOtp,MAPPED,recordDeliveryVerification,otpChallengeId and otpCode,1
+warehouseInventorySummary,SAME,warehouseInventorySummary,,2
+warehousePolicies,SAME,warehousePolicies,,1
+warehouses,SAME,warehouses,,3

@@ -1,0 +1,10 @@
+---
+description: Next.js web application standards
+globs: apps/web/**
+---
+- Use Next.js App Router and TypeScript.
+- Keep semantic CSS custom properties and CSS modules/global semantic classes; do not introduce Tailwind unless a documented architecture decision explicitly changes this.
+- Use shared tokens; preserve Emerald/Slate, light/dark parity and Bengali typography.
+- No fake API fallbacks or hard-coded production-looking business metrics.
+- Every interactive control must have a real handler, permission, validation and visible lifecycle state.
+- Do not import web components into React Native.

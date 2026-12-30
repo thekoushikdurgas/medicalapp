@@ -1,0 +1,676 @@
+{
+ "design_md": {
+  "bytes": 30307,
+  "sections": [
+   "Overview",
+   "Colors",
+   "Brand & Visual Language Governance",
+   "Typography",
+   "Layout & Spacing",
+   "Responsive Layout Primitives",
+   "Shell & Container Dimensions",
+   "Elevation & Depth",
+   "Z-Index Layering Scale",
+   "Shapes",
+   "Motion & Micro-interaction",
+   "Duration & Easing Tokens",
+   "Reduced-Motion Behavior (`prefers-reduced-motion: reduce`)",
+   "Voice & Content Strategy",
+   "Components",
+   "Interaction Patterns",
+   "Role-Specific Navigation"
+  ],
+  "yaml_blocks": 7,
+  "color_tokens": 52,
+  "typography_tokens": 12,
+  "typography_names": [
+   "display-lg",
+   "display-lg-mobile",
+   "headline-lg",
+   "headline-md",
+   "title-md",
+   "kpi-value",
+   "body-lg",
+   "body-md",
+   "label-lg",
+   "label-md",
+   "caption",
+   "mono-sm"
+  ],
+  "spacing_tokens": 28,
+  "spacing_names": [
+   "space-1",
+   "space-2",
+   "space-3",
+   "space-4",
+   "space-5",
+   "space-6",
+   "space-8",
+   "space-10",
+   "space-12",
+   "page-gutter-mobile",
+   "page-gutter",
+   "page-gutter-wide",
+   "section-gap",
+   "section-gap-lg",
+   "card-padding",
+   "card-padding-lg",
+   "table-cell-x",
+   "table-cell-y",
+   "table-cell-comfortable-y",
+   "form-section-gap",
+   "form-gap",
+   "form-label-gap",
+   "compact-gutter",
+   "compact-stack",
+   "compact-card-padding",
+   "compact-cell-x",
+   "compact-cell-y",
+   "compact-form-gap"
+  ],
+  "rounded_tokens": 15,
+  "rounded_names": [
+   "xs",
+   "sm",
+   "DEFAULT",
+   "md",
+   "lg",
+   "xl",
+   "full",
+   "control-sm",
+   "control",
+   "card-compact",
+   "card",
+   "modal",
+   "sheet",
+   "drawer",
+   "pill"
+  ],
+  "component_tokens": 0,
+  "component_names": [],
+  "distinct_hex": [
+   "#022C22",
+   "#047857",
+   "#052E16",
+   "#059669",
+   "#064E3B",
+   "#065F46",
+   "#0B1120",
+   "#0F172A",
+   "#10B981",
+   "#14532D",
+   "#15803D",
+   "#172554",
+   "#1D4ED8",
+   "#1E293B",
+   "#1E3A8A",
+   "#334155",
+   "#450A0A",
+   "#451A03",
+   "#475569",
+   "#64748B",
+   "#78350F",
+   "#7F1D1D",
+   "#86EFAC",
+   "#93C5FD",
+   "#94A3B8",
+   "#A7F3D0",
+   "#B45309",
+   "#B91C1C",
+   "#CBD5E1",
+   "#DBEAFE",
+   "#DCFCE7",
+   "#E2E8F0",
+   "#ECFDF5",
+   "#F8FAFC",
+   "#FCA5A5",
+   "#FCD34D",
+   "#FEE2E2",
+   "#FEF3C7",
+   "#FFFFFF"
+  ],
+  "mentions_tailwind_config_js": true
+ },
+ "foundation_board": {
+  "bytes": 19731,
+  "style_bytes": 13778,
+  "css_vars_defined": 220,
+  "pf_selectors_defined": 1,
+  "pf_selector_families": {
+   "theme": 1
+  },
+  "tailwind_config_script": false,
+  "cdn_tailwind": false,
+  "sample_vars": [
+   "--bg-canvas",
+   "--bg-card",
+   "--bg-disabled",
+   "--bg-elevated",
+   "--bg-hover",
+   "--bg-secondary",
+   "--bg-selected",
+   "--bg-subtle",
+   "--border-color",
+   "--border-control",
+   "--border-disabled",
+   "--border-divider",
+   "--border-selected",
+   "--border-strong",
+   "--bottom-nav-height",
+   "--bp-2xl",
+   "--bp-3xl",
+   "--bp-lg",
+   "--bp-md",
+   "--bp-sm",
+   "--bp-xl",
+   "--bp-xs",
+   "--brand-accent-soft",
+   "--brand-emerald",
+   "--brand-emerald-hover",
+   "--brand-emerald-soft",
+   "--card-header-gap",
+   "--card-padding",
+   "--card-padding-lg",
+   "--chart-1",
+   "--chart-2",
+   "--chart-3",
+   "--chart-4",
+   "--color-danger",
+   "--color-danger-container",
+   "--color-info",
+   "--color-info-container",
+   "--color-neutral",
+   "--color-neutral-container",
+   "--color-on-danger",
+   "--color-on-danger-container",
+   "--color-on-info-container",
+   "--color-on-neutral-container",
+   "--color-on-primary",
+   "--color-on-primary-container",
+   "--color-on-success-container",
+   "--color-on-warning-container",
+   "--color-primary-600",
+   "--color-primary-700",
+   "--color-primary-container",
+   "--color-success",
+   "--color-success-container",
+   "--color-warning",
+   "--color-warning-600",
+   "--color-warning-container",
+   "--compact-card-padding",
+   "--compact-cell-x",
+   "--compact-cell-y",
+   "--compact-form-gap",
+   "--compact-gutter",
+   "--compact-stack",
+   "--container-max",
+   "--container-xl",
+   "--content-max",
+   "--content-prose-max",
+   "--dialog-footer-gap",
+   "--drawer-nav-mobile",
+   "--drawer-width",
+   "--drawer-width-wide",
+   "--dur-drawer",
+   "--dur-exit",
+   "--dur-fast",
+   "--dur-toast",
+   "--ease-standard",
+   "--empty-state-gap",
+   "--focus-color",
+   "--focus-offset",
+   "--focus-ring",
+   "--font-mono",
+   "--font-sans"
+  ]
+ },
+ "source_html_aggregate_files": {
+  "files_with_style_block": 961,
+  "files_with_inline_pf_definitions": 957,
+  "files_using_pf_classes": 698,
+  "files_using_pf_not_defined_inline": 234,
+  "files_with_dark_selector": 958,
+  "files_with_focus_visible": 958,
+  "files_with_reduced_motion": 958,
+  "files_with_tabular_nums": 961,
+  "files_with_lucide_unpkg": 886,
+  "files_with_main_landmark": 939,
+  "files_with_lang_attr": 961,
+  "files_with_aria": 957,
+  "files_with_tailwind_config_script": 320,
+  "files_with_hardcoded_hex_in_style": 961
+ },
+ "distinct_css_vars_in_style_blocks": 290,
+ "top_css_vars": [
+  [
+   "--border-strong",
+   961
+  ],
+  [
+   "--bg-card",
+   960
+  ],
+  [
+   "--text-secondary",
+   959
+  ],
+  [
+   "--text-primary",
+   959
+  ],
+  [
+   "--font-sans",
+   958
+  ],
+  [
+   "--font-mono",
+   958
+  ],
+  [
+   "--bg-subtle",
+   958
+  ],
+  [
+   "--brand-emerald",
+   958
+  ],
+  [
+   "--bg-canvas",
+   958
+  ],
+  [
+   "--text-kpi",
+   957
+  ],
+  [
+   "--bg-hover",
+   957
+  ],
+  [
+   "--inline-gap-lg",
+   957
+  ],
+  [
+   "--lh-tight",
+   957
+  ],
+  [
+   "--text-body-lg",
+   957
+  ],
+  [
+   "--space-2-5",
+   957
+  ],
+  [
+   "--grid-gap-sm",
+   957
+  ],
+  [
+   "--font-weight-medium",
+   957
+  ],
+  [
+   "--text-muted",
+   957
+  ],
+  [
+   "--radius-sm",
+   957
+  ],
+  [
+   "--chart-1",
+   957
+  ],
+  [
+   "--radius-popover",
+   957
+  ],
+  [
+   "--radius-table",
+   957
+  ],
+  [
+   "--color-neutral-container",
+   957
+  ],
+  [
+   "--radius-card-hero",
+   957
+  ],
+  [
+   "--bp-xs",
+   957
+  ],
+  [
+   "--primary-color",
+   957
+  ],
+  [
+   "--radius-none",
+   957
+  ],
+  [
+   "--border-selected",
+   957
+  ],
+  [
+   "--z-sticky",
+   957
+  ],
+  [
+   "--gutter-mobile",
+   957
+  ],
+  [
+   "--gutter-desktop",
+   957
+  ],
+  [
+   "--bp-md",
+   957
+  ],
+  [
+   "--radius-callout",
+   957
+  ],
+  [
+   "--radius-tooltip",
+   957
+  ],
+  [
+   "--space-6",
+   957
+  ],
+  [
+   "--font-weight-bold",
+   957
+  ],
+  [
+   "--compact-card-padding",
+   957
+  ],
+  [
+   "--chart-4",
+   957
+  ],
+  [
+   "--radius-btn-sm",
+   957
+  ],
+  [
+   "--radius-3xl",
+   957
+  ],
+  [
+   "--color-on-success-container",
+   957
+  ],
+  [
+   "--radius-badge",
+   957
+  ],
+  [
+   "--lh-normal",
+   957
+  ],
+  [
+   "--stack-xl",
+   957
+  ],
+  [
+   "--gutter-wide",
+   957
+  ],
+  [
+   "--text-title-md",
+   957
+  ],
+  [
+   "--radius-skeleton",
+   957
+  ],
+  [
+   "--z-popover",
+   957
+  ],
+  [
+   "--radius-lg",
+   957
+  ],
+  [
+   "--inline-gap-sm",
+   957
+  ],
+  [
+   "--table-cell-comfortable-y",
+   957
+  ],
+  [
+   "--shadow-sm",
+   957
+  ],
+  [
+   "--lh-relaxed",
+   957
+  ],
+  [
+   "--radius-drawer-floating",
+   957
+  ],
+  [
+   "--shadow-drawer",
+   957
+  ],
+  [
+   "--space-5",
+   957
+  ],
+  [
+   "--chart-2",
+   957
+  ],
+  [
+   "--table-cell-y",
+   957
+  ],
+  [
+   "--bp-3xl",
+   957
+  ],
+  [
+   "--radius-modal",
+   957
+  ]
+ ],
+ "primary_value_variants": [
+  [
+   "--primary=hover:not(:disabled)",
+   359
+  ],
+  [
+   "--primary=hover",
+   1
+  ]
+ ],
+ "distinct_pf_classes_defined_inline": 1628,
+ "distinct_pf_classes_used_in_class_attr": 1587,
+ "pf_classes_used_never_defined_inline_top": [
+  "pf-popover-email",
+  "pf-popover-name",
+  "pf-popover-divider",
+  "pf-profile-meta",
+  "pf-profile-chevron",
+  "pf-profile-trigger-inner",
+  "pf-badge-emerald",
+  "pf-badge-primary",
+  "pf-modal-backdrop",
+  "pf-sidebar__mobile-close",
+  "pf-shell__menu-btn",
+  "pf-kv-list__val",
+  "pf-kv-list__key",
+  "pf-alert__desc",
+  "pf-drawer-panel",
+  "pf-nav-item",
+  "pf-stat-card--accent-amber",
+  "pf-tabs-scroll__btn--next",
+  "pf-tabs-scroll__btn--prev",
+  "pf-badge--error",
+  "pf-mt-1",
+  "pf-mb-4",
+  "pf-alert-success",
+  "pf-alert-danger",
+  "pf-choice-row",
+  "pf-drawer-body",
+  "pf-tag",
+  "pf-spinner",
+  "pf-toast-danger",
+  "pf-pagination__info",
+  "pf-table__num",
+  "pf-chevron-sm",
+  "pf-profile-id",
+  "pf-stat-card--accent-red",
+  "pf-checkbox__label",
+  "pf-sidebar__label",
+  "pf-toast__body",
+  "pf-badge-sm",
+  "pf-form",
+  "pf-status-dot",
+  "pf-menu-panel",
+  "pf-modal-body",
+  "pf-drawer-head",
+  "pf-menu-item",
+  "pf-input-bare",
+  "pf-btn-success",
+  "pf-product-card",
+  "pf-nav-list",
+  "pf-drawer-header",
+  "pf-mobile-record-card"
+ ],
+ "pf_classes_used_never_defined_inline_count": 151,
+ "distinct_lucide_icons": 304,
+ "top_lucide_icons": [
+  [
+   "x",
+   2264
+  ],
+  [
+   "chevron-down",
+   1735
+  ],
+  [
+   "check-circle-2",
+   1686
+  ],
+  [
+   "search",
+   868
+  ],
+  [
+   "shield-check",
+   857
+  ],
+  [
+   "file-text",
+   841
+  ],
+  [
+   "pill",
+   762
+  ],
+  [
+   "sun-moon",
+   753
+  ],
+  [
+   "warehouse",
+   718
+  ],
+  [
+   "user",
+   700
+  ],
+  [
+   "bell",
+   692
+  ],
+  [
+   "receipt",
+   677
+  ],
+  [
+   "alert-octagon",
+   644
+  ],
+  [
+   "indian-rupee",
+   642
+  ],
+  [
+   "check",
+   630
+  ],
+  [
+   "truck",
+   629
+  ],
+  [
+   "inbox",
+   624
+  ],
+  [
+   "clipboard-list",
+   592
+  ],
+  [
+   "layers",
+   586
+  ],
+  [
+   "life-buoy",
+   571
+  ],
+  [
+   "alert-triangle",
+   551
+  ],
+  [
+   "layout-dashboard",
+   531
+  ],
+  [
+   "package-check",
+   512
+  ],
+  [
+   "map-pin",
+   490
+  ],
+  [
+   "settings",
+   462
+  ]
+ ],
+ "distinct_hex_in_style_blocks": 79,
+ "repo_globals_css": {
+  "bytes": 2220,
+  "css_vars": {
+   "--pf-bg": "#f4f7f5",
+   "--pf-surface": "#ffffff",
+   "--pf-text": "#182a24",
+   "--pf-muted": "#66766e",
+   "--pf-primary": "#087a58",
+   "--pf-primary-dark": "#075b43",
+   "--pf-border": "#dce7e0",
+   "--pf-radius": "18px",
+   "--pf-space": "8px"
+  },
+  "class_selector_count": 11,
+  "pf_prefixed_classes": [],
+  "has_dark_mode": false,
+  "has_focus_visible": false,
+  "has_reduced_motion": false,
+  "has_tabular_nums": false,
+  "semantic_status_tokens_present": false
+ }
+}

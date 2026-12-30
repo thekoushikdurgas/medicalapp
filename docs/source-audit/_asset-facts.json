@@ -1,0 +1,132 @@
+{
+  "html_files": 961,
+  "html_stats": {
+    "img_tags": 71,
+    "css_url_external": 0,
+    "css_url_data": 1746,
+    "img_data_uri": 66,
+    "img_relative": 5
+  },
+  "files_with": {
+    "lucide": 920,
+    "img_tag": 48,
+    "inline_svg": 29
+  },
+  "asset_hosts": [],
+  "external_hosts_in_links_and_scripts": [
+    [
+      "https://fonts.googleapis.com",
+      961
+    ],
+    [
+      "https://unpkg.com",
+      886
+    ],
+    [
+      "https://fonts.gstatic.com",
+      546
+    ],
+    [
+      "https://cdn.jsdelivr.net",
+      56
+    ],
+    [
+      "https://maps.google.com",
+      2
+    ],
+    [
+      "https://app-companion-430619.appspot.com",
+      1
+    ]
+  ],
+  "screen_png_files": 867,
+  "screen_png_bytes": 106880761,
+  "screen_png_not_png": 0,
+  "screen_png_distinct_dimensions": 295,
+  "screen_png_top_dimensions": [
+    [
+      "430x884",
+      293
+    ],
+    [
+      "1440x1024",
+      100
+    ],
+    [
+      "1440x2170",
+      30
+    ],
+    [
+      "1440x1322",
+      23
+    ],
+    [
+      "1440x1045",
+      22
+    ],
+    [
+      "1440x1286",
+      20
+    ],
+    [
+      "1440x1070",
+      16
+    ],
+    [
+      "2880x2626",
+      15
+    ],
+    [
+      "1440x1310",
+      14
+    ],
+    [
+      "1440x1054",
+      6
+    ],
+    [
+      "1440x1489",
+      6
+    ],
+    [
+      "1440x1232",
+      5
+    ]
+  ],
+  "fonts_declared_top": [
+    [
+      "Inter",
+      960
+    ],
+    [
+      "Source+Code+Pro",
+      950
+    ],
+    [
+      "Noto+Sans+Bengali",
+      892
+    ],
+    [
+      "JetBrains+Mono",
+      1
+    ],
+    [
+      "Plus+Jakarta+Sans",
+      1
+    ],
+    [
+      "DM+Sans",
+      1
+    ],
+    [
+      "IBM+Plex+Mono",
+      1
+    ],
+    [
+      "Outfit",
+      1
+    ]
+  ],
+  "svg_total": 134,
+  "canvas_total": 3
+}

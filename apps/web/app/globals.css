@@ -1,0 +1,29 @@
+@import "../styles/tokens.css";
+@import "../styles/components.css";
+@import "../styles/shell.css";
+@import "../styles/sidebar.css";
+@import "../styles/public.css";
+@import "../styles/mobile-ui.css";
+@import "../styles/responsive-a11y.css";
+
+/* Starter landing compatibility mapped to canonical Pharmacy Fantasy tokens */
+.shell { max-width: var(--content-standard, 1280px); margin: 0 auto; padding: 28px 24px 64px; }
+.topbar { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: var(--radius-md, 10px); color: var(--color-on-primary, #FFFFFF); background: var(--brand-emerald, #059669); font-weight: 700; }
+.topbar small { display: block; color: var(--text-muted, #64748B); margin-top: 3px; }
+.status { margin-left: auto; font-size: 12px; border: 1px solid var(--border-color, #E2E8F0); padding: 8px 12px; border-radius: 9999px; color: var(--text-muted, #64748B); }
+.hero { padding: 88px 0 64px; max-width: 760px; }
+.eyebrow { color: var(--brand-emerald, #059669); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+.hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.04em; margin: 18px 0; color: var(--text-primary, #0F172A); }
+.lead { color: var(--text-secondary, #475569); font-size: 18px; line-height: 1.6; max-width: 620px; }
+.actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.actions a { background: var(--primary-color, #047857); color: var(--color-on-primary, #FFFFFF); padding: 12px 17px; border-radius: var(--radius-control, 8px); text-decoration: none; font-weight: 600; }
+.actions .secondary { background: var(--bg-card, #FFFFFF); color: var(--primary-color, #047857); border: 1px solid var(--border-color, #E2E8F0); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.tile { background: var(--bg-card, #FFFFFF); border: 1px solid var(--border-color, #E2E8F0); padding: 20px; border-radius: var(--radius-card, 14px); }
+.tile span { color: var(--brand-emerald, #059669); font-size: 12px; font-weight: 700; }
+.tile h2 { font-size: 16px; margin: 24px 0 8px; color: var(--text-primary, #0F172A); }
+.tile p, footer { color: var(--text-muted, #64748B); line-height: 1.55; font-size: 14px; }
+footer { margin-top: 34px; }
+@media (max-width: 850px) { .grid { grid-template-columns: repeat(2, 1fr); } .hero { padding: 64px 0 40px; } }
+@media (max-width: 520px) { .shell { padding: 20px 16px 48px; } .grid { grid-template-columns: 1fr; } .status { display: none; } }

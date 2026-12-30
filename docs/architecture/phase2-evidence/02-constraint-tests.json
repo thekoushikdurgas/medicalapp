@@ -1,0 +1,62 @@
+[
+  {
+    "test": "accepts_valid_row:all",
+    "pass": true,
+    "detail": "118/118 tables"
+  },
+  {
+    "test": "fk_enforced:all",
+    "pass": true,
+    "detail": "293/293 foreign keys reject a dangling reference"
+  },
+  {
+    "test": "enum_check:all",
+    "pass": true,
+    "detail": "119/119 enum columns reject unknown values"
+  },
+  {
+    "test": "numeric_check:all",
+    "pass": true,
+    "detail": "149/149 numeric CHECKs reject a violating value"
+  },
+  {
+    "test": "check_constraints_by_name",
+    "pass": true,
+    "detail": "329/329 declared CHECKs present; missing []"
+  },
+  {
+    "test": "checks_validated",
+    "pass": true,
+    "detail": "0 not validated"
+  },
+  {
+    "test": "unique:all",
+    "pass": true,
+    "detail": "74/74 non-partial unique constraints reject a duplicate"
+  },
+  {
+    "test": "immutable:all",
+    "pass": true,
+    "detail": "18/18 append-only tables block UPDATE, DELETE and TRUNCATE"
+  },
+  {
+    "test": "touch_trigger:tax_rates",
+    "pass": true,
+    "detail": "version 1->2"
+  },
+  {
+    "test": "exclusion_constraints_present",
+    "pass": true,
+    "detail": "1 exclusion constraint(s)"
+  },
+  {
+    "test": "price_windows_cannot_overlap",
+    "pass": true,
+    "detail": "{\"overlap\": \"23P01\", \"adjacent\": \"accepted\"}"
+  },
+  {
+    "test": "seed_each_role_has_grants",
+    "pass": true,
+    "detail": "{\"ADMIN\": 79, \"DELIVERY\": 23, \"SHOPKEEPER\": 36, \"SUPER_ADMIN\": 76, \"WAREHOUSE\": 58}"
+  }
+]

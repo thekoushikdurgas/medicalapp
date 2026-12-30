@@ -1,0 +1,69 @@
+canonical_code,alias_code,alias_title,canonical_title,basis,alias_route,canonical_route,role_equal,review
+DB-01,DEL-04,Courier Dashboard,Delivery Dashboard,CONCEPT_MERGE,/delivery/dashboard,/delivery/dashboard,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-02,DEL-06,Trip Assignments,Assigned Deliveries,CONCEPT_MERGE,/delivery/assignments,/delivery/assignments,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-03,DEL-14,Trip Detail,Delivery Details,CONCEPT_MERGE,/delivery/trip-detail,/delivery/delivery-details,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-04,DEL-17,Warehouse Pickup Verification,Pickup Verification,CONCEPT_MERGE,/delivery/warehouse-pickup-verification,/delivery/pickup-verification,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-06,DEL-16,Turn-by-Turn Navigation,Route Map,CONCEPT_MERGE,/delivery/turn-by-turn-navigation,/delivery/route-map,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-07,DEL-15,Multi-Stop Routes,Delivery Stops,CONCEPT_MERGE,/delivery/multi-stop-routes,/delivery/delivery-stops,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-09,DEL-18,In-Transit Trip Progress,In Transit,CONCEPT_MERGE,/delivery/in-transit-trip-progress,/delivery/in-transit,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-10,DEL-19,Delivery Stop & Arrival,Arrival Confirmation,CONCEPT_MERGE,/delivery/delivery-stop-arrival,/delivery/arrival-confirmation,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-12,DEL-21,Signature & Shop Stamp,POD Signature,CONCEPT_MERGE,/delivery/signature-shop-stamp,/delivery/pod-signature,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-13,DEL-23,POD Camera Capture,Shop Stamp / Photo,CONCEPT_MERGE,/delivery/pod-camera-capture,/delivery/shop-stamp-photo,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-14,DEL-22,Proof of Delivery Summary,Delivery Confirmation,CONCEPT_MERGE,/delivery/proof-of-delivery-summary,/delivery/delivery-confirmation,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-15,DEL-25,Failed Delivery Report,Failed Delivery,CONCEPT_MERGE,/delivery/failed-delivery-report,/delivery/failed-delivery,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-16,DEL-24,Payment Collection & Receipt,Cash Collection,CONCEPT_MERGE,/delivery/payment-collection-receipt,/delivery/cash-collection,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-19,DEL-27,Cash Settlement,Handover Summary,CONCEPT_MERGE,/delivery/cash-settlement,/delivery/handover-summary,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-20,DB-NEW-02,Trip History & Active Trip Summary,Delivery History,CONCEPT_MERGE,/delivery/trip-history-active-trip-summary,/delivery/history,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-20,DEL-09,Delivery History,Delivery History,CONCEPT_MERGE,/delivery/history,/delivery/history,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-20,DEL-28,Trips History,Delivery History,CONCEPT_MERGE,/delivery/trips-history,/delivery/history,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-21,DEL-11,Rider Profile,Delivery Profile,CONCEPT_MERGE,/delivery/profile,/delivery/profile,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-NEW-01,DEL-31,Delivery Verification Status,Identity & Vehicle Verification Status,CONCEPT_MERGE,/delivery/delivery-verification-status,/delivery/identity-vehicle-verification-status,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-NEW-03,DEL-29,Delivery Earnings & Incentives,Earnings & Incentives,CONCEPT_MERGE,/delivery/delivery-earnings-incentives,/delivery/earnings-incentives,True,PROPOSED_NEEDS_OWNER_REVIEW
+DB-NEW-04,DEL-30,Vehicle & Licence Details,Vehicle Information & RC/Licence Details,CONCEPT_MERGE,/delivery/vehicle-licence-details,/delivery/vehicle-information-rc-licence-details,True,PROPOSED_NEEDS_OWNER_REVIEW
+LEG-01,PUB-19,Privacy Policy,Privacy Policy,CONCEPT_MERGE,/privacy-policy,/legal/privacy-policy,False,PROPOSED_NEEDS_OWNER_REVIEW
+LEG-02,PUB-20,Terms & Conditions,Terms and Conditions,CONCEPT_MERGE,/terms-conditions,/legal/terms-and-conditions,False,PROPOSED_NEEDS_OWNER_REVIEW
+PUB-15,PUB-25,Become a Partner,Become a Partner,AUTO_SAME_ROUTE,/become-a-partner,/become-a-partner,True,AUTO
+RET-09,RET-ACC-06,Account & Profile Hub,Chemist Account,CONCEPT_MERGE,/retail/profile,/retail/profile,True,PROPOSED_NEEDS_OWNER_REVIEW
+RET-10,RET-ACC-01,Notifications & Detail,Notifications & Offline State,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/notifications,/retail/notifications,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-01,RET-01,Retail Chemist Home,Chemist Home,CONCEPT_MERGE,/retail,/retail/dashboard,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-01,RET-CAT-01,Chemist Dashboard,Chemist Home,CONCEPT_MERGE,/retail/dashboard,/retail/dashboard,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-02,RET-02,Medicine Catalog,Medicine Catalogue,CONCEPT_MERGE,/retail/catalog,/retail/catalog,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-02,SH-01,Medicine Catalog & Ordering Experience,Medicine Catalogue,CONCEPT_MERGE,/retail/medicine-catalog-ordering-experience,/retail/catalog,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-03,RET-CAT-02,Medicine Search & Suggestions,Search Results,CONCEPT_MERGE,/retail/catalog/search,/retail/catalog/search,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-04,RET-CAT-03,Medicine Categories,Category Listing,CONCEPT_MERGE,/retail/catalog/categories,/retail/catalog/categories,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-05,RET-03,Medicine & Scheme Detail,Medicine Details,CONCEPT_MERGE,/retail/catalog/[id],/retail/catalog/[id],True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-07,RET-CAT-05,Trade Offers,Schemes and Offers,CONCEPT_MERGE,/retail/catalog/offers,/retail/catalog/offers,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-07,RET-CAT-06,Bonus Schemes,Schemes and Offers,CONCEPT_MERGE,/retail/catalog/schemes,/retail/catalog/offers,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-09,RET-04,Cart & B2B Checkout,Cart,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/cart,/retail/cart,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-09,RET-ORD-01,Retail Cart,Cart,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/cart,/retail/cart,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-11,RET-ORD-02,Cart Review,Order Summary,CONCEPT_MERGE,/retail/cart/review,/retail/cart/review,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-12,RET-ORD-06,Payment & Credit,Credit Availability,CONCEPT_MERGE,/retail/checkout/payment,/retail/checkout/payment,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-13,RET-ORD-03,Checkout,Place Order,CONCEPT_MERGE,/retail/checkout,/retail/checkout,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-14,RET-ORD-07,Order Confirmation,Order Confirmation,CONCEPT_MERGE,/retail/checkout/confirmation,/retail/checkout/confirmation,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-15,RET-05,Orders List,My Orders,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/orders,/retail/orders,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-15,RET-ORD-08,Orders Hub,My Orders,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/orders,/retail/orders,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-16,RET-06,Order Tracking,Order Details,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/orders/[id],/retail/orders/[id],True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-16,RET-ORD-10,Order Detail,Order Details,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/orders/[id],/retail/orders/[id],True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-17,RET-ORD-11,Order Tracking,Live Order Tracking,CONCEPT_MERGE,/retail/orders/[id]/tracking,/retail/orders/[id]/tracking,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-17,RS-18,Delivery Tracking,Live Order Tracking,CONCEPT_MERGE,/retail/delivery-tracking,/retail/orders/[id]/tracking,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-20,RET-FIN-01,Invoices List,Invoice List,CONCEPT_MERGE,/retail/invoices,/retail/invoices,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-21,RET-08,GST Invoice Detail,Invoice Details,CONCEPT_MERGE,/retail/ledger/invoice/[id],/retail/orders/[id]/invoice,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-21,RET-FIN-02,Invoice Detail & PDF,Invoice Details,CONCEPT_MERGE,/retail/invoices/[id],/retail/orders/[id]/invoice,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-21,RET-ORD-12,Order Invoice,Invoice Details,CONCEPT_MERGE,/retail/orders/[id]/invoice,/retail/orders/[id]/invoice,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-21,RS-22,Invoice Download,Invoice Details,CONCEPT_MERGE,/retail/invoice-download,/retail/orders/[id]/invoice,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-23,RET-FIN-04,Payments History,Payment History,CONCEPT_MERGE,/retail/payments,/retail/payments,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-25,RET-FIN-09,Credit & Utilization,Credit Limit Details,CONCEPT_MERGE,/retail/credit,/retail/credit,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-26,RET-07,Invoices & Ledger,Ledger,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/ledger,/retail/ledger,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-26,RET-FIN-07,Chemist Ledger,Ledger,AUTO_SAME_ROUTE+CONCEPT_MERGE,/retail/ledger,/retail/ledger,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-27,RET-FIN-08,Ledger Statement,Account Statement,CONCEPT_MERGE,/retail/ledger/statement,/retail/ledger/statement,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-28,RET-ACC-07,Shop Profile,Shop Profile,CONCEPT_MERGE,/retail/profile/shop-profile,/retail/profile/shop-profile,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-29,RET-ACC-08,Drug Licenses,Drug License Details,CONCEPT_MERGE,/retail/profile/licenses,/retail/profile/licenses,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-30,RET-ACC-09,GST Information,GSTIN Details,CONCEPT_MERGE,/retail/profile/gst,/retail/profile/gst,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-31,RET-ACC-02,Support Hub,Support / Complaint,CONCEPT_MERGE,/retail/support,/retail/support,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-NEW-01,RET-OB-07,Application Submitted,Chemist Onboarding Submitted,CONCEPT_MERGE,/retail/onboarding/submitted,/retail/onboarding/submitted,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-NEW-02,RET-OB-09,Verification Rejected,Verification Rejected & Resubmit,CONCEPT_MERGE,/retail/verification/rejected,/retail/verification/rejected,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-NEW-03,RET-CAT-07,Favourites,Favourite Medicines Quick List,CONCEPT_MERGE,/retail/favourites,/retail/favourites,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-NEW-04,RET-ORD-14,Quick Reorder,Reorder Previous Items Workbench,CONCEPT_MERGE,/retail/orders/reorder,/retail/orders/reorder,True,PROPOSED_NEEDS_OWNER_REVIEW
+RS-NEW-05,RET-ACC-11,Authorized Team,Shop Team Members & Permissions,CONCEPT_MERGE,/retail/profile/team,/retail/profile/team,True,PROPOSED_NEEDS_OWNER_REVIEW
+SA-75,SA-NEW-08,Super Admin Notifications,Super Admin Notifications,AUTO_SAME_ROUTE,/super-admin/super-admin-notifications,/super-admin/super-admin-notifications,True,AUTO
+WH-60,WH-NEW-05,UTR Reconciliation Workbench,UTR Reconciliation Workbench,AUTO_SAME_ROUTE,/warehouse/utr-reconciliation-workbench,/warehouse/utr-reconciliation-workbench,True,AUTO

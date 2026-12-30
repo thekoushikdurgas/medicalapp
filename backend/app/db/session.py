@@ -1,10 +1,4 @@
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+"""Retained for import compatibility. Use app.db.engine.Database (built from DATABASE_URL in the environment)."""
+from app.db.engine import Database
 
-from app.core.config import settings
-
-engine = create_async_engine(settings.database_url, pool_pre_ping=True, echo=settings.debug)
-AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-
-async def get_db():
-    async with AsyncSessionLocal() as session:
-        yield session
+__all__ = ["Database"]

@@ -1,0 +1,15 @@
+---
+description: Pharmacy Fantasy project-wide engineering and source-of-truth rules
+alwaysApply: true
+---
+- Treat supplied source artefacts as requirements evidence, not proof of implementation.
+- Never fabricate APIs, DB tables, screen routes, business data, test passes or deployment success.
+- Keep a canonical route manifest and screen-to-API-to-service-to-table mapping.
+- Every feature must have acceptance criteria, permission rules, validation, loading/empty/error/success states and automated tests.
+- Backend is authoritative for authorization, pricing, stock, credit, financial and warehouse scope decisions.
+- Use Decimal for money; never floating-point arithmetic for currency.
+- Use timezone-aware timestamps and explicit currency/tax metadata.
+- Every stock/ledger/payment mutation must be transactional, auditable and idempotent where retried.
+- Do not put secrets in source control. Use .env locally and document secret rotation.
+- Do not mark work complete without command output or reproducible test evidence.
+- Do not skip Waterfall gates. Stop and report blockers before proceeding to the next phase.

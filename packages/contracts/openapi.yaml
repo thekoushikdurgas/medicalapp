@@ -1,0 +1,290 @@
+openapi: 3.1.0
+info:
+  title: Pharmacy Fantasy REST edge v1
+  version: 1.0.0-proposed
+  description: 'REST is used only for health, file transfer, document and export downloads (ADR-0104). All business operations are GraphQL (`POST
+    /graphql`, see schema.graphql). Status: PROPOSED.'
+servers:
+- url: http://localhost:8000
+  description: local development
+security:
+- bearerAuth: []
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: Liveness
+      security: []
+      responses:
+        '200':
+          description: Process is up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /ready:
+    get:
+      operationId: ready
+      summary: Readiness (database, cache, storage)
+      security: []
+      responses:
+        '200':
+          description: Ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ready'
+        '503':
+          description: Not ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ready'
+  /graphql:
+    post:
+      operationId: graphql
+      summary: GraphQL endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - query
+              properties:
+                query:
+                  type: string
+                operationName:
+                  type: string
+                variables:
+                  type: object
+      responses:
+        '200':
+          description: GraphQL response (errors in body)
+        '400': &id001
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413': *id001
+        '429': *id001
+  /v1/uploads/{fileId}:
+    put:
+      operationId: uploadFileContent
+      summary: Upload bytes to a target created by uploadOnboardingDocument or another upload mutation
+      description: The URL is short-lived and signed (`sig`, `exp`). Content type, size and SHA-256 must match the values declared when the target
+        was created. The file stays PENDING_SCAN until the scanner marks it CLEAN (ADR-0111).
+      security: []
+      parameters:
+      - name: fileId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: exp
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: sig
+        in: query
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/pdf: {}
+          image/jpeg: {}
+          image/png: {}
+      responses:
+        '204':
+          description: Stored, scan queued
+        '400': *id001
+        '403': *id001
+        '413': *id001
+  /v1/files/{fileId}/content:
+    get:
+      operationId: downloadFile
+      summary: Download a stored file the caller may access
+      description: Authorised per file owner entity and scope. Only CLEAN files are served. Response is a redirect to a short-lived signed URL
+        (private storage, ADR-0111) or the bytes in the filesystem driver.
+      parameters:
+      - name: fileId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: File bytes
+          content:
+            application/octet-stream: {}
+        '302':
+          description: Redirect to signed URL
+        '403': *id001
+        '404': *id001
+  /v1/invoices/{invoiceId}/document:
+    get:
+      operationId: downloadInvoiceDocument
+      summary: Rendered GST invoice PDF
+      description: 'Renders from stored immutable invoice data (never recalculated). Scope: staff of the warehouse, or the shop that owns the
+        invoice.'
+      parameters:
+      - name: invoiceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: PDF
+          content:
+            application/pdf: {}
+        '403': *id001
+        '404': *id001
+  /v1/challans/{challanId}/document:
+    get:
+      operationId: downloadChallanDocument
+      summary: Rendered delivery challan PDF
+      parameters:
+      - name: challanId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: PDF
+          content:
+            application/pdf: {}
+        '403': *id001
+        '404': *id001
+  /v1/exports/{exportJobId}/download:
+    get:
+      operationId: downloadExport
+      summary: Download a finished export (expires after 24 hours)
+      parameters:
+      - name: exportJobId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: CSV or PDF
+          content:
+            text/csv: {}
+            application/pdf: {}
+        '403': *id001
+        '404': *id001
+        '410':
+          description: Expired
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Health:
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          const: ok
+    Ready:
+      type: object
+      required:
+      - status
+      - checks
+      properties:
+        status:
+          enum:
+          - ok
+          - degraded
+        checks:
+          type: object
+          additionalProperties:
+            type: object
+            required:
+            - ok
+            properties:
+              ok:
+                type: boolean
+              detail:
+                type: string
+    Error:
+      type: object
+      required:
+      - code
+      - message
+      - correlationId
+      properties:
+        code:
+          enum:
+          - UNAUTHENTICATED
+          - INVALID_CREDENTIALS
+          - ACCOUNT_LOCKED
+          - ACCOUNT_SUSPENDED
+          - OTP_INVALID
+          - OTP_EXPIRED
+          - OTP_RATE_LIMITED
+          - TOKEN_REUSED
+          - SESSION_REVOKED
+          - PASSWORD_POLICY_VIOLATION
+          - FORBIDDEN
+          - SCOPE_VIOLATION
+          - NOT_FOUND
+          - SELF_ACTION_FORBIDDEN
+          - SEPARATION_OF_DUTIES
+          - APPROVAL_REQUIRED
+          - KYC_NOT_VERIFIED
+          - TRADE_HOLD
+          - LICENCE_EXPIRED
+          - VALIDATION_FAILED
+          - DUPLICATE
+          - INVALID_STATE_TRANSITION
+          - VERSION_CONFLICT
+          - IDEMPOTENCY_KEY_REQUIRED
+          - IDEMPOTENCY_KEY_REUSED
+          - IDEMPOTENCY_IN_PROGRESS
+          - CREDIT_LIMIT_EXCEEDED
+          - CREDIT_HOLD
+          - INSUFFICIENT_STOCK
+          - BATCH_EXPIRED
+          - SHELF_LIFE_TOO_SHORT
+          - QUOTE_EXPIRED
+          - PRICE_CHANGED
+          - PRODUCT_NOT_AVAILABLE
+          - RETURN_WINDOW_CLOSED
+          - RETURN_QUANTITY_EXCEEDED
+          - POD_REQUIRED
+          - RIDER_NOT_VERIFIED
+          - TRIP_NOT_ASSIGNED
+          - PAYMENT_DUPLICATE_UTR
+          - ALLOCATION_EXCEEDS_PAYMENT
+          - INVOICE_ALREADY_SETTLED
+          - DOCUMENT_IMMUTABLE
+          - STOCK_CONFLICT
+          - FILE_REJECTED
+          - FILE_TOO_LARGE
+          - FILE_NOT_CLEAN
+          - RATE_LIMITED
+          - QUERY_TOO_COMPLEX
+          - PAGE_SIZE_EXCEEDED
+          - NOT_AVAILABLE_IN_ENVIRONMENT
+          - DEPENDENCY_UNAVAILABLE
+          - INTERNAL_ERROR
+        message:
+          type: string
+        correlationId:
+          type: string

@@ -1,0 +1,200 @@
+source,screen_code,screen_title,group,tables,api_ops,api_status,evidence
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-01,Invoice Register,,invoices,listInvoices|createInvoice,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-02,Invoice Detail,,invoices|delivery_challans,getInvoiceDetail,PROPOSED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-03,Invoice PDF Preview,,invoices|challan_items,generateInvoicePdf,PROPOSED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-04,Challan Register,,delivery_challans,createDeliveryChallan|listDeliveryChallans,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-05,Challan Detail,,delivery_challans|challan_items,getChallanDetail,PROPOSED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-06,Create Challan,,delivery_challans|challan_items,createDeliveryChallan,DOCUMENTED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-07,Challan Item List,,challan_items,listChallanItems,PROPOSED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-08,Challan Return Register,,challan_returns|delivery_challans,listChallanReturns|createChallanReturn,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+bil_01..09_invoices_challans_domain_suite_5_tables,BIL-09,Challan Return Detail,,challan_returns|challan_return_items,getChallanReturnDetail|approveChallanReturn,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-01,Product Directory,,products|categories|brands,products,DOCUMENTED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-02,Product Details,,products|product_prices|product_schemes,products|getProductPricingHistory,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-03,Product Create / Edit,,products|categories|brands|manufacturers,createProduct|updateProduct,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-04,Category Directory,,categories,listCategories|createCategory,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-05,Brand Directory,,brands|manufacturers,listBrands|createBrand,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-06,Manufacturer Directory,,manufacturers,listManufacturers,PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-07,Trade Price Management,,product_prices|products,listProductPrices|updateTradePrice,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-08,Scheme Management,,product_schemes|products,listProductSchemes|createProductScheme,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-09,Bulk Product Import,,products|product_prices,importProductCsv,PROPOSED,SCREENS array in domain-suite HTML
+cat_01..10_product_catalogue_domain_suite_6_tables,CAT-10,Product History,,products|product_prices|product_schemes,listProductChangeHistory,PROPOSED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-01,Delivery Dashboard,,delivery_assignments|delivery_trips|delivery_profiles,myDeliveries|listDeliveryTrips,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-02,Assignment List,,delivery_assignments|delivery_profiles,myDeliveries|assignDelivery,DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-03,Assignment Details,,delivery_assignments|delivery_stops|delivery_events,updateDeliveryStatus,DOCUMENTED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-04,Trip Monitor,,delivery_trips|delivery_stops|delivery_profiles,listDeliveryTrips|getTripStops,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-05,Route Tracking,,delivery_trips|delivery_stops|delivery_events,getTripStops|onDriverLocationUpdated,PROPOSED|FUTURE,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-06,Pickup Confirmation,,delivery_assignments|delivery_events,myDeliveries|updateDeliveryStatus,DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-07,Recipient Verification,,delivery_stops|proof_of_deliveries,updateDeliveryStatus|verifyRecipientOtp,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-08,Signature Capture,,proof_of_deliveries,submitProofOfDelivery,PROPOSED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-09,POD Preview,,proof_of_deliveries|delivery_stops,getProofOfDelivery,PROPOSED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-10,Delivery History,,delivery_assignments|delivery_events,myDeliveries,DOCUMENTED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-11,Failed Delivery,,delivery_assignments|delivery_events,updateDeliveryStatus,DOCUMENTED,SCREENS array in domain-suite HTML
+del_01..12_delivery_domain_suite_7_tables,DEL-12,Collection Settlement,,delivery_collections|delivery_profiles,settleDeliveryCollection,PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-01,User List,,users|roles,listUsers|toggleUserStatus,DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-02,User Detail,,users|roles|user_sessions,getUserById|updateUser,DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-03,User Creation,,users|roles,createUser,DOCUMENTED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-04,Session Management,,user_sessions|users,listUserSessions|revokeUserSession,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-05,Role Directory,,roles,listRoles,DOCUMENTED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-06,Permission Matrix,,permissions|role_permissions,getRolePermissions|updateRolePermissions,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-07,Chemist Directory,,shopkeeper_profiles|users,listRetailers,DOCUMENTED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-08,Chemist Profile,,shopkeeper_profiles|shopkeeper_addresses,getRetailerProfile|updateRetailerAddress,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-09,KYC Documents,,shopkeeper_documents,listShopkeeperDocuments|verifyKycDocument,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-10,Verification Queue,,shopkeeper_verifications|shopkeeper_profiles,getKycQueue|approveRetailerKyc|rejectRetailerKyc,DOCUMENTED|DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-11,Verification History,,shopkeeper_verifications,listVerificationHistory,PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-12,Credit Review,,shopkeeper_credit_reviews|shopkeeper_profiles,listCreditReviews|approveCreditReview,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-13,Delivery Profile,,delivery_profiles|users,listDeliveryProfiles|updateDeliveryVehicle,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+iam_01..14_identity_access_domain_suite_12_tables,IAM-14,Warehouse Staff Assignment,,warehouse_users|users,listWarehouseStaff|assignWarehouseStaff,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-01,Inventory Overview,,warehouse_inventory|stock_batches|stock_movements,stockBatches|products|getInventorySummary,DOCUMENTED|DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-02,Warehouse Stock,,warehouse_inventory|stock_batches,products|listWarehouseInventory,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-03,Batch Register,,stock_batches,stockBatches|products,DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-04,Batch Detail,,stock_batches|stock_reservations|stock_movements,stockBatches|getBatchDetail,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-05,Expiry Monitoring,,stock_batches,stockBatches|flagExpiringBatches,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-06,Low-Stock List,,warehouse_inventory,products|listLowStockItems,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-07,Damaged Inventory,,stock_batches|stock_adjustments,listDamagedInventory|createStockAdjustment,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-08,FEFO Allocation,,stock_batches|stock_reservations,stockBatches|allocateFefoStock,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-09,Stock Movements,,stock_movements,listStockMovements,PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-10,Stock Adjustment,,stock_adjustments|stock_batches|stock_movements,createStockAdjustment|approveStockAdjustment,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-11,Stock Audit,,stock_audits|stock_batches,listStockAudits|submitStockAudit,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-12,Stock Transfer,,stock_transfers|stock_transfer_items|stock_batches,listStockTransfers|initiateStockTransfer,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+inv_01..13_inventory_domain_suite_8_tables,INV-13,Transfer Receiving,,stock_transfers|stock_transfer_items|stock_movements,listIncomingTransfers|receiveStockTransfer,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-01,Order Directory,,orders,orders|dashboardStats|placeOrder,DOCUMENTED|DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-02,Order Detail,,orders|order_items|order_allocations|order_status_history,orders|updateOrderStatus|getOrderItems|getOrderStatusHistory,DOCUMENTED|DOCUMENTED|PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-03,Order Items,,order_items|order_item_batches,getOrderItems|listOrderItemBatches,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-04,Order Queue,,orders,orders|dashboardStats,DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-05,Order Confirmation,,orders|order_items|order_status_history,confirmOrder|getOrderItems,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-06,Warehouse Allocation,,order_allocations|orders,orders|listOrderAllocations|allocateOrderWarehouse,DOCUMENTED|PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-07,FEFO Allocation,,order_item_batches|order_items,listOrderItemBatches|allocateOrderFefoBatches,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-08,Picking Queue,,orders|order_allocations,orders|updateOrderStatus|listOrderAllocations,DOCUMENTED|DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-09,Picking Detail,,order_items|order_item_batches,updateOrderStatus|listOrderItemBatches,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-10,Packing Queue,,orders|order_items,orders|updateOrderStatus,DOCUMENTED|DOCUMENTED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-11,Packed Orders,,orders|order_allocations,orders|listOrderAllocations,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-12,Cancellation,,orders|order_status_history,updateOrderStatus|cancelOrder,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+ord_01..13_orders_fulfillment_domain_suite_5_tables,ORD-13,Order Timeline,,order_status_history|orders,orders|getOrderStatusHistory,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-01,Organization Directory,,organizations,listOrganizations|createOrganization,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-02,Organization Details,,organizations|branches,getOrganization|updateOrganization,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-03,Branch Directory,,branches|organizations,listBranches|createBranch|updateBranchStatus,PROPOSED|PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-04,Warehouse Directory,,warehouses|branches,listWarehouses|createWarehouse,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-05,Warehouse Detail,,warehouses|warehouse_settings|warehouse_users,getWarehouseDetail|updateWarehouse,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-06,Warehouse Configuration,,warehouse_settings|warehouses,getWarehouseSettings|updateWarehouseSettings,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-07,Staff Assignments,,warehouse_users|warehouses,listWarehouseStaff|assignWarehouseStaff|removeWarehouseStaff,PROPOSED|PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-08,Warehouse Selector,,warehouses|warehouse_users,listMyAssignedWarehouses|setActiveWarehouseContext,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+org_01..09_organization_warehouse_domain_suite_5_tables,ORG-09,Warehouse Performance,,warehouses|warehouse_settings,getWarehousePerformanceMetrics,PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-01,Supplier Directory,,suppliers,listSuppliers|createSupplier,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-02,Supplier Detail,,suppliers|purchase_orders,getSupplierDetail|updateSupplier,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-03,Purchase Order List,,purchase_orders|suppliers,listPurchaseOrders,PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-04,Purchase Order Creation,,purchase_orders|purchase_order_items,createPurchaseOrder,PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-05,Purchase Order Detail,,purchase_orders|purchase_order_items,getPurchaseOrder|approvePurchaseOrder,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-06,Supplier Invoice Entry,,supplier_invoices|supplier_invoice_items,recordPurchaseEntry,DOCUMENTED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-07,Goods Receipt,,goods_receipts|purchase_orders,recordPurchaseEntry|receiveGrnItems,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-08,Goods Receipt Detail,,goods_receipts|goods_receipt_items,getGoodsReceiptDetail,PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-09,Invoice Matching (3-Way),,purchase_orders|goods_receipts|supplier_invoices,matchPurchaseInvoice,PROPOSED,SCREENS array in domain-suite HTML
+proc_01..10_supplier_procurement_domain_suite_7_tables,PROC-10,Purchase Discrepancy,,goods_receipt_items|supplier_invoice_items,listPurchaseDiscrepancies|resolvePurchaseDiscrepancy,PROPOSED|PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-01,Challan Return Workflow,,return_inspections|invoice_returns,createChallanReturn|submitReturnInspection,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-02,Invoice Return Workflow,,invoice_returns|invoice_return_items,createInvoiceReturn|listInvoiceReturns,DOCUMENTED|PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-03,Return Detail,,invoice_returns|invoice_return_items|return_inspections,getReturnDetail,PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-04,Inspection Screen,,return_inspections|invoice_return_items,submitReturnInspection,PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-07,Restock Decision,,return_inspections|invoice_return_items,approveRestockDecision,PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-08,Quarantine Decision,,return_inspections|invoice_return_items,approveQuarantineDecision,PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-05,Credit-Note Register,,credit_notes,listCreditNotes,PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-06,Credit-Note Detail,,credit_notes|credit_note_items,getCreditNoteDetail,PROPOSED,SCREENS array in domain-suite HTML
+ret_01..09_returns_credit_notes_domain_suite_5_tables,RET-09,GST Reversal Preview,,credit_notes|credit_note_items,previewGstReversal,PROPOSED,SCREENS array in domain-suite HTML
+api_00_api_graphql_architecture_hub,AUTH-03,,Authentication,audit_logs|refresh_sessions|roles|users,loginWithCredentials,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,AUTH-05,,Authentication,otp_verifications|users,verifyOtp,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,AUTH-09,,Authentication,refresh_sessions,refreshAccessToken,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SHR-NEW-01,,Authentication,refresh_sessions,activeSessions,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SHR-NEW-01,,Authentication,audit_logs|refresh_sessions,revokeSession,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-11,,Users,roles|users|warehouse_staff_assignments|warehouses,users,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-11,,Users,roles|users|warehouse_staff_assignments|warehouses,users,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-13,,Users,audit_logs|roles|users|warehouse_staff_assignments|warehouses,createUser,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-12,,Users,audit_logs|roles|users|warehouse_staff_assignments|warehouses,createUser,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,RS-NEW-05,,Users,retailers|roles|users,shopTeamMembers,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-14,,Roles and permissions,permissions|role_permissions|roles,rolesWithPermissions,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-15,,Roles and permissions,permissions|role_permissions|roles,rolesWithPermissions,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-15,,Roles and permissions,audit_logs|permissions|role_permissions|roles,updateRolePermissions,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-20,,Organizations,branches|organizations|service_areas,organizationProfile,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,PUB-01,,Organizations,branches|organizations|service_areas,organizationProfile,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,PUB-NEW-03,,Organizations,branches|organizations|service_areas,organizationProfile,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,PUB-NEW-12,,Organizations,branches|organizations|service_areas,organizationProfile,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,PUB-NEW-13,,Organizations,branches|organizations|service_areas,organizationProfile,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,PUB-NEW-15,,Organizations,audit_logs|service_areas,submitPartnerEnquiry,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-21,,Warehouses,branches|warehouse_staff_assignments|warehouses,warehouses,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-NEW-01,,Warehouses,branches|warehouse_staff_assignments|warehouses,warehouses,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-59,,Warehouses,branches|warehouse_staff_assignments|warehouses,warehouses,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-21,,Warehouses,audit_logs|branches|organizations|warehouses,createWarehouse,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-09,,Warehouses,system_settings|warehouses,warehousePolicies,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-05,,Shopkeepers,credit_limits|retailers|warehouses,retailers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-09,,Shopkeepers,credit_limits|retailers|warehouses,retailers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-09,,Shopkeepers,audit_logs|credit_limits|credit_requests|retailers,updateRetailerCreditLimit,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-07,,Verification,audit_logs|retailer_kyc_documents|retailers,reviewRetailerKyc,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-NEW-02,,Verification,audit_logs|retailer_kyc_documents|retailers,reviewRetailerKyc,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,RS-NEW-01,,Verification,audit_logs|retailer_kyc_documents|retailers,reviewRetailerKyc,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,RS-NEW-02,,Verification,audit_logs|retailer_kyc_documents|retailers,reviewRetailerKyc,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-02,,Products,categories|manufacturers|products|trade_schemes,products,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-17,,Products,categories|manufacturers|products|trade_schemes,products,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,RS-NEW-03,,Products,batches|products|retailers,favouriteMedicines,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-04,,Products,audit_logs|categories|manufacturers|products,upsertProduct,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-05,,Products,audit_logs|categories|manufacturers|products,upsertProduct,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-06,,Categories and brands,categories|manufacturers,categoriesAndManufacturers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-07,,Categories and brands,categories|manufacturers,categoriesAndManufacturers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-03,,Categories and brands,categories|manufacturers,categoriesAndManufacturers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-15,,Suppliers,supplier_quotations|suppliers,suppliers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-01,,Suppliers,supplier_quotations|suppliers,suppliers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-02,,Suppliers,supplier_quotations|suppliers,suppliers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-NEW-03,,Suppliers,supplier_quotations|suppliers,suppliers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-05,,Procurement,grn_receipts|purchase_order_items|purchase_orders|suppliers,purchaseOrders,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-NEW-04,,Procurement,grn_receipts|purchase_order_items|purchase_orders|suppliers,purchaseOrders,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-14,,Procurement,audit_logs|batch_stock_movements|batches|grn_receipts|products|purchase_order_items|purchase_orders|suppliers,createSupplierPurchase,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-13,,Procurement,audit_logs|batch_stock_movements|batches|grn_receipts|products|purchase_order_items|purchase_orders|suppliers,createSupplierPurchase,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-NEW-03,,Procurement,audit_logs|batch_stock_movements|batches|grn_receipts|products|purchase_order_items|purchase_orders|suppliers,importSupplierPurchases,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-08,,Inventory,batches|products|warehouses,warehouseInventorySummary,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-18,,Inventory,batches|products|warehouses,warehouseInventorySummary,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-09,,Stock batches,batches|products|warehouses,batchesFefo,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-10,,Stock batches,batches|products|warehouses,batchesFefo,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-04,,Stock batches,batches|products|warehouses,batchesFefo,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-11,,Stock batches,audit_logs|batch_stock_movements|batches|products|warehouses,addStockBatch,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-NEW-01,,Transfers,batches|stock_transfer_items|stock_transfers|warehouses,stockTransfers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-NEW-04,,Transfers,batches|stock_transfer_items|stock_transfers|warehouses,stockTransfers,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-59,,Transfers,audit_logs|batches|stock_transfer_items|stock_transfers|warehouses,createStockTransfer,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-NEW-02,,Transfers,audit_logs|batches|stock_transfer_items|stock_transfers|warehouses,createStockTransfer,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-59,,Transfers,audit_logs|batch_stock_movements|batches|stock_transfer_items|stock_transfers,receiveTransferReceipt,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-NEW-01,,Transfers,audit_logs|batch_stock_movements|batches|stock_transfer_items|stock_transfers,receiveTransferReceipt,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-02,,Orders,order_items|orders|retailers|warehouses,orders,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-07,,Orders,order_items|orders|retailers|warehouses,orders,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,RS-NEW-04,,Orders,order_items|orders|retailers|warehouses,orders,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-02,,Orders,audit_logs|batches|cart_items|credit_limits|order_items|orders|products|retailers,createOrder,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,RS-NEW-04,,Orders,audit_logs|batches|cart_items|credit_limits|order_items|orders|products|retailers,createOrder,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-08,,Picking and packing,audit_logs|batch_allocations|batch_stock_movements|batches|orders|packing_cartons,allocateFefoAndPackOrder,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-03,,Invoices,audit_logs|gst_invoice_lines|gst_invoices|ledger_entries|order_items|orders|retailers,generateGstInvoice,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-08,,Challans,audit_logs|delivery_challans|orders,generateDeliveryChallan,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-06,,Returns,credit_notes|gst_invoices|return_items|return_requests,returnRequests,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-03,,Returns,audit_logs|delivery_challans|gst_invoices|return_items|return_requests,createReturnRequest,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-16,,Credit notes,audit_logs|credit_notes|gst_invoices|ledger_entries|return_requests,issueCreditNote,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-06,,Credit notes,audit_logs|credit_notes|gst_invoices|ledger_entries|return_requests,issueCreditNote,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-20,,Payments,advance_balances|audit_logs|delivery_collections|gst_invoices|payments|retailers,recordPayment,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-62,,Payments,advance_balances|audit_logs|delivery_collections|gst_invoices|payments|retailers,recordPayment,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-62,,Payments,audit_logs|gst_invoices|ledger_entries|payments|utr_reconciliation_batches,reconcilePaymentUtr,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,WH-NEW-05,,Payments,audit_logs|gst_invoices|ledger_entries|payments|utr_reconciliation_batches,reconcilePaymentUtr,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-17,,Ledger,ledger_entries|retailers,retailerLedger,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-10,,Ledger,ledger_entries|retailers,retailerLedger,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-14,,Delivery,audit_logs|deliveries|delivery_runs|orders|users,assignDeliveryBoy,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,DB-NEW-01,,Delivery,deliveries|delivery_collections|delivery_runs|users,riderTripsAndEarnings,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,DB-NEW-02,,Delivery,deliveries|delivery_collections|delivery_runs|users,riderTripsAndEarnings,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,DB-NEW-03,,Delivery,deliveries|delivery_collections|delivery_runs|users,riderTripsAndEarnings,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,DB-NEW-04,,Delivery,deliveries|delivery_collections|delivery_runs|users,riderTripsAndEarnings,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-15,,Delivery,deliveries,deliveryStatusUpdated,FUTURE,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-16,,POD,audit_logs|deliveries|orders|pod_records,submitDeliveryPod,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,COM-01,,Notifications,notification_preferences|notifications,notificationsInbox,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-25,,Notifications,notification_preferences|notifications,notificationsInbox,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-08,,Notifications,notification_preferences|notifications,notificationsInbox,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-24,,Reports,credit_notes|gst_invoices|tax_slabs,gstSummaryReport,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-18,,Reports,credit_notes|gst_invoices|tax_slabs,gstSummaryReport,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-NEW-07,,Reports,delivery_collections|payments|warehouses,paymentCollectionReports,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-19,,Audit logs,audit_logs|users,auditLogs,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,OA-NEW-05,,Audit logs,audit_logs|users,auditLogs,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-20,,Settings,audit_logs|notification_preferences|system_settings|tax_slabs,updateTaxAndSystemSettings,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-22,,Settings,audit_logs|notification_preferences|system_settings|tax_slabs,updateTaxAndSystemSettings,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SHR-NEW-02,,Settings,audit_logs|notification_preferences|system_settings|tax_slabs,updateTaxAndSystemSettings,DOCUMENTED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SHR-NEW-03,,Settings,notifications|users,helpAndSupportTickets,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SHR-NEW-04,,Settings,notifications|users,helpAndSupportTickets,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SHR-NEW-05,,Settings,notifications|users,helpAndSupportTickets,PROPOSED,OPS entry screens[] in API-00 hub
+api_00_api_graphql_architecture_hub,SA-28,,Settings,audit_logs|batches|orders|products|retailers|warehouses,bulkSeedImport,MISSING,OPS entry screens[] in API-00 hub

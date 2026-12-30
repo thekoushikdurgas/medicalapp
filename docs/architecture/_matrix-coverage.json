@@ -1,0 +1,13 @@
+{
+ "screen_entities": 487,
+ "entities_mapped_by_api00": 82,
+ "entities_mapped_by_suites": 21,
+ "entities_mapped_any": 103,
+ "api00_screen_codes_not_in_manifest": [
+  "PUB-NEW-03",
+  "PUB-NEW-12",
+  "PUB-NEW-13",
+  "PUB-NEW-15"
+ ],
+ "suite_codes_not_in_manifest_count": 78
+}

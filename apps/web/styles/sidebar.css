@@ -1,0 +1,1285 @@
+/* ==========================================================================
+   Pharmacy Fantasy — Dedicated Reusable Sidebar CSS (components/sidebar/sidebar.css)
+   PROMPT 07 Specification · Zero Tailwind CSS · Pure Semantic BEM
+   Supports Authenticated Roles:
+     - Super Admin
+     - Operations Admin
+     - Warehouse Operator
+     - Shopkeeper (Chemist)
+     - Delivery Rider
+     - Support & System
+     - Shared Account (scoped access)
+   States: Default, Hover, Focus-visible, Active, Disabled, Expanded (256px),
+           Collapsed Icon Rail (64px + tooltips), Mobile Drawer (<768px),
+           Tablet, Desktop, Dark Theme, Reduced Motion.
+   ========================================================================== */
+
+/* Mobile Backdrop */
+.pf-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  background-color: var(--overlay-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-drawer) var(--ease-standard);
+}
+
+.pf-sidebar-backdrop--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .pf-sidebar-backdrop {
+    display: none;
+  }
+}
+
+/* Primary Sidebar Container */
+.pf-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-drawer);
+  width: var(--sidebar-width);
+  min-height: 0;
+  background-color: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transform: translateX(-100%);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.pf-sidebar--mobile-open {
+  transform: translateX(0);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 768px) {
+  .pf-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 0;
+    align-self: flex-start;
+    z-index: var(--z-sidebar);
+    transform: translateX(0);
+    box-shadow: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Header & Brand Identity
+   -------------------------------------------------------------------------- */
+.pf-sidebar__header {
+  height: var(--header-height-desktop);
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--border-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.pf-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.pf-sidebar__brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--primary-color);
+  color: var(--color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-title-md);
+  flex-shrink: 0;
+}
+
+.pf-sidebar__brand-mark svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.pf-sidebar__brand-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.pf-sidebar__brand-title {
+  font-size: var(--text-title-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-sidebar__brand-subtitle {
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-sidebar__brand-subtitle--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.pf-sidebar__collapse-btn,
+.pf-sidebar__close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition-colors);
+}
+
+.pf-sidebar__collapse-btn:hover,
+.pf-sidebar__close-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pf-sidebar__collapse-btn {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .pf-sidebar__collapse-btn {
+    display: inline-flex;
+  }
+
+  .pf-sidebar__close-btn {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Organization / District / Warehouse Scope Identity
+   -------------------------------------------------------------------------- */
+.pf-sidebar__workspace {
+  margin: var(--space-3) var(--space-3) 0;
+  padding: var(--space-2-5) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.pf-sidebar__workspace-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.pf-sidebar__workspace-label {
+  font-size: var(--text-overline);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.pf-sidebar__workspace-name {
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-sidebar__role-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pf-sidebar__role-pill--super-admin {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.pf-sidebar__role-pill--operations-admin {
+  background-color: var(--color-info-container);
+  color: var(--color-on-info-container);
+}
+
+.pf-sidebar__role-pill--warehouse {
+  background-color: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+}
+
+.pf-sidebar__role-pill--shopkeeper {
+  background-color: var(--color-success-container);
+  color: var(--color-on-success-container);
+}
+
+.pf-sidebar__role-pill--delivery {
+  background-color: var(--brand-accent-soft);
+  color: var(--color-on-info-container);
+}
+
+.pf-sidebar__role-pill--support {
+  background-color: var(--color-danger-container);
+  color: var(--color-on-danger-container);
+}
+
+.pf-sidebar__role-pill--shared {
+  background-color: var(--color-neutral-container);
+  color: var(--color-on-neutral-container);
+}
+
+/* --------------------------------------------------------------------------
+   3. Quick Menu Search / Filter
+   -------------------------------------------------------------------------- */
+.pf-sidebar__search {
+  padding: var(--space-3) var(--space-3) 0;
+  flex-shrink: 0;
+}
+
+.pf-sidebar__search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pf-sidebar__search-icon {
+  position: absolute;
+  left: var(--space-2-5);
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.pf-sidebar__search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--space-3) 0 var(--space-8);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-body-sm);
+  transition: var(--transition-colors);
+}
+
+.pf-sidebar__search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.pf-sidebar__search-input:focus {
+  outline: none;
+  background-color: var(--bg-card);
+  border-color: var(--border-selected);
+  box-shadow: var(--focus-ring);
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation Groups, Items, Badges, Notification Dots, Pins & Submenus
+   -------------------------------------------------------------------------- */
+.pf-sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pf-sidebar__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pf-sidebar__group-title {
+  margin: 0 var(--space-3) var(--space-1);
+  font-size: var(--text-overline);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pf-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pf-sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.pf-sidebar__item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pf-sidebar__item:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 1px;
+  box-shadow: var(--focus-ring);
+}
+
+.pf-sidebar__item--active,
+.pf-sidebar__item[aria-current="page"] {
+  background-color: var(--bg-selected);
+  color: var(--color-on-primary-container);
+  font-weight: var(--font-weight-semibold);
+  border-color: rgba(5, 150, 105, 0.22);
+}
+
+.pf-sidebar__item--disabled,
+.pf-sidebar__item[aria-disabled="true"] {
+  color: var(--text-disabled);
+  background-color: transparent;
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.pf-sidebar__item-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pf-sidebar__item-icon svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.pf-sidebar__item-label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-sidebar__item-badge {
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.pf-sidebar__item--active .pf-sidebar__item-badge {
+  background-color: var(--color-primary-700);
+  color: var(--color-on-primary);
+}
+
+.pf-sidebar__item-badge--warning {
+  background-color: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+}
+
+.pf-sidebar__item-badge--danger {
+  background-color: var(--color-danger-container);
+  color: var(--color-on-danger-container);
+}
+
+.pf-sidebar__item-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-danger);
+  flex-shrink: 0;
+}
+
+.pf-sidebar__item-pin {
+  width: 13px;
+  height: 13px;
+  color: var(--brand-emerald);
+  flex-shrink: 0;
+}
+
+/* Nested Submenu */
+.pf-sidebar__submenu {
+  list-style: none;
+  margin: 2px 0 var(--space-1) var(--space-6);
+  padding: 0 0 0 var(--space-3);
+  border-left: 1px solid var(--border-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pf-sidebar__subitem {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: var(--space-1-5) var(--space-2-5);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.pf-sidebar__subitem:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pf-sidebar__subitem--active {
+  color: var(--primary-color);
+  font-weight: var(--font-weight-semibold);
+  background-color: var(--bg-selected);
+}
+
+/* --------------------------------------------------------------------------
+   5. Collapsed Icon Rail State (Desktop >= 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .pf-sidebar--collapsed {
+    width: var(--sidebar-collapsed-width);
+    overflow: visible;
+  }
+
+  .pf-sidebar--collapsed .pf-sidebar__header {
+    padding: 0 var(--space-3);
+    justify-content: center;
+  }
+
+  .pf-sidebar--collapsed .pf-sidebar__brand,
+  .pf-sidebar--collapsed .pf-sidebar__workspace,
+  .pf-sidebar--collapsed .pf-sidebar__search,
+  .pf-sidebar--collapsed .pf-sidebar__group-title,
+  .pf-sidebar--collapsed .pf-sidebar__item-label,
+  .pf-sidebar--collapsed .pf-sidebar__item-badge,
+  .pf-sidebar--collapsed .pf-sidebar__item-pin,
+  .pf-sidebar--collapsed .pf-sidebar__submenu,
+  .pf-sidebar--collapsed .pf-sidebar__user-meta {
+    display: none;
+  }
+
+  .pf-sidebar--collapsed .pf-sidebar__nav {
+    padding: var(--space-3) var(--space-2);
+    overflow: visible;
+  }
+
+  .pf-sidebar--collapsed .pf-sidebar__item {
+    justify-content: center;
+    padding: var(--space-2-5);
+  }
+
+  .pf-sidebar--collapsed .pf-sidebar__item-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+  }
+
+  .pf-sidebar--collapsed .pf-sidebar__user {
+    justify-content: center;
+    padding: var(--space-2);
+  }
+
+  /* Collapsed Rail Tooltip */
+  .pf-sidebar--collapsed .pf-sidebar__item[data-tooltip]:hover::after,
+  .pf-sidebar--collapsed .pf-sidebar__item[data-tooltip]:focus-visible::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: var(--z-popover);
+    padding: var(--space-1-5) var(--space-2-5);
+    border-radius: var(--radius-sm);
+    background-color: var(--text-primary);
+    color: var(--text-inverse);
+    font-size: var(--text-caption);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Sidebar Footer (Role / Account Trigger & Quick Actions)
+   -------------------------------------------------------------------------- */
+.pf-sidebar__footer {
+  padding: var(--space-3);
+  border-top: 1px solid var(--border-divider);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.pf-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: var(--transition-colors);
+}
+
+.pf-sidebar__user:hover {
+  background-color: var(--bg-hover);
+}
+
+.pf-sidebar__user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.pf-sidebar__user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.pf-sidebar__user-name {
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-sidebar__user-role {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   7. Mobile Bottom Navigation Bar (<768px for Mobile Shells & PWA)
+   -------------------------------------------------------------------------- */
+.pf-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  min-height: var(--bottom-nav-height, 64px);
+  padding: var(--space-1-5) var(--space-2) max(8px, env(safe-area-inset-bottom));
+  background-color: color-mix(in srgb, var(--bg-card) 94%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-color);
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+[data-theme="dark"] .pf-bottom-nav,
+html.dark .pf-bottom-nav {
+  box-shadow: 0 -2px 12px rgba(2, 6, 23, 0.35);
+}
+
+.pf-mob-shell .pf-bottom-nav {
+  position: sticky;
+}
+
+.pf-bottom-nav--preview {
+  position: static;
+  display: grid !important;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.pf-bottom-nav--4-col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .pf-bottom-nav:not(.pf-bottom-nav--preview):not(.pf-mob-shell .pf-bottom-nav) {
+    display: none;
+  }
+}
+
+.pf-bottom-nav__tab {
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: var(--space-1-5) var(--space-1);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.pf-bottom-nav__tab svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.pf-bottom-nav__tab:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.pf-bottom-nav__tab--active,
+.pf-bottom-nav__tab[aria-current="page"] {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* --------------------------------------------------------------------------
+   8. Collapsible Navigation Groups (.pf-sidebar__group--collapsible)
+   -------------------------------------------------------------------------- */
+.pf-sidebar__group-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--text-overline);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition-colors);
+}
+
+.pf-sidebar__group-toggle:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pf-sidebar__group-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pf-sidebar__group--collapsed .pf-sidebar__group-chevron {
+  transform: rotate(-90deg);
+}
+
+.pf-sidebar__group--collapsible .pf-sidebar__list {
+  overflow: hidden;
+  max-height: 600px;
+  opacity: 1;
+  transition: max-height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.pf-sidebar__group--collapsible.pf-sidebar__group--collapsed .pf-sidebar__list {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .pf-sidebar--collapsed .pf-sidebar__group-toggle {
+    display: none;
+  }
+
+  .pf-sidebar--collapsed .pf-sidebar__group--collapsible.pf-sidebar__group--collapsed .pf-sidebar__list {
+    max-height: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-sidebar,
+  .pf-sidebar__group-chevron,
+  .pf-sidebar__group--collapsible .pf-sidebar__list,
+  .pf-double-sidebar__panel,
+  .pf-double-sidebar__rail-btn {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Double Left Sidebar (.pf-double-sidebar)
+   Primary Icon Domain Rail (68px) + Secondary Contextual Panel (264px)
+   -------------------------------------------------------------------------- */
+.pf-double-sidebar {
+  display: flex;
+  flex-direction: row;
+  width: 332px;
+  min-width: 332px;
+  background-color: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), min-width 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.pf-double-sidebar.pf-double-sidebar--panel-collapsed {
+  width: 136px;
+  min-width: 136px;
+}
+
+.pf-double-sidebar.pf-double-sidebar--rail-expanded {
+  width: 528px;
+  min-width: 528px;
+}
+
+.pf-double-sidebar.pf-double-sidebar--rail-expanded.pf-double-sidebar--panel-collapsed {
+  width: 332px;
+  min-width: 332px;
+}
+
+.pf-double-sidebar__rail {
+  width: var(--double-sidebar-rail-width, 68px);
+  min-width: var(--double-sidebar-rail-width, 68px);
+  height: 100%;
+  background-color: var(--bg-subtle);
+  border-right: 1px solid var(--border-divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2-5) 0;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  z-index: 2;
+  overflow: hidden;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), min-width 220ms cubic-bezier(0.22, 1, 0.36, 1), padding 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail {
+  width: var(--double-sidebar-panel-width, 264px);
+  min-width: var(--double-sidebar-panel-width, 264px);
+  align-items: stretch;
+  padding: var(--space-2-5) var(--space-2-5);
+}
+
+.pf-double-sidebar__rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-header {
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.pf-double-sidebar__rail-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pf-double-sidebar__rail-brand-text {
+  display: none;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-brand-text {
+  display: flex;
+}
+
+.pf-double-sidebar__rail-brand-title {
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-double-sidebar__rail-brand-sub {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pf-double-sidebar__rail-brand {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--primary-color);
+  color: var(--color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.pf-double-sidebar__rail-brand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.32);
+}
+
+.pf-double-sidebar__rail-brand:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.pf-double-sidebar__rail-nav {
+  flex: 1 1 auto;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-1) 0;
+  scrollbar-width: none;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-nav {
+  align-items: stretch;
+}
+
+.pf-double-sidebar__rail-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pf-double-sidebar__rail-btn {
+  position: relative;
+  width: 44px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-btn {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.pf-double-sidebar__rail-title {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: var(--font-weight-medium);
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-title {
+  display: block;
+}
+
+.pf-double-sidebar__rail-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pf-double-sidebar__rail-btn:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.pf-double-sidebar__rail-btn.is-selected {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: var(--border-selected);
+}
+
+.pf-double-sidebar__rail-btn.is-selected::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: var(--primary-color);
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-btn.is-selected::before {
+  left: -10px;
+}
+
+.pf-double-sidebar__rail-btn.has-active-view::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--bg-subtle);
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-btn.has-active-view::after {
+  position: static;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.pf-double-sidebar__rail-num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-num {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-btn.is-selected .pf-double-sidebar__rail-num {
+  color: var(--color-on-primary-container);
+  border-color: var(--border-selected);
+}
+
+.pf-double-sidebar__rail-footer {
+  width: 100%;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-footer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.pf-double-sidebar__rail-action-label {
+  display: none;
+  font-size: 11.5px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-action {
+  width: 100%;
+  height: 32px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-action-label {
+  display: inline;
+}
+
+.pf-double-sidebar__panel {
+  flex: 0 0 264px;
+  min-width: 264px;
+  width: var(--double-sidebar-panel-width, 264px);
+  height: 100%;
+  background-color: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), min-width 220ms cubic-bezier(0.22, 1, 0.36, 1), flex-basis 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pf-double-sidebar--panel-collapsed .pf-double-sidebar__panel {
+  flex: 0 0 68px;
+  width: var(--double-sidebar-rail-width, 68px);
+  min-width: var(--double-sidebar-rail-width, 68px);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pf-double-sidebar__panel-header {
+  padding: var(--space-3) var(--space-3) var(--space-2-5);
+  border-bottom: 1px solid var(--border-divider);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.pf-double-sidebar--panel-collapsed .pf-double-sidebar__panel-header {
+  padding: var(--space-2-5) 0;
+  justify-content: center;
+  align-items: center;
+}
+
+.pf-double-sidebar--panel-collapsed .pf-double-sidebar__panel-header > div:first-child {
+  display: none;
+}
+
+.pf-double-sidebar--panel-collapsed .pf-sidebar__toolbar,
+.pf-double-sidebar--panel-collapsed .pf-sidebar__footer,
+.pf-double-sidebar--panel-collapsed .pf-double-sidebar__search-group-label {
+  display: none;
+}
+
+.pf-double-sidebar--panel-collapsed .pf-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-2) 0;
+}
+
+.pf-double-sidebar--panel-collapsed .pf-sidebar__item {
+  width: 44px;
+  height: 40px;
+  padding: 4px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: var(--radius-md);
+}
+
+.pf-double-sidebar--panel-collapsed .pf-sidebar__item-label,
+.pf-double-sidebar--panel-collapsed .pf-sidebar__item-count {
+  display: none;
+}
+
+.pf-sidebar__item-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pf-double-sidebar--panel-collapsed .pf-sidebar__item-num {
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  color: inherit;
+  opacity: 0.85;
+}
+
+.pf-double-sidebar__domain-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.pf-double-sidebar__domain-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.pf-double-sidebar__domain-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 767px) {
+  .pf-double-sidebar,
+  .pf-double-sidebar.pf-double-sidebar--panel-collapsed,
+  .pf-double-sidebar.pf-double-sidebar--rail-expanded,
+  .pf-double-sidebar.pf-double-sidebar--rail-expanded.pf-double-sidebar--panel-collapsed {
+    width: min(332px, 92vw);
+    min-width: 0;
+    border-right-width: 1px;
+  }
+  .pf-double-sidebar--rail-expanded .pf-double-sidebar__rail {
+    width: var(--double-sidebar-rail-width, 68px);
+    min-width: var(--double-sidebar-rail-width, 68px);
+    align-items: center;
+    padding: var(--space-2-5) 0;
+  }
+  .pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-title,
+  .pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-brand-text,
+  .pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-action-label {
+    display: none;
+  }
+  .pf-double-sidebar--rail-expanded .pf-double-sidebar__rail-btn {
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+  }
+  .pf-double-sidebar--panel-collapsed .pf-double-sidebar__panel {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+  .pf-double-sidebar--panel-collapsed .pf-double-sidebar__panel-header {
+    padding: var(--space-3) var(--space-3) var(--space-2-5);
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .pf-double-sidebar--panel-collapsed .pf-double-sidebar__panel-header > div:first-child,
+  .pf-double-sidebar--panel-collapsed .pf-sidebar__toolbar,
+  .pf-double-sidebar--panel-collapsed .pf-sidebar__footer,
+  .pf-double-sidebar--panel-collapsed .pf-sidebar__item-label,
+  .pf-double-sidebar--panel-collapsed .pf-sidebar__item-count {
+    display: initial;
+  }
+  .pf-double-sidebar--panel-collapsed .pf-sidebar__nav {
+    display: block;
+    padding: var(--space-2) var(--space-2-5);
+  }
+  .pf-double-sidebar--panel-collapsed .pf-sidebar__item {
+    width: 100%;
+    height: auto;
+    padding: var(--space-2) var(--space-2-5);
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-2-5);
+  }
+}
+
+.pf-desktop-only {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .pf-desktop-only {
+    display: inline-flex !important;
+  }
+
+  .pf-mobile-only {
+    display: none !important;
+  }
+}

@@ -1,0 +1,11 @@
+---
+description: FastAPI and data-layer standards
+globs: backend/**
+---
+- FastAPI routers are thin; business logic belongs in services.
+- Use SQLAlchemy 2 async and Alembic migrations.
+- Use PostgreSQL constraints and transactions for integrity.
+- Apply authorization and scope checks in service/policy layers.
+- Use Decimal for all monetary values.
+- Use optimistic/pessimistic concurrency controls where stock/credit/payment races are possible.
+- Add unit, integration and negative authorization tests for every domain mutation.

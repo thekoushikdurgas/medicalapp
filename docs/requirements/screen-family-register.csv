@@ -1,0 +1,32 @@
+family,entities,roles,workflows,variants,route_prefixes,first_code,last_code,explicit_title_routes,route_collisions
+WH,86,WAREHOUSE:86,WF4:36; WF8:14; WF5:10; WF6:10; WF3:8; WF7:7; WF1:1,desktop+mobile:58; desktop:27; bn+desktop+mobile:1,/warehouse:86,WH-00,WH-85,0,1
+SA,82,SUPER_ADMIN:82,WF0:20; WF4:16; WF11:15; WF5:7; WF8:6; WF3:5; WF6:5; WF1:3; WF10:3; WF7:2,desktop+mobile:80; desktop:2,/super-admin:82,SA-00,SA-81,0,1
+OA,64,ADMIN:64,WF4:12; WF8:9; WF3:9; WF6:8; WF5:7; WF1:7; WF11:5; WF0:3; WF10:2; WF2:1; WF7:1,desktop+mobile:61; desktop:2; bn+desktop+mobile:1,/admin:64,OA-00,OA-63,0,0
+DEL,31,DELIVERY:31,WF6:21; WF1:6; WF8:2; WF0:1; WF7:1,mobile:31,/delivery:31,DEL-01,DEL-31,13,0
+RS,31,SHOPKEEPER:31,WF5:15; WF8:6; WF2:3; WF6:3; WF1:2; WF0:1; WF10:1,mobile:28; bn+mobile:3,/retail:31,RS-01,RS-31,0,2
+PUB,25,PUBLIC_GUEST:25,WF9:10; WF5:8; WF10:7,desktop+mobile:24; desktop:1,/become-a-partner:2; /landing-page:1; /about-pharmacy-fantasy:1; /how-ordering-works:1; /public-products-catalogue:1; /public-product-detail:1; /product-categories:1; /category-detail:1; /pharmaceutical-brands:1; /brand-detail:1; /manufacturers:1; /manufacturer-detail:1; /for-retail-pharmacies:1; /for-distributors-stockists:1; /delivery-tracking:1; /contact-enquiry:1; /public-support:1; /frequently-asked-questions:1; /privacy-policy:1; /terms-conditions:1; /refund-return-policy:1; /shipping-cold-chain-policy:1; /404-page-not-found:1; /500-server-error:1,PUB-01,PUB-25,0,2
+DB,21,DELIVERY:21,WF6:15; WF8:3; WF1:2; WF9:1,mobile:20; bn+mobile:1,/delivery:21,DB-01,DB-21,0,0
+RET-ORD,14,SHOPKEEPER:14,WF5:9; WF6:2; WF8:2; WF4:1,mobile:14,/retail:14,RET-ORD-01,RET-ORD-14,14,3
+AUTH,13,GUEST_AUTH:13,WF0:7; WF1:6,desktop+mobile:13,/auth:13,AUTH-01,AUTH-13,0,0
+RET-ACC,13,SHOPKEEPER:13,WF10:6; WF0:4; WF1:2; WF6:1,mobile:13,/retail:13,RET-ACC-01,RET-ACC-13,13,1
+RET-FIN,13,SHOPKEEPER:13,WF8:8; WF7:3; WF6:1; WF2:1,mobile:13,/retail:13,RET-FIN-01,RET-FIN-13,13,1
+RET,10,SHOPKEEPER:10,WF5:5; WF8:2; WF6:1; WF0:1; WF10:1,mobile:10,/retail:10,RET-01,RET-10,10,5
+RET-OB,9,SHOPKEEPER:9,WF1:9,mobile:9,/retail:9,RET-OB-01,RET-OB-09,9,0
+SA-NEW,9,SUPER_ADMIN:9,WF3:4; WF4:2; WF7:1; WF8:1; WF10:1,desktop:9,/super-admin:9,SA-NEW-01,SA-NEW-09,0,1
+ACC,8,SHARED_ACCOUNT:8,WF0:7; WF11:1,desktop+mobile:6; desktop:2,/account:8,ACC-01,ACC-08,0,0
+RET-CAT,8,SHOPKEEPER:8,WF5:7; WF11:1,mobile:8,/retail:8,RET-CAT-01,RET-CAT-08,8,0
+COM,7,SHARED_COMMS:7,WF10:6; WF5:1,desktop+mobile:6; desktop:1,/notifications:7,COM-00,COM-06,0,0
+SUP,6,SUPPORT:6,WF10:6,desktop+mobile:3; desktop:3,/support:6,SUP-00,SUP-05,0,0
+OA-NEW,5,ADMIN:5,WF3:2; WF4:1; WF1:1; WF10:1,desktop:5,/admin:5,OA-NEW-01,OA-NEW-05,0,0
+RS-NEW,5,SHOPKEEPER:5,WF1:2; WF5:2; WF0:1,mobile:5,/retail:5,RS-NEW-01,RS-NEW-05,0,0
+SHR-NEW,5,SHARED_ACCOUNT:5,WF0:3; WF10:2,desktop:5,/account:5,SHR-NEW-01,SHR-NEW-05,0,0
+WH-NEW,5,WAREHOUSE:5,WF4:3; WF3:1; WF8:1,desktop:5,/warehouse:5,WH-NEW-01,WH-NEW-05,0,1
+DB-NEW,4,DELIVERY:4,WF1:2; WF6:1; WF8:1,mobile:4,/delivery:4,DB-NEW-01,DB-NEW-04,0,0
+SYS,3,SYSTEM:3,WF10:3,desktop+mobile:3,/system:3,SYS-01,SYS-03,0,0
+LEG,2,SHARED_LEGAL:2,WF10:2,desktop+mobile:2,/legal:2,LEG-01,LEG-02,0,0
+MOB,2,GUEST_AUTH:2,WF1:1; WF0:1,mobile:2,/auth:2,MOB-01,MOB-02,0,0
+SH,2,SHOPKEEPER:2,WF5:1; WF11:1,desktop:2,/retail:2,SH-00,SH-01,0,0
+DR,1,DELIVERY:1,WF6:1,mobile:1,/delivery:1,DR-00,DR-00,0,0
+PUB-GUEST,1,PUBLIC_GUEST:1,WF9:1,desktop:1,/guest-experience-onboarding-hub:1,PUB-GUEST,PUB-GUEST,0,0
+PUB-KC,1,PUBLIC_GUEST:1,WF5:1,desktop:1,/medicine-knowledge-research-center:1,PUB-KC,PUB-KC,0,0
+WH-SELECT,1,WAREHOUSE:1,WF4:1,desktop+mobile:1,/warehouse:1,WH-SELECT,WH-SELECT,0,0

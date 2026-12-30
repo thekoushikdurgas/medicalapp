@@ -1,0 +1,12 @@
+---
+description: Canonical Stitch 10804518956669211489 UI/UX workflow, pixel-to-pixel port rules, and backend-to-UI parity gates
+globs: apps/web/**, apps/mobile/**, docs/Pharmacy Fantasy/**, docs/UI_UX_PLAYBOOK.md
+---
+- Canonical UI/UX Reference: Stitch Project `10804518956669211489` ("Pharmacy Fantasy", `DESIGN_V2`), mirrored in `docs/Pharmacy Fantasy/` and governed by `docs/UI_UX_PLAYBOOK.md` and `docs/Pharmacy Fantasy/pharmacy_fantasy_design_system_kit.md`.
+- Mandatory 4-Step Workflow for every UI/UX or feature chat:
+  1. Generate or update the screen/component in Stitch Project `10804518956669211489` first.
+  2. Port pixel-to-pixel into `docs/Pharmacy Fantasy/` and `apps/web` / `apps/mobile` using canonical `.pf-*` semantic tokens/components (or shared RN token constants in `apps/mobile`).
+  3. Evaluate and modify `backend/app/db/tables.py`, `backend/alembic/versions/`, `backend/app/services/`, `backend/app/graphql/handlers/`, and `packages/contracts/` one page at a time before wiring.
+  4. Wire each page one-by-one to live `/graphql` and `/v1/files` endpoints, verify all 6 states (`Loading`, `Empty`, `Error`, `Success`, `Offline/Queued`, `AUTH-10`), and update the Rollout Tracker in `docs/UI_UX_PLAYBOOK.md`.
+- Enforce design system bans: NO Tailwind (`cdn.tailwindcss.com`, `tailwind.config.js`), NO `pf-tw-compat.css`, NO `unpkg.com/lucide` CDN scripts, NO decorative `bg-gradient-*`, NO `backdrop-blur`, NO emoji in navigation or status badges.
+- Enforce parity: Emerald `#059669` / Slate `#F8FAFC` light / `#0B1120` dark (`data-theme="light|dark"`), `320px`-`1920px` zero horizontal overflow, `tabular-nums` on INR/quantities/invoices/dates, `.pf-font-mono` on batch/HSN/GSTIN/SKU, `Noto Sans Bengali` fallback, and no fabricated data or fake API fallbacks.
