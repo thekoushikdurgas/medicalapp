@@ -12,10 +12,8 @@ applications:
           commands:
             - pnpm --filter @pf/web typecheck
             - pnpm --filter @pf/web build
-            - rm -rf node_modules/next && cp -rL ../../node_modules/.pnpm/next@*/node_modules/next node_modules/next
-            - rm -rf ../../node_modules/next && cp -rL ../../node_modules/.pnpm/next@*/node_modules/next ../../node_modules/next
       artifacts:
-        baseDirectory: .next
+        baseDirectory: out
         files:
           - '**/*'
       cache:
