@@ -35,5 +35,5 @@ echo "==> 4. Running Alembic database migrations"
 docker compose --env-file .env -f "$COMPOSE_FILE" exec -T backend alembic upgrade head
 
 echo "==> 5. Checking /health"
-curl -fsS http://127.0.0.1:8000/health || docker compose --env-file .env -f "$COMPOSE_FILE" exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
+docker compose --env-file .env -f "$COMPOSE_FILE" exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
 echo "==> Done."

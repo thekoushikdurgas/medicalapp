@@ -3,8 +3,16 @@ name: CI
 on:
   push:
     branches: [main, staging]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - "Pharmacy_Fantasy.zip"
   pull_request:
     branches: [main, staging]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - "Pharmacy_Fantasy.zip"
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -12,27 +20,25 @@ concurrency:
 
 jobs:
   web:
-    name: Web Typecheck & Build
+    name: Web Build & Typecheck
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-
-      - name: Enable pnpm
-        run: |
-          corepack enable
-          corepack prepare pnpm@9.15.4 --activate
+          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --prefer-offline
 
-      - name: Typecheck @pf/web
-        run: pnpm --filter @pf/web typecheck
-
-      - name: Build @pf/web
+      - name: Build @pf/web (includes typecheck)
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000
         run: pnpm --filter @pf/web build
@@ -40,6 +46,7 @@ jobs:
   backend:
     name: Backend Unit Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 

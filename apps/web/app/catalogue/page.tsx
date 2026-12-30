@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  ChevronLeft,
+  ChevronRight,
   FlaskConical,
   HeartPulse,
   LayoutGrid,
@@ -45,6 +47,11 @@ export default function PublicCataloguePage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedBrand, setSelectedBrand] = useState("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const catScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollCategories = (dir: -1 | 1) => {
+    catScrollRef.current?.scrollBy({ left: dir * 200, behavior: "smooth" });
+  };
   const [items, setItems] = useState<PublicProductItem[]>([]);
   const [hasNextPage, setHasNextPage] = useState(false);
   const [endCursor, setEndCursor] = useState<string | null>(null);
@@ -220,37 +227,61 @@ export default function PublicCataloguePage() {
                 </button>
               </div>
               <div
-                className="pf-select-group pf-select-group--cascading"
-                style={{ flex: "1 1 260px", minWidth: 0 }}
+                className="pf-scroll-bar"
+                style={{ flex: "1 1 280px", minWidth: 0, padding: "4px 6px" }}
               >
-                <select
-                  id="prod-cat"
-                  className="pf-select"
-                  aria-label="Filter by category"
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                >
-                  <option value="all">All Categories</option>
-                  {categories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  id="prod-brand"
-                  className="pf-select"
-                  aria-label="Filter by brand"
-                  value={selectedBrand}
-                  onChange={(e) => setSelectedBrand(e.target.value)}
-                >
-                  <option value="all">All Brands</option>
-                  {brands.map((brand) => (
-                    <option key={brand} value={brand}>
-                      {brand}
-                    </option>
-                  ))}
-                </select>
+                <div className="pf-scroll-bar__wrap">
+                  <button
+                    type="button"
+                    className="pf-scroll-bar__nav"
+                    aria-label="Scroll categories left"
+                    onClick={() => scrollCategories(-1)}
+                  >
+                    <ChevronLeft size={15} aria-hidden="true" />
+                  </button>
+                  <div
+                    ref={catScrollRef}
+                    className="pf-scroll-bar__track"
+                    style={{ padding: 0, gap: "var(--space-2)" }}
+                  >
+                    <select
+                      id="prod-cat"
+                      className="pf-select"
+                      aria-label="Filter by category"
+                      value={selectedCategory}
+                      onChange={(e) => setSelectedCategory(e.target.value)}
+                    >
+                      <option value="all">All Categories</option>
+                      {categories.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      id="prod-brand"
+                      className="pf-select"
+                      aria-label="Filter by brand"
+                      value={selectedBrand}
+                      onChange={(e) => setSelectedBrand(e.target.value)}
+                    >
+                      <option value="all">All Brands</option>
+                      {brands.map((brand) => (
+                        <option key={brand} value={brand}>
+                          {brand}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <button
+                    type="button"
+                    className="pf-scroll-bar__nav"
+                    aria-label="Scroll categories right"
+                    onClick={() => scrollCategories(1)}
+                  >
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
             <div className="pf-toolbar-group__actions">

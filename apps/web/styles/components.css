@@ -2113,6 +2113,11 @@
   transition: var(--transition-colors), box-shadow var(--transition-fast);
 }
 
+.pf-select {
+  line-height: 22px;
+  padding: 8px var(--space-3);
+}
+
 .pf-input--sm,
 .pf-select--sm {
   min-height: 32px;
@@ -8192,12 +8197,59 @@ a.pf-item-group__item:focus-visible {
   display: flex;
   align-items: stretch;
   min-height: 40px;
+  height: 40px;
   width: 100%;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-card);
   overflow: hidden;
   transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.pf-input-group > .pf-input,
+.pf-input-group > .pf-select,
+.pf-input-group > .pf-btn,
+.pf-input-group > .pf-input-group__addon {
+  height: 100%;
+  min-height: 0;
+  margin-inline-start: 0;
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.pf-input-group > .pf-input,
+.pf-input-group > .pf-select {
+  border-inline: 0;
+  padding: 0 var(--space-3);
+}
+
+.pf-input-group > .pf-input-group__addon {
+  border-inline-start: 0;
+  border-inline-end: 1px solid var(--border-color);
+  padding: 0 var(--space-3);
+}
+
+.pf-input-group > .pf-btn {
+  padding: 0 var(--space-3-5);
+  border-inline-end: 0;
+  border-inline-start: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+}
+
+.pf-input-group > .pf-btn--primary {
+  border-inline-start-color: var(--brand-emerald);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .pf-input-group {
+    min-height: 44px;
+    height: 44px;
+  }
 }
 
 .pf-input-group:focus-within {

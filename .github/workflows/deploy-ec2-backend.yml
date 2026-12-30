@@ -17,6 +17,7 @@ jobs:
   deploy:
     name: Build & Restart EC2 Backend
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Deploy over SSH
         env:
@@ -30,6 +31,7 @@ jobs:
             exit 0
           fi
           mkdir -p ~/.ssh
+          trap 'rm -f ~/.ssh/ec2_key' EXIT
           printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2_key
           chmod 600 ~/.ssh/ec2_key
           ssh -i ~/.ssh/ec2_key -o StrictHostKeyChecking=accept-new "$EC2_USER@$EC2_HOST" bash -s <<EOF
@@ -37,7 +39,5 @@ jobs:
             cd "$EC2_REPO_DIR"
             git fetch origin main
             git reset --hard origin/main
-            docker compose --env-file .env -f deploy/ec2/docker-compose.ec2.yml up -d --build
-            docker compose --env-file .env -f deploy/ec2/docker-compose.ec2.yml exec -T backend alembic upgrade head
-            docker compose --env-file .env -f deploy/ec2/docker-compose.ec2.yml exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
+            REPO_DIR="$EC2_REPO_DIR" bash deploy/ec2/setup-t3a-micro.sh
           EOF

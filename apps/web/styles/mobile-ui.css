@@ -220,8 +220,8 @@ body > .min-h-screen.max-w-md > header > div:first-child.safe-top {
 @media (pointer: coarse), (max-width: 767px) {
   header button,
   header a,
-  nav:not(.pf-breadcrumbs) a,
-  nav:not(.pf-breadcrumbs) button,
+  nav:not(.pf-breadcrumbs):not(.pub-breadcrumb) a,
+  nav:not(.pf-breadcrumbs):not(.pub-breadcrumb) button,
   select,
   input:not([type="checkbox"]):not([type="radio"]),
   button.pf-btn,
@@ -261,7 +261,7 @@ body > .min-h-screen.max-w-md > header > div:first-child.safe-top {
   display: block;
 }
 
-nav[aria-label]:not(.pf-role-footer__links):not(.pf-breadcrumbs):not(.pub-nav) a {
+nav[aria-label]:not(.pf-role-footer__links):not(.pf-breadcrumbs):not(.pub-breadcrumb):not(.pub-nav) a {
   min-height: 56px;
   transition: color 120ms ease, background-color 120ms ease;
 }

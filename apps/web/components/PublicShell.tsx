@@ -4,25 +4,25 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Lock, Menu, Pill, ShieldCheck, X } from "lucide-react";
-import { ThemeLangBar } from "./ThemeLangBar";
+import { ThemeLangBar, useLang } from "./ThemeLangBar";
 
 const PUBLIC_NAV = [
-  { label: "Home", href: "/" },
-  { label: "Catalogue", href: "/catalogue" },
-  { label: "Categories", href: "/categories" },
-  { label: "Track", href: "/track" },
-  { label: "Partner", href: "/partner-enquiry" },
-  { label: "All Pages", href: "/guest-hub" },
+  { label: "Home", labelBn: "হোম", href: "/" },
+  { label: "Catalogue", labelBn: "ক্যাটালগ", href: "/catalogue" },
+  { label: "Categories", labelBn: "বিভাগ", href: "/categories" },
+  { label: "Track", labelBn: "ট্র্যাক", href: "/track" },
+  { label: "Partner", labelBn: "পার্টনার", href: "/partner-enquiry" },
+  { label: "All Pages", labelBn: "সব পেজ", href: "/guest-hub" },
 ];
 
 const LANDING_NAV = [
-  { label: "Overview", href: "#platform-tabs", active: true },
-  { label: "Catalogue", href: "/catalogue", active: false },
-  { label: "Categories", href: "/categories", active: false },
-  { label: "Pharmacies", href: "/for-retailers", active: false },
-  { label: "How It Works", href: "/how-it-works", active: false },
-  { label: "All Pages", href: "#directory", active: false },
-  { label: "Support", href: "/support", active: false },
+  { label: "Overview", labelBn: "সংক্ষিপ্ত বিবরণ", href: "#platform-tabs", active: true },
+  { label: "Catalogue", labelBn: "ক্যাটালগ", href: "/catalogue", active: false },
+  { label: "Categories", labelBn: "বিভাগ", href: "/categories", active: false },
+  { label: "Pharmacies", labelBn: "ফার্মেসি", href: "/for-retailers", active: false },
+  { label: "How It Works", labelBn: "কীভাবে কাজ করে", href: "/how-it-works", active: false },
+  { label: "All Pages", labelBn: "সব পেজ", href: "#directory", active: false },
+  { label: "Support", labelBn: "সহায়তা", href: "/support", active: false },
 ];
 
 function BrandCrossMark() {
@@ -60,26 +60,36 @@ function BrandCrossMark() {
 export function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const lang = useLang();
+  const isBn = lang === "bn";
   const isLanding = pathname === "/";
 
   if (isLanding) {
     return (
       <div className="pub-shell">
-        <header className="pf-role-topbar pub-role-topbar" data-role-topbar>
-          <div className="pf-role-topbar__strip pf-role-topbar__strip--success">
+        <header className="pf-role-topbar pub-role-topbar" data-role-topbar data-no-translate="true">
+          <div className="pf-role-topbar__strip pf-role-topbar__strip--success" data-no-translate="true">
             <div className="pf-role-topbar__left">
               <span className="pf-inline-sm">
                 <ShieldCheck size={14} className="pf-icon" strokeWidth={1.75} aria-hidden="true" />
-                <span>License-Gated B2B Wholesale · Form 20B / 21B &amp; GSTIN Verified</span>
+                <span>
+                  {isBn
+                    ? "লাইসেন্স-ভিত্তিক B2B পাইকারি · ফর্ম 20B / 21B ও GSTIN যাচাইকৃত"
+                    : "License-Gated B2B Wholesale · Form 20B / 21B & GSTIN Verified"}
+                </span>
               </span>
             </div>
             <div className="pf-role-topbar__right">
               <span className="pf-inline-sm pub-hide-mobile">
                 <Lock size={13} className="pf-icon" strokeWidth={1.75} aria-hidden="true" />
-                <span>Trade PTR &amp; batch stock protected until KYC login</span>
+                <span>
+                  {isBn
+                    ? "KYC লগইনের আগে ট্রেড PTR ও ব্যাচ স্টক সুরক্ষিত"
+                    : "Trade PTR & batch stock protected until KYC login"}
+                </span>
               </span>
               <Link href="/catalogue" className="pf-btn pf-btn--ghost pf-btn--sm pub-topbar-cta">
-                <span>Browse Catalogue</span>
+                <span>{isBn ? "ক্যাটালগ দেখুন" : "Browse Catalogue"}</span>
                 <ArrowRight size={13} className="pf-icon" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
@@ -105,11 +115,11 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       aria-current={item.active ? "page" : undefined}
                     >
-                      {item.label}
+                      {isBn ? item.labelBn : item.label}
                     </a>
                   ) : (
                     <Link key={item.label} href={item.href}>
-                      {item.label}
+                      {isBn ? item.labelBn : item.label}
                     </Link>
                   )
                 )}
@@ -128,10 +138,10 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
                 aria-label="Partner account actions"
               >
                 <Link href="/login" className="pf-btn pf-btn--secondary pf-btn--sm">
-                  Partner Login
+                  {isBn ? "পার্টনার লগইন" : "Partner Login"}
                 </Link>
                 <Link href="/register" className="pf-btn pf-btn--primary pf-btn--sm">
-                  Register Pharmacy
+                  {isBn ? "ফার্মেসি নিবন্ধন" : "Register Pharmacy"}
                 </Link>
               </div>
               <button
@@ -244,23 +254,25 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           {children}
         </main>
 
-        <footer className="pf-role-footer pub-role-footer" data-role-footer>
+        <footer className="pf-role-footer pub-role-footer" data-role-footer data-no-translate="true">
           <div className="pf-role-footer__main">
             <div className="pf-role-footer__left">
               <span style={{ fontSize: "var(--text-caption)", color: "var(--text-secondary)" }}>
-                © 2026 Pharmacy Fantasy • Public Information Portal
+                {isBn
+                  ? "© ২০২৬ ফার্মেসি ফ্যান্টাসি • পাবলিক তথ্য পোর্টাল"
+                  : "© 2026 Pharmacy Fantasy • Public Information Portal"}
               </span>
             </div>
             <div className="pf-role-footer__right">
               <nav className="pf-role-footer__links" aria-label="Compact public legal links">
                 <Link href="/privacy" className="pf-role-footer__link">
-                  Privacy
+                  {isBn ? "গোপনীয়তা" : "Privacy"}
                 </Link>
                 <Link href="/terms" className="pf-role-footer__link">
-                  Terms
+                  {isBn ? "শর্তাবলী" : "Terms"}
                 </Link>
                 <Link href="/support" className="pf-role-footer__link">
-                  Support
+                  {isBn ? "সহায়তা" : "Support"}
                 </Link>
               </nav>
             </div>
@@ -272,34 +284,46 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="pf-pub-shell">
-      <div className="pf-role-topbar__strip pf-role-topbar__strip--success">
+      <div className="pf-role-topbar__strip pf-role-topbar__strip--success" data-no-translate="true">
         <div className="pf-role-topbar__left">
           <span className="pf-inline-sm">
             <ShieldCheck size={14} strokeWidth={1.75} aria-hidden="true" />
-            <span>License-Gated B2B Wholesale · Form 20B / 21B &amp; GSTIN Verified</span>
+            <span>
+              {isBn
+                ? "লাইসেন্স-ভিত্তিক B2B পাইকারি · ফর্ম 20B / 21B ও GSTIN যাচাইকৃত"
+                : "License-Gated B2B Wholesale · Form 20B / 21B & GSTIN Verified"}
+            </span>
           </span>
         </div>
         <div className="pf-role-topbar__right">
           <span className="pf-inline-sm pf-pub-hide-mobile">
             <Lock size={13} strokeWidth={1.75} aria-hidden="true" />
-            <span>Trade PTR &amp; batch stock protected until KYC login</span>
+            <span>
+              {isBn
+                ? "KYC লগইনের আগে ট্রেড PTR ও ব্যাচ স্টক সুরক্ষিত"
+                : "Trade PTR & batch stock protected until KYC login"}
+            </span>
           </span>
           <Link href="/catalogue" className="pf-btn pf-btn--ghost pf-btn--sm">
-            <span>Browse Catalogue</span>
+            <span>{isBn ? "ক্যাটালগ দেখুন" : "Browse Catalogue"}</span>
             <ArrowRight size={13} strokeWidth={1.75} aria-hidden="true" />
           </Link>
         </div>
       </div>
 
-      <header className="pf-pub-header">
+      <header className="pf-pub-header" data-no-translate="true">
         <div className="pf-pub-container pf-pub-header__inner">
           <Link href="/" className="pf-pub-brand">
             <span className="pf-pub-brand__mark" aria-hidden="true">
               <Pill size={18} strokeWidth={1.75} />
             </span>
             <span>
-              <span className="pf-pub-brand__title">Pharmacy Fantasy</span>
-              <span className="pf-pub-brand__sub">B2B Pharmaceutical Distribution</span>
+              <span className="pf-pub-brand__title">
+                {isBn ? "ফার্মেসি ফ্যান্টাসি" : "Pharmacy Fantasy"}
+              </span>
+              <span className="pf-pub-brand__sub">
+                {isBn ? "B2B ফার্মাসিউটিক্যাল ডিস্ট্রিবিউশন" : "B2B Pharmaceutical Distribution"}
+              </span>
             </span>
           </Link>
 
@@ -313,7 +337,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
                   aria-current={active ? "page" : undefined}
                   className={`pf-pub-nav__link ${active ? "pf-pub-nav__link--active" : ""}`}
                 >
-                  {item.label}
+                  {isBn ? item.labelBn : item.label}
                 </Link>
               );
             })}
@@ -322,10 +346,10 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           <div className="pf-pub-header__actions">
             <ThemeLangBar />
             <Link href="/login" className="pf-btn pf-btn--outline pf-btn--sm pf-pub-hide-mobile">
-              Sign In
+              {isBn ? "সাইন ইন" : "Sign In"}
             </Link>
             <Link href="/register" className="pf-btn pf-btn--primary pf-btn--sm pf-pub-hide-mobile">
-              Register
+              {isBn ? "নিবন্ধন" : "Register"}
             </Link>
             <button
               type="button"
@@ -352,16 +376,16 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
                 className={`pf-pub-mobile-drawer__link ${active ? "pf-pub-mobile-drawer__link--active" : ""}`}
                 onClick={() => setMobileOpen(false)}
               >
-                {item.label}
+                {isBn ? item.labelBn : item.label}
               </Link>
             );
           })}
           <div className="pf-btn-group pf-btn-group--attached">
             <Link href="/login" className="pf-btn pf-btn--outline pf-btn--sm" onClick={() => setMobileOpen(false)}>
-              Sign In
+              {isBn ? "সাইন ইন" : "Sign In"}
             </Link>
             <Link href="/register" className="pf-btn pf-btn--primary pf-btn--sm" onClick={() => setMobileOpen(false)}>
-              Register
+              {isBn ? "নিবন্ধন" : "Register"}
             </Link>
           </div>
         </nav>
@@ -374,21 +398,25 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <footer className="pf-role-footer pub-role-footer" data-role-footer>
         <div className="pf-role-footer__main">
           <div className="pf-role-footer__left">
-            <span className="pf-auth-copyright">© 2026 Pharmacy Fantasy · West Bengal B2B Distribution</span>
+            <span className="pf-auth-copyright">
+              {isBn
+                ? "© ২০২৬ ফার্মেসি ফ্যান্টাসি · পশ্চিমবঙ্গ B2B ডিস্ট্রিবিউশন"
+                : "© 2026 Pharmacy Fantasy · West Bengal B2B Distribution"}
+            </span>
           </div>
           <div className="pf-role-footer__right">
             <nav className="pf-role-footer__links" aria-label="Footer quick links">
-              <Link href="/about" className="pf-role-footer__link">About</Link>
-              <Link href="/how-it-works" className="pf-role-footer__link">How Ordering Works</Link>
-              <Link href="/for-retailers" className="pf-role-footer__link">Retailers</Link>
-              <Link href="/for-distributors" className="pf-role-footer__link">Distributors</Link>
-              <Link href="/knowledge-center" className="pf-role-footer__link">Knowledge Center</Link>
-              <Link href="/faq" className="pf-role-footer__link">FAQ</Link>
-              <Link href="/refund-policy" className="pf-role-footer__link">Refund Policy</Link>
-              <Link href="/shipping-policy" className="pf-role-footer__link">Cold-Chain</Link>
-              <Link href="/privacy" className="pf-role-footer__link">Privacy</Link>
-              <Link href="/terms" className="pf-role-footer__link">Terms</Link>
-              <Link href="/support" className="pf-role-footer__link">Support</Link>
+              <Link href="/about" className="pf-role-footer__link">{isBn ? "আমাদের সম্পর্কে" : "About"}</Link>
+              <Link href="/how-it-works" className="pf-role-footer__link">{isBn ? "কীভাবে অর্ডার করবেন" : "How Ordering Works"}</Link>
+              <Link href="/for-retailers" className="pf-role-footer__link">{isBn ? "খুচরা বিক্রেতা" : "Retailers"}</Link>
+              <Link href="/for-distributors" className="pf-role-footer__link">{isBn ? "পরিবেশক" : "Distributors"}</Link>
+              <Link href="/knowledge-center" className="pf-role-footer__link">{isBn ? "জ্ঞান কেন্দ্র" : "Knowledge Center"}</Link>
+              <Link href="/faq" className="pf-role-footer__link">{isBn ? "প্রশ্নোত্তর" : "FAQ"}</Link>
+              <Link href="/refund-policy" className="pf-role-footer__link">{isBn ? "রিফান্ড নীতি" : "Refund Policy"}</Link>
+              <Link href="/shipping-policy" className="pf-role-footer__link">{isBn ? "কোল্ড-চেইন" : "Cold-Chain"}</Link>
+              <Link href="/privacy" className="pf-role-footer__link">{isBn ? "গোপনীয়তা" : "Privacy"}</Link>
+              <Link href="/terms" className="pf-role-footer__link">{isBn ? "শর্তাবলী" : "Terms"}</Link>
+              <Link href="/support" className="pf-role-footer__link">{isBn ? "সহায়তা" : "Support"}</Link>
             </nav>
           </div>
         </div>

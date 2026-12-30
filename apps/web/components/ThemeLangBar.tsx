@@ -2,6 +2,42 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { syncLanguageDOM } from "../lib/bn-translator";
+
+export type LangCode = "en" | "bn";
+
+export function useLang(): LangCode {
+  const [lang, setLang] = useState<LangCode>("en");
+
+  useEffect(() => {
+    const sync = () => {
+      try {
+        const saved = localStorage.getItem("pf-lang");
+        const docLang = document.documentElement.lang;
+        if (saved === "bn" || saved === "en") {
+          setLang(saved);
+        } else if (docLang === "bn" || docLang === "en") {
+          setLang(docLang);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    };
+    sync();
+    const onCustom = (e: Event) => {
+      const next = (e as CustomEvent<LangCode>).detail;
+      if (next === "bn" || next === "en") setLang(next);
+    };
+    window.addEventListener("pf-lang-change", onCustom);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("pf-lang-change", onCustom);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  return lang;
+}
 
 export function ThemeLangBar({ iconOnlyTheme = false }: { iconOnlyTheme?: boolean }) {
   const [isDark, setIsDark] = useState(false);
@@ -17,11 +53,16 @@ export function ThemeLangBar({ iconOnlyTheme = false }: { iconOnlyTheme?: boolea
       const savedLang = localStorage.getItem("pf-lang");
       if (savedLang === "bn" || savedLang === "en") {
         setLang(savedLang);
+        document.documentElement.lang = savedLang;
       }
     } catch {
       // Ignore storage errors
     }
   }, []);
+
+  useEffect(() => {
+    return syncLanguageDOM(lang);
+  }, [lang]);
 
   const toggleTheme = () => {
     const nextDark = !isDark;
@@ -43,10 +84,11 @@ export function ThemeLangBar({ iconOnlyTheme = false }: { iconOnlyTheme?: boolea
     } catch {
       // Ignore storage errors
     }
+    window.dispatchEvent(new CustomEvent("pf-lang-change", { detail: next }));
   };
 
   return (
-    <div className="pf-auth-shell__actions">
+    <div className="pf-auth-shell__actions" data-no-translate="true">
       <button
         type="button"
         className="pf-btn pf-btn--outline pf-btn--sm"
@@ -68,7 +110,11 @@ export function ThemeLangBar({ iconOnlyTheme = false }: { iconOnlyTheme?: boolea
         ) : (
           <Moon className="pf-btn__icon" size={iconOnlyTheme ? 16 : 15} strokeWidth={1.75} aria-hidden="true" />
         )}
-        {!iconOnlyTheme && <span>{isDark ? "Light" : "Theme"}</span>}
+        {!iconOnlyTheme && (
+          <span>
+            {lang === "bn" ? (isDark ? "লাইট" : "থিম") : isDark ? "Light" : "Theme"}
+          </span>
+        )}
       </button>
     </div>
   );
